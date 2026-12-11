@@ -1,0 +1,444 @@
+[
+  {
+    "file": "light-court.glb",
+    "bytes": 25444628,
+    "triangles": 274996,
+    "materials": {
+      "v12-edge": {
+        "vertices": 4536,
+        "triangles": 2808
+      },
+      "v12-carpet": {
+        "vertices": 3912,
+        "triangles": 2496
+      },
+      "v12-glass": {
+        "vertices": 48528,
+        "triangles": 24264
+      },
+      "v12-spandrel": {
+        "vertices": 8088,
+        "triangles": 4044
+      },
+      "v12-frame": {
+        "vertices": 123056,
+        "triangles": 61528
+      },
+      "v12-room-4": {
+        "vertices": 1704,
+        "triangles": 852
+      },
+      "v12-room-3": {
+        "vertices": 4184,
+        "triangles": 2092
+      },
+      "v12-light-3": {
+        "vertices": 4832,
+        "triangles": 2416
+      },
+      "v12-wood": {
+        "vertices": 60144,
+        "triangles": 35832
+      },
+      "v12-black": {
+        "vertices": 39288,
+        "triangles": 19644
+      },
+      "v12-screen": {
+        "vertices": 12048,
+        "triangles": 6024
+      },
+      "v12-cloth": {
+        "vertices": 52274,
+        "triangles": 32280
+      },
+      "v12-light-4": {
+        "vertices": 1600,
+        "triangles": 800
+      },
+      "v12-bronze": {
+        "vertices": 7196,
+        "triangles": 3664
+      },
+      "v12-room-1": {
+        "vertices": 7688,
+        "triangles": 3844
+      },
+      "v12-light-1": {
+        "vertices": 8992,
+        "triangles": 4496
+      },
+      "v12-room-0": {
+        "vertices": 1624,
+        "triangles": 812
+      },
+      "v12-light-0": {
+        "vertices": 1408,
+        "triangles": 704
+      },
+      "v12-room-7": {
+        "vertices": 1368,
+        "triangles": 684
+      },
+      "v12-light-7": {
+        "vertices": 1280,
+        "triangles": 640
+      },
+      "v12-room-5": {
+        "vertices": 1600,
+        "triangles": 800
+      },
+      "v12-light-5": {
+        "vertices": 1440,
+        "triangles": 720
+      },
+      "v12-room-6": {
+        "vertices": 1096,
+        "triangles": 548
+      },
+      "v12-light-6": {
+        "vertices": 896,
+        "triangles": 448
+      },
+      "v12-room-2": {
+        "vertices": 1112,
+        "triangles": 556
+      },
+      "v12-light-2": {
+        "vertices": 1120,
+        "triangles": 560
+      },
+      "v12-stone": {
+        "vertices": 1776,
+        "triangles": 948
+      },
+      "v12-leaf-b": {
+        "vertices": 2064,
+        "triangles": 1032
+      },
+      "v12-wall": {
+        "vertices": 24,
+        "triangles": 12
+      },
+      "v12-lobby-glass": {
+        "vertices": 1152,
+        "triangles": 576
+      },
+      "v12-lobby-rail-glass": {
+        "vertices": 48,
+        "triangles": 24
+      },
+      "v12-canopy-glass": {
+        "vertices": 24,
+        "triangles": 12
+      },
+      "v12-lamp": {
+        "vertices": 672,
+        "triangles": 336
+      },
+      "v12-paving": {
+        "vertices": 24,
+        "triangles": 12
+      },
+      "v12-joint": {
+        "vertices": 1032,
+        "triangles": 516
+      },
+      "v12-soil": {
+        "vertices": 48,
+        "triangles": 24
+      },
+      "bark": {
+        "vertices": 1200,
+        "triangles": 600
+      },
+      "v12-leaf-a": {
+        "vertices": 6720,
+        "triangles": 3360
+      },
+      "v12-gasket": {
+        "vertices": 32352,
+        "triangles": 16176
+      },
+      "v12-spacer": {
+        "vertices": 32352,
+        "triangles": 16176
+      },
+      "v12-study-keys": {
+        "vertices": 8640,
+        "triangles": 4320
+      },
+      "v12-study-ivory": {
+        "vertices": 3024,
+        "triangles": 1632
+      },
+      "v12-study-graphite": {
+        "vertices": 8848,
+        "triangles": 5280
+      },
+      "v12-study-paper": {
+        "vertices": 2688,
+        "triangles": 1680
+      },
+      "v12-study-oak": {
+        "vertices": 6144,
+        "triangles": 3840
+      },
+      "v12-study-fabric": {
+        "vertices": 3100,
+        "triangles": 2088
+      },
+      "v12-study-clay": {
+        "vertices": 1928,
+        "triangles": 1224
+      },
+      "v12-study-leaf": {
+        "vertices": 3276,
+        "triangles": 1560
+      },
+      "v12-study-floor-ao": {
+        "vertices": 24,
+        "triangles": 12
+      }
+    },
+    "id": "CL-T01-V12",
+    "sha256": "63668a59171c7e340ca50656368d053faec6669c3b4a1205d247f18c0d53e6d8",
+    "editableSource": "work/light-court-v12.blend",
+    "unit": "metre",
+    "height": 111.4775,
+    "boundsZUp": {
+      "min": [
+        -38.0,
+        -33.0,
+        -0.30000001192092896
+      ],
+      "max": [
+        38.0,
+        33.0,
+        111.47750091552734
+      ],
+      "includesParcel": true
+    },
+    "footprint": [
+      47,
+      35
+    ],
+    "parcel": [
+      76,
+      66
+    ],
+    "lod": false,
+    "provenance": "Original geometry; no external model; parts batched by material",
+    "interiors": "Actual three-bay perimeter offices on all floors; high LOD has desks along all straight elevations; double-height lobby plus gallery; no claim of complete interior fit-out",
+    "status": "V5_R30_PARTIAL_ROOM_LIGHTING_NOT_ACCEPTED",
+    "remediationScript": "scripts/remediate-citylight-v12-window.py + scripts/atlas-citylight-v12-window.py",
+    "geometryProof": "work/v5-window-atlas-staged/atlas-proof.json",
+    "change": "R29 UV2 and local static lamp diffuse for six existing sample offices; original geometry, normals, UV0/AO and material semantics retained. R30 restores the original point-lamp specular path on mapped faces. No new building; not final lighting or whole-building acceptance.",
+    "glazing": "Closed single equivalent panels: 24mm tower, 12mm lobby; not two-pane IGU; original outer vertices and non-glass geometry retained",
+    "opticalBaseColor": "Neutral white; retain original thickness/absorption/IOR/coating/roughness",
+    "neutralRemediationScript": "scripts/remediate-citylight-v12-neutral.py",
+    "editableSourceSha256": "4c0a103582fb28e5aeecf075a885f0f9c77825b6f1227ee26f4641e9a35bcec0",
+    "roomShellRemediationScript": "scripts/occlude-citylight-v12-room-shell.py",
+    "roomShellGeometryProof": "work/v5-room-ao-r25-staged/room-shell-proof.json",
+    "roomLampBakeScript": "scripts/bake-citylight-v12-room-light.py",
+    "roomLampTexture": "sample-room-night-irradiance-r29.png",
+    "roomLampTextureSha256": "1ec7e2188f7c677421eee7c5a4846f3e7b3f47befca9985e252bca68e85987a7",
+    "roomLampProof": "work/v5-room-lamplight-r29-staged/sample-room-night-proof.json",
+    "webComponentSha256": "24886deca6d54befd55eb011630cce0c0bb725c0f96e79b7d226a990f393e875"
+  },
+  {
+    "file": "light-court-lod.glb",
+    "bytes": 4137180,
+    "triangles": 59580,
+    "materials": {
+      "v12-edge": {
+        "vertices": 3240,
+        "triangles": 1944
+      },
+      "v12-carpet": {
+        "vertices": 2616,
+        "triangles": 1632
+      },
+      "v12-glass": {
+        "vertices": 29376,
+        "triangles": 14688
+      },
+      "v12-spandrel": {
+        "vertices": 4896,
+        "triangles": 2448
+      },
+      "v12-frame": {
+        "vertices": 31648,
+        "triangles": 15824
+      },
+      "v12-room-4": {
+        "vertices": 896,
+        "triangles": 448
+      },
+      "v12-room-3": {
+        "vertices": 3344,
+        "triangles": 1672
+      },
+      "v12-light-3": {
+        "vertices": 3840,
+        "triangles": 1920
+      },
+      "v12-light-4": {
+        "vertices": 768,
+        "triangles": 384
+      },
+      "v12-room-1": {
+        "vertices": 4664,
+        "triangles": 2332
+      },
+      "v12-light-1": {
+        "vertices": 5376,
+        "triangles": 2688
+      },
+      "v12-room-0": {
+        "vertices": 888,
+        "triangles": 444
+      },
+      "v12-light-0": {
+        "vertices": 768,
+        "triangles": 384
+      },
+      "v12-room-7": {
+        "vertices": 720,
+        "triangles": 360
+      },
+      "v12-light-7": {
+        "vertices": 640,
+        "triangles": 320
+      },
+      "v12-room-5": {
+        "vertices": 804,
+        "triangles": 402
+      },
+      "v12-light-5": {
+        "vertices": 688,
+        "triangles": 344
+      },
+      "v12-room-6": {
+        "vertices": 756,
+        "triangles": 378
+      },
+      "v12-light-6": {
+        "vertices": 656,
+        "triangles": 328
+      },
+      "v12-room-2": {
+        "vertices": 384,
+        "triangles": 192
+      },
+      "v12-light-2": {
+        "vertices": 320,
+        "triangles": 160
+      },
+      "v12-stone": {
+        "vertices": 1776,
+        "triangles": 948
+      },
+      "v12-leaf-b": {
+        "vertices": 1224,
+        "triangles": 612
+      },
+      "v12-bronze": {
+        "vertices": 4748,
+        "triangles": 2440
+      },
+      "v12-wall": {
+        "vertices": 24,
+        "triangles": 12
+      },
+      "v12-lobby-glass": {
+        "vertices": 1152,
+        "triangles": 576
+      },
+      "v12-lobby-rail-glass": {
+        "vertices": 48,
+        "triangles": 24
+      },
+      "v12-canopy-glass": {
+        "vertices": 24,
+        "triangles": 12
+      },
+      "v12-wood": {
+        "vertices": 2592,
+        "triangles": 1344
+      },
+      "v12-black": {
+        "vertices": 360,
+        "triangles": 180
+      },
+      "v12-lamp": {
+        "vertices": 672,
+        "triangles": 336
+      },
+      "v12-cloth": {
+        "vertices": 2688,
+        "triangles": 1680
+      },
+      "v12-screen": {
+        "vertices": 96,
+        "triangles": 48
+      },
+      "v12-paving": {
+        "vertices": 24,
+        "triangles": 12
+      },
+      "v12-joint": {
+        "vertices": 1032,
+        "triangles": 516
+      },
+      "v12-soil": {
+        "vertices": 48,
+        "triangles": 24
+      },
+      "bark": {
+        "vertices": 1200,
+        "triangles": 600
+      },
+      "v12-leaf-a": {
+        "vertices": 1848,
+        "triangles": 924
+      }
+    },
+    "id": "CL-T01-V12",
+    "sha256": "4db0d0d54fc141e3e3017b80e11a61f84ec7a16c8aeb54764a1309e6f7af733f",
+    "editableSource": "work/light-court-lod-v12.blend",
+    "unit": "metre",
+    "height": 111.4775,
+    "boundsZUp": {
+      "min": [
+        -38.0,
+        -33.0,
+        -0.30000001192092896
+      ],
+      "max": [
+        38.0,
+        33.0,
+        111.47750091552734
+      ],
+      "includesParcel": true
+    },
+    "footprint": [
+      47,
+      35
+    ],
+    "parcel": [
+      76,
+      66
+    ],
+    "lod": true,
+    "provenance": "Original geometry; no external model; parts batched by material",
+    "interiors": "Actual three-bay perimeter offices on all floors; high LOD has desks along all straight elevations; double-height lobby plus gallery; no claim of complete interior fit-out",
+    "status": "V5_R20_NEUTRAL_GLASS_NOT_ACCEPTED",
+    "remediationScript": "scripts/remediate-citylight-v12-volume.py --lod",
+    "geometryProof": "work/v5-lod-material-staged/material-parity.json",
+    "change": "Closed equivalent glass and role-specific thickness, with original outer positions, normals, UVs and triangle orientation retained. Non-glass attributes unchanged. No visual acceptance.",
+    "opticalBaseColor": "Neutral white; retain original thickness/absorption/IOR/coating/roughness",
+    "neutralRemediationScript": "scripts/remediate-citylight-v12-neutral.py",
+    "editableSourceSha256": "8698b861e71646a652b03fbac68711363d76b8b6cd572e5c36cab6749d7a0fac"
+  }
+]

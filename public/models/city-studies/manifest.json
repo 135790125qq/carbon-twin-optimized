@@ -1,0 +1,406 @@
+{
+  "generator": "Blender 4.5 LTS / scripts/build-city-landmarks.py",
+  "license": "Original project-authored geometry; references inform shape only, not exact landmark twins.",
+  "assets": [
+    {
+      "file": "b01-diagrid.glb",
+      "bytes": 3045132,
+      "triangles": 42980,
+      "materials": {
+        "blue-glass": {
+          "vertices": 8520,
+          "triangles": 8360
+        },
+        "night-window": {
+          "vertices": 1580,
+          "triangles": 790
+        },
+        "sky-glass": {
+          "vertices": 2620,
+          "triangles": 1310
+        },
+        "silver": {
+          "vertices": 23568,
+          "triangles": 23688
+        },
+        "bronze": {
+          "vertices": 8104,
+          "triangles": 8124
+        },
+        "limestone": {
+          "vertices": 232,
+          "triangles": 348
+        },
+        "roof": {
+          "vertices": 8,
+          "triangles": 12
+        },
+        "dark-glass": {
+          "vertices": 232,
+          "triangles": 348
+        }
+      }
+    },
+    {
+      "file": "b02-spiral.glb",
+      "bytes": 4629012,
+      "triangles": 61328,
+      "materials": {
+        "dark-glass": {
+          "vertices": 4196,
+          "triangles": 8240
+        },
+        "night-window": {
+          "vertices": 2004,
+          "triangles": 1002
+        },
+        "blue-glass": {
+          "vertices": 10172,
+          "triangles": 5086
+        },
+        "sky-glass": {
+          "vertices": 3184,
+          "triangles": 1592
+        },
+        "silver": {
+          "vertices": 41632,
+          "triangles": 41856
+        },
+        "bronze": {
+          "vertices": 3040,
+          "triangles": 3060
+        },
+        "roof": {
+          "vertices": 32,
+          "triangles": 48
+        },
+        "limestone": {
+          "vertices": 296,
+          "triangles": 444
+        }
+      }
+    },
+    {
+      "file": "b03-deco.glb",
+      "bytes": 1627172,
+      "triangles": 22036,
+      "materials": {
+        "sandstone": {
+          "vertices": 48,
+          "triangles": 72
+        },
+        "night-window": {
+          "vertices": 800,
+          "triangles": 1200
+        },
+        "bronze": {
+          "vertices": 4584,
+          "triangles": 6828
+        },
+        "limestone": {
+          "vertices": 5664,
+          "triangles": 8496
+        },
+        "dark-glass": {
+          "vertices": 3560,
+          "triangles": 5340
+        },
+        "silver": {
+          "vertices": 56,
+          "triangles": 100
+        }
+      }
+    },
+    {
+      "file": "b01-diagrid-lod.glb",
+      "bytes": 499388,
+      "triangles": 7074,
+      "materials": {
+        "glass-lod": {
+          "vertices": 900,
+          "triangles": 1796
+        },
+        "night-window": {
+          "vertices": 1580,
+          "triangles": 790
+        },
+        "silver": {
+          "vertices": 912,
+          "triangles": 1032
+        },
+        "bronze": {
+          "vertices": 2728,
+          "triangles": 2748
+        },
+        "limestone": {
+          "vertices": 232,
+          "triangles": 348
+        },
+        "roof": {
+          "vertices": 8,
+          "triangles": 12
+        },
+        "dark-glass": {
+          "vertices": 232,
+          "triangles": 348
+        }
+      }
+    },
+    {
+      "file": "b02-spiral-lod.glb",
+      "bytes": 734996,
+      "triangles": 10826,
+      "materials": {
+        "glass-lod": {
+          "vertices": 1188,
+          "triangles": 2372
+        },
+        "night-window": {
+          "vertices": 2004,
+          "triangles": 1002
+        },
+        "silver": {
+          "vertices": 3232,
+          "triangles": 3456
+        },
+        "bronze": {
+          "vertices": 3040,
+          "triangles": 3060
+        },
+        "roof": {
+          "vertices": 32,
+          "triangles": 48
+        },
+        "limestone": {
+          "vertices": 296,
+          "triangles": 444
+        },
+        "dark-glass": {
+          "vertices": 296,
+          "triangles": 444
+        }
+      }
+    },
+    {
+      "file": "b03-deco-lod.glb",
+      "bytes": 332404,
+      "triangles": 3540,
+      "materials": {
+        "sandstone": {
+          "vertices": 48,
+          "triangles": 72
+        },
+        "night-window": {
+          "vertices": 400,
+          "triangles": 200
+        },
+        "dark-glass": {
+          "vertices": 1784,
+          "triangles": 900
+        },
+        "limestone": {
+          "vertices": 1312,
+          "triangles": 1968
+        },
+        "bronze": {
+          "vertices": 232,
+          "triangles": 300
+        },
+        "silver": {
+          "vertices": 56,
+          "triangles": 100
+        }
+      }
+    },
+    {
+      "file": "vehicle-sedan.glb",
+      "bytes": 25328,
+      "triangles": 270,
+      "materials": {
+        "red-paint": {
+          "vertices": 32,
+          "triangles": 48
+        },
+        "roof": {
+          "vertices": 8,
+          "triangles": 12
+        },
+        "dark-glass": {
+          "vertices": 8,
+          "triangles": 10
+        },
+        "rubber": {
+          "vertices": 96,
+          "triangles": 96
+        },
+        "silver": {
+          "vertices": 80,
+          "triangles": 80
+        },
+        "window-light": {
+          "vertices": 16,
+          "triangles": 24
+        }
+      }
+    },
+    {
+      "file": "vehicle-taxi.glb",
+      "bytes": 26884,
+      "triangles": 282,
+      "materials": {
+        "taxi": {
+          "vertices": 16,
+          "triangles": 24
+        },
+        "roof": {
+          "vertices": 8,
+          "triangles": 12
+        },
+        "dark-glass": {
+          "vertices": 8,
+          "triangles": 10
+        },
+        "rubber": {
+          "vertices": 96,
+          "triangles": 96
+        },
+        "silver": {
+          "vertices": 80,
+          "triangles": 80
+        },
+        "window-light": {
+          "vertices": 24,
+          "triangles": 36
+        },
+        "red-paint": {
+          "vertices": 16,
+          "triangles": 24
+        }
+      }
+    },
+    {
+      "file": "vehicle-bus.glb",
+      "bytes": 37228,
+      "triangles": 440,
+      "materials": {
+        "red-paint": {
+          "vertices": 32,
+          "triangles": 48
+        },
+        "roof": {
+          "vertices": 8,
+          "triangles": 12
+        },
+        "dark-glass": {
+          "vertices": 120,
+          "triangles": 180
+        },
+        "rubber": {
+          "vertices": 96,
+          "triangles": 96
+        },
+        "silver": {
+          "vertices": 80,
+          "triangles": 80
+        },
+        "window-light": {
+          "vertices": 16,
+          "triangles": 24
+        }
+      }
+    },
+    {
+      "file": "vehicle-delivery.glb",
+      "bytes": 25780,
+      "triangles": 272,
+      "materials": {
+        "white-paint": {
+          "vertices": 16,
+          "triangles": 24
+        },
+        "roof": {
+          "vertices": 8,
+          "triangles": 12
+        },
+        "dark-glass": {
+          "vertices": 8,
+          "triangles": 12
+        },
+        "rubber": {
+          "vertices": 96,
+          "triangles": 96
+        },
+        "silver": {
+          "vertices": 80,
+          "triangles": 80
+        },
+        "window-light": {
+          "vertices": 16,
+          "triangles": 24
+        },
+        "red-paint": {
+          "vertices": 16,
+          "triangles": 24
+        }
+      }
+    },
+    {
+      "file": "vehicle-electric.glb",
+      "bytes": 25816,
+      "triangles": 270,
+      "materials": {
+        "white-paint": {
+          "vertices": 16,
+          "triangles": 24
+        },
+        "roof": {
+          "vertices": 8,
+          "triangles": 12
+        },
+        "dark-glass": {
+          "vertices": 8,
+          "triangles": 10
+        },
+        "rubber": {
+          "vertices": 96,
+          "triangles": 96
+        },
+        "silver": {
+          "vertices": 80,
+          "triangles": 80
+        },
+        "window-light": {
+          "vertices": 16,
+          "triangles": 24
+        },
+        "red-paint": {
+          "vertices": 16,
+          "triangles": 24
+        }
+      }
+    },
+    {
+      "file": "pedestrian.glb",
+      "bytes": 16832,
+      "triangles": 180,
+      "materials": {
+        "cloth": {
+          "vertices": 56,
+          "triangles": 60
+        },
+        "skin": {
+          "vertices": 24,
+          "triangles": 36
+        },
+        "roof": {
+          "vertices": 56,
+          "triangles": 60
+        },
+        "rubber": {
+          "vertices": 16,
+          "triangles": 24
+        }
+      }
+    }
+  ]
+}

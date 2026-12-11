@@ -1,0 +1,21 @@
+﻿const { chromium } = require('@playwright/test');
+(async()=>{
+ const browser=await chromium.launch({headless:true,args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--use-file-for-fake-video-capture='+process.env.FAKE_Y4M]});
+ const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
+ await page.goto('https://carbontwin.pages.dev/workspace/',{waitUntil:'domcontentloaded',timeout:90000});
+ await page.waitForFunction(()=>document.body.innerText.includes('AIDGE AI TRY-ON')&&document.body.innerText.includes('CONNECTED'),{timeout:30000});
+ await page.getByRole('button',{name:'打开摄像头',exact:true}).click();
+ await page.waitForFunction(()=>{const v=document.querySelector('video');return v&&v.videoWidth>0&&!v.paused},{timeout:30000});
+ await page.waitForFunction(()=>document.body.innerText.includes('BODY CHECK PASSED'),{timeout:45000});
+ await page.getByRole('button',{name:'拍摄照片（10 秒）',exact:true}).click();
+ await page.waitForFunction(()=>document.body.innerText.includes('确认与隐私'),{timeout:30000});
+ const state=async(label)=>console.log(label,JSON.stringify(await page.evaluate(()=>({connected:document.body.innerText.includes('CONNECTED'),cameraOn:document.body.innerText.includes('LOCAL CAMERA'),checks:[...document.querySelectorAll('input[type=checkbox]')].map(c=>c.checked),buttons:[...document.querySelectorAll('button')].filter(b=>b.innerText.includes('确认并生成')).map(b=>({disabled:b.disabled,visible:b.getBoundingClientRect().width>0})),busy:document.body.innerText.includes('生成中'),privacy:document.body.innerText.includes('确认与隐私'),photo:!!document.querySelector('img[alt="确认前的拍摄照片"]')}))));
+ await state('before');
+ await page.locator('input[type=checkbox]').click();
+ await page.waitForTimeout(1500);
+ await state('after-click');
+ await page.getByRole('button',{name:'确认并生成试衣',exact:true}).click({force:true}).catch(()=>{});
+ await page.waitForTimeout(2500);
+ await state('after-force');
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

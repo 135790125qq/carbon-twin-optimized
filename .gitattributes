@@ -1,0 +1,3 @@
+*.pdf binary
+# Runtime resources retain exact upstream bytes for SHA-256 verification.
+/public/** -text -whitespace

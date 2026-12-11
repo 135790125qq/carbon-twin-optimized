@@ -1,0 +1,55 @@
+﻿{
+    "characterId":  "student",
+    "characterName":  "碳探学员·星遥",
+    "assetVersion":  "v135-master-C",
+    "materialVersion":  "mat-v135-1",
+    "animationVersion":  "anim-v135-1",
+    "created":  "2026-11-13T07:38:31.1459296+08:00",
+    "sourceChain":  [
+                        "v123b(original)",
+                        "v132",
+                        "v133(REJECTED)",
+                        "v133C(safe)",
+                        "v134(art-pass)",
+                        "v135-master-A",
+                        "v135-master-B(neck seam fix)",
+                        "v135-master-C(geometric eyeliner + upper lashes, refined)"
+                    ],
+    "lods":  [
+                 {
+                     "level":  "standard",
+                     "file":  "CT_Student_Explore_Master_v135.glb",
+                     "bytes":  34189068,
+                     "sha256":  "0bd45618c69e5920ea6e151c1851acdc97e94a7063fc0df014f506b4ac9dd771",
+                     "tris":  830741,
+                     "texturesMax":  2048
+                 },
+                 {
+                     "level":  "lite",
+                     "file":  "CT_Student_Explore_Master_v135-lite.glb",
+                     "bytes":  19521420,
+                     "sha256":  "ca911e3f9c16d361e4588583720b8d64fd8eb4389398b636520e39bfc307ef05",
+                     "tris":  417047,
+                     "texturesMax":  1024
+                 }
+             ],
+    "bones":  156,
+    "animations":  [
+                       "Idle",
+                       "Look",
+                       "Smile",
+                       "Turn",
+                       "Wave"
+                   ],
+    "morphTargets":  6,
+    "morphNames":  [
+                       "Fcl_BRW_Fun",
+                       "Fcl_BRW_Joy",
+                       "Fcl_EYE_Close",
+                       "Fcl_EYE_Joy",
+                       "Fcl_EYE_Surprised",
+                       "Fcl_MTH_Joy"
+                   ],
+    "materials":  80,
+    "notes":  "C refined: opaque geometric upper-eyeliner band + 13 tapered upper lashes per eye (skinned to J_Bip_C_Head); lower lash dots removed after web review. No alpha/transmission tricks. Verified front/45/side in Blender and in three.js closeup."
+}

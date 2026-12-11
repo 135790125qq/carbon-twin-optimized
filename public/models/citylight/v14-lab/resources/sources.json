@@ -1,0 +1,42 @@
+[
+  {
+    "file": "public/models/citylight/v14-lab/resources/venice_sunset_1k.hdr",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/venice_sunset_1k.hdr",
+    "bytes": 1440400,
+    "sha256": "92fe2b29b1957828fb8925a57633540bbba5bf380d9285ed553443e834249352",
+    "md5": "a5ec4d30fc3421c214a17b208fb66d5f",
+    "license": "CC0",
+    "licenseURL": "https://polyhaven.com/license",
+    "downloadedAt": "2026-11-04T23:42:41.618075+00:00"
+  },
+  {
+    "file": "public/models/citylight/v14-lab/resources/concrete_tiles_02_diff_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_tiles_02/concrete_tiles_02_diff_1k.jpg",
+    "bytes": 599451,
+    "sha256": "2b0af74cd45e3e0e31ad309499929b8957eab624994e820ac39ed4c0d1022b39",
+    "md5": "14703e48d201d2c252fc3f43d44f6d14",
+    "license": "CC0",
+    "licenseURL": "https://polyhaven.com/license",
+    "downloadedAt": "2026-11-04T23:42:42.026485+00:00"
+  },
+  {
+    "file": "public/models/citylight/v14-lab/resources/concrete_tiles_02_rough_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_tiles_02/concrete_tiles_02_rough_1k.jpg",
+    "bytes": 170230,
+    "sha256": "3b81ce1c8e7f6061c8dc2ef79ee17b6484e86b9d2071866deab384b0a8435ae0",
+    "md5": "f7e070b840ce5df9b5235668cb107acb",
+    "license": "CC0",
+    "licenseURL": "https://polyhaven.com/license",
+    "downloadedAt": "2026-11-04T23:42:42.314057+00:00"
+  },
+  {
+    "file": "public/models/citylight/v14-lab/resources/concrete_tiles_02_nor_gl_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_tiles_02/concrete_tiles_02_nor_gl_1k.jpg",
+    "bytes": 649927,
+    "sha256": "4efe50cb11d1443991741d9fa7707332ff2cedb9e77a3726b064068f14b696a4",
+    "md5": "d83ac62ea1865dc310b4527e3143a2e6",
+    "license": "CC0",
+    "licenseURL": "https://polyhaven.com/license",
+    "downloadedAt": "2026-11-04T23:42:42.619181+00:00"
+  }
+]

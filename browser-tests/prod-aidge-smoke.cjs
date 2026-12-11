@@ -1,0 +1,22 @@
+﻿const { chromium } = require('@playwright/test');
+(async()=>{
+ const browser=await chromium.launch({headless:true,args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
+ const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
+ const errors=[]; page.on('pageerror',e=>errors.push(e.message.slice(0,300)));
+ const responses=[]; page.on('response',r=>{const u=new URL(r.url());if(u.pathname.startsWith('/api/'))responses.push({path:u.pathname,status:r.status()});});
+ const res=await page.goto('https://carbontwin.pages.dev/workspace/',{waitUntil:'domcontentloaded',timeout:90000});
+ await page.waitForFunction(()=>document.body.innerText.includes('AIDGE AI TRY-ON'),{timeout:30000});
+ const connected=await page.getByText('CONNECTED',{exact:true}).count();
+ const garmentButtons=await page.locator('.garment-options button').count();
+ const health=responses.find(r=>r.path==='/api/tryon/health');
+ await page.getByRole('button',{name:'打开摄像头',exact:true}).click();
+ await page.waitForFunction(()=>{const v=document.querySelector('video');return v&&v.videoWidth>0&&!v.paused},{timeout:30000});
+ const media=await page.evaluate(()=>{const v=document.querySelector('video');return {width:v.videoWidth,height:v.videoHeight,stream:!!v.srcObject};});
+ await page.screenshot({path:'D:/CarbonTwin_Workspace/Deployments/cloud-20261114/evidence/prod-aidge-workspace-desktop.png',fullPage:true});
+ await page.setViewportSize({width:390,height:844});
+ await page.waitForTimeout(800);
+ const mobile=await page.evaluate(()=>({scrollWidth:document.documentElement.scrollWidth,innerWidth:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth+1}));
+ await page.screenshot({path:'D:/CarbonTwin_Workspace/Deployments/cloud-20261114/evidence/prod-aidge-workspace-mobile.png',fullPage:true});
+ console.log(JSON.stringify({status:res.status(),connected,garmentButtons,health,media,mobile,errors,responses},null,1));
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

@@ -33,7 +33,7 @@ export function apiKey(env) {
 }
 
 export function publicBase(env) {
-  return (env.PUBLIC_SITE_URL || 'https://carbontwin.pages.dev').replace(/\/$/, '');
+  return (env.PUBLIC_SITE_URL || 'https://carbontwin-optimized.pages.dev').replace(/\/$/, '');
 }
 
 export function configured(env) {

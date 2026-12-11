@@ -1,0 +1,23 @@
+[
+  {
+    "test": "tablet-search-empty-reset",
+    "passed": true
+  },
+  {
+    "test": "reading-list-persists-after-reload",
+    "passed": true
+  },
+  {
+    "test": "camera-denial-message",
+    "passed": true
+  },
+  {
+    "test": "mobile-scene-opt-in",
+    "passed": true,
+    "canvas": 1
+  },
+  {
+    "test": "page-errors",
+    "errors": []
+  }
+]

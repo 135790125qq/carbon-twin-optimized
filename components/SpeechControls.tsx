@@ -2,9 +2,11 @@
 
 import { TTS_VOICES, type SpeechMode } from '@/lib/speech/catalog';
 import type { useSpeech } from '@/lib/hooks/useSpeech';
+import ServiceStatus from './ServiceStatus';
 
 export default function SpeechControls({ speech }: { speech: ReturnType<typeof useSpeech> }) {
   return <div className="speech-controls">
+    <ServiceStatus />
     {!speech.activated && <button className="speech-enable" type="button" onClick={() => { void speech.activate(); }}>开启AI语音</button>}
     <label className="speech-auto"><input type="checkbox" checked={speech.autoSpeak} onChange={event => speech.setAutoSpeak(event.target.checked)} />回答后自动朗读</label>
     <div className="speech-settings">

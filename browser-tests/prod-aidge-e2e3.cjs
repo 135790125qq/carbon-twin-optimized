@@ -1,0 +1,25 @@
+﻿const { chromium } = require('@playwright/test');
+(async()=>{
+ const browser=await chromium.launch({headless:true,args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--use-file-for-fake-video-capture='+process.env.FAKE_Y4M]});
+ const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
+ const errors=[]; page.on('pageerror',e=>errors.push(e.message.slice(0,300)));
+ const responses=[]; page.on('response',r=>{const u=new URL(r.url());if(u.pathname.startsWith('/api/'))responses.push({path:u.pathname,status:r.status()});});
+ await page.goto('https://carbontwin.pages.dev/workspace/',{waitUntil:'domcontentloaded',timeout:90000});
+ await page.waitForFunction(()=>document.body.innerText.includes('AIDGE AI TRY-ON')&&document.body.innerText.includes('CONNECTED'),{timeout:30000});
+ await page.getByRole('button',{name:'打开摄像头',exact:true}).click();
+ await page.waitForFunction(()=>{const v=document.querySelector('video');return v&&v.videoWidth>0&&!v.paused},{timeout:30000});
+ await page.waitForFunction(()=>document.body.innerText.includes('BODY CHECK PASSED'),{timeout:45000});
+ await page.getByRole('button',{name:'拍摄照片（10 秒）',exact:true}).click();
+ await page.waitForFunction(()=>document.body.innerText.includes('确认与隐私'),{timeout:30000});
+ await page.locator('input[type=checkbox]').check();
+ await page.waitForTimeout(1200);
+ const generate=page.getByRole('button',{name:'确认并生成试衣',exact:true});
+ const enabled=await generate.isEnabled();
+ if(!enabled) throw new Error('generate still disabled');
+ await generate.click({timeout:20000});
+ await page.waitForFunction(()=>{const i=document.querySelector('img[alt*="Aidge AI 试衣"]');return i&&i.complete&&i.naturalWidth>0},{timeout:300000});
+ const result=await page.evaluate(()=>{const i=document.querySelector('img[alt*="Aidge AI 试衣"]');return {src:i.src,naturalWidth:i.naturalWidth,naturalHeight:i.naturalHeight};});
+ await page.screenshot({path:'D:/CarbonTwin_Workspace/Deployments/cloud-20261114/evidence/prod-aidge-ui-result.png',fullPage:true});
+ console.log(JSON.stringify({result,responses,errors},null,1));
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

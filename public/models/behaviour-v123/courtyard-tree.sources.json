@@ -1,0 +1,10 @@
+{
+  "source": "/models/citylight/v12/light-court.glb",
+  "sourceSha256": "63668a59171c7e340ca50656368d053faec6669c3b4a1205d247f18c0d53e6d8",
+  "asset": "courtyard-tree.glb",
+  "scope": "Original CarbonTwin authored courtyard tree only. No tower geometry. Ground-level tree at original Blender (-30,-8).",
+  "meshCount": 3,
+  "vertices": 1532,
+  "faces": 766,
+  "sha256": "90c85413ed6fa82942298731e8e4105bffe1fbf8ed9d9af0e9fba70be6de1ca4"
+}

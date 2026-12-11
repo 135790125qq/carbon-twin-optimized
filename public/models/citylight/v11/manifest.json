@@ -1,0 +1,396 @@
+[
+  {
+    "file": "tide-gate-a.glb",
+    "bytes": 5710028,
+    "triangles": 75178,
+    "materials": {
+      "curtain-warm": {
+        "vertices": 3924,
+        "triangles": 1962
+      },
+      "spandrel": {
+        "vertices": 11896,
+        "triangles": 6356
+      },
+      "anodized": {
+        "vertices": 54360,
+        "triangles": 55420
+      },
+      "light-strip": {
+        "vertices": 3204,
+        "triangles": 2050
+      },
+      "curtain-silver": {
+        "vertices": 2000,
+        "triangles": 1000
+      },
+      "curtain-glass": {
+        "vertices": 5468,
+        "triangles": 2734
+      },
+      "clear-glass": {
+        "vertices": 512,
+        "triangles": 672
+      },
+      "interior-floor": {
+        "vertices": 88,
+        "triangles": 132
+      },
+      "interior-wall": {
+        "vertices": 80,
+        "triangles": 120
+      },
+      "limestone": {
+        "vertices": 536,
+        "triangles": 804
+      },
+      "roof": {
+        "vertices": 312,
+        "triangles": 468
+      },
+      "cloth": {
+        "vertices": 160,
+        "triangles": 240
+      },
+      "leaves-dark": {
+        "vertices": 472,
+        "triangles": 840
+      },
+      "copper": {
+        "vertices": 352,
+        "triangles": 504
+      },
+      "paving": {
+        "vertices": 8,
+        "triangles": 12
+      },
+      "soil": {
+        "vertices": 16,
+        "triangles": 24
+      },
+      "bark": {
+        "vertices": 496,
+        "triangles": 496
+      },
+      "leaves-light": {
+        "vertices": 720,
+        "triangles": 1344
+      }
+    },
+    "sha256": "3700a5a81cf8633cea981d75ecea6a9d5e02e3668896012aadc2a291d8619ff1",
+    "id": "CL-H11-A",
+    "lod": false,
+    "editableSource": "work/tide-gate-a.blend",
+    "blenderBounds": [
+      [
+        -47.0,
+        47.0
+      ],
+      [
+        -42.0,
+        42.0
+      ],
+      [
+        -0.26499998569488525,
+        131.39999389648438
+      ]
+    ],
+    "unit": "metre"
+  },
+  {
+    "file": "tide-gate-a-lod.glb",
+    "bytes": 1679736,
+    "triangles": 22352,
+    "materials": {
+      "curtain-warm": {
+        "vertices": 2092,
+        "triangles": 1046
+      },
+      "spandrel": {
+        "vertices": 6400,
+        "triangles": 3608
+      },
+      "curtain-silver": {
+        "vertices": 1068,
+        "triangles": 534
+      },
+      "anodized": {
+        "vertices": 8408,
+        "triangles": 9468
+      },
+      "curtain-glass": {
+        "vertices": 2792,
+        "triangles": 1396
+      },
+      "clear-glass": {
+        "vertices": 456,
+        "triangles": 644
+      },
+      "interior-floor": {
+        "vertices": 88,
+        "triangles": 132
+      },
+      "interior-wall": {
+        "vertices": 80,
+        "triangles": 120
+      },
+      "limestone": {
+        "vertices": 536,
+        "triangles": 804
+      },
+      "roof": {
+        "vertices": 312,
+        "triangles": 468
+      },
+      "cloth": {
+        "vertices": 160,
+        "triangles": 240
+      },
+      "light-strip": {
+        "vertices": 448,
+        "triangles": 672
+      },
+      "leaves-dark": {
+        "vertices": 472,
+        "triangles": 840
+      },
+      "copper": {
+        "vertices": 352,
+        "triangles": 504
+      },
+      "paving": {
+        "vertices": 8,
+        "triangles": 12
+      },
+      "soil": {
+        "vertices": 16,
+        "triangles": 24
+      },
+      "bark": {
+        "vertices": 496,
+        "triangles": 496
+      },
+      "leaves-light": {
+        "vertices": 720,
+        "triangles": 1344
+      }
+    },
+    "sha256": "36a10b1fd7fd6a57430d04eeeb109ccf82db67aa593d11a52fbdd08ef06e6cc6",
+    "id": "CL-H11-A",
+    "lod": true,
+    "editableSource": "work/tide-gate-a-lod.blend",
+    "blenderBounds": [
+      [
+        -47.0,
+        47.0
+      ],
+      [
+        -42.0,
+        42.0
+      ],
+      [
+        -0.26499998569488525,
+        131.39999389648438
+      ]
+    ],
+    "unit": "metre"
+  },
+  {
+    "file": "terrace-lantern-b.glb",
+    "bytes": 4220472,
+    "triangles": 55542,
+    "materials": {
+      "curtain-glass": {
+        "vertices": 3748,
+        "triangles": 1874
+      },
+      "spandrel": {
+        "vertices": 8504,
+        "triangles": 4660
+      },
+      "anodized": {
+        "vertices": 37408,
+        "triangles": 38360
+      },
+      "curtain-warm": {
+        "vertices": 2704,
+        "triangles": 1352
+      },
+      "light-strip": {
+        "vertices": 2356,
+        "triangles": 1578
+      },
+      "curtain-silver": {
+        "vertices": 1380,
+        "triangles": 690
+      },
+      "clear-glass": {
+        "vertices": 624,
+        "triangles": 672
+      },
+      "interior-floor": {
+        "vertices": 120,
+        "triangles": 180
+      },
+      "interior-wall": {
+        "vertices": 96,
+        "triangles": 144
+      },
+      "limestone": {
+        "vertices": 600,
+        "triangles": 900
+      },
+      "roof": {
+        "vertices": 296,
+        "triangles": 444
+      },
+      "cloth": {
+        "vertices": 224,
+        "triangles": 336
+      },
+      "leaves-dark": {
+        "vertices": 424,
+        "triangles": 768
+      },
+      "copper": {
+        "vertices": 304,
+        "triangles": 456
+      },
+      "paving": {
+        "vertices": 8,
+        "triangles": 12
+      },
+      "soil": {
+        "vertices": 16,
+        "triangles": 24
+      },
+      "bark": {
+        "vertices": 496,
+        "triangles": 496
+      },
+      "leaves-light": {
+        "vertices": 720,
+        "triangles": 1344
+      }
+    },
+    "adaptedSourceMeshes": 1,
+    "sha256": "f67548bb105b76645f41d3c5939d58cd764074a8a245b6f2360bea231d494b6b",
+    "id": "CL-H11-B",
+    "lod": false,
+    "editableSource": "work/terrace-lantern-b.blend",
+    "blenderBounds": [
+      [
+        -47.0,
+        47.0
+      ],
+      [
+        -42.0,
+        42.0
+      ],
+      [
+        -0.26499998569488525,
+        132.8000030517578
+      ]
+    ],
+    "unit": "metre"
+  },
+  {
+    "file": "terrace-lantern-b-lod.glb",
+    "bytes": 1382836,
+    "triangles": 18292,
+    "materials": {
+      "curtain-glass": {
+        "vertices": 1976,
+        "triangles": 988
+      },
+      "spandrel": {
+        "vertices": 4616,
+        "triangles": 2716
+      },
+      "curtain-warm": {
+        "vertices": 1420,
+        "triangles": 710
+      },
+      "curtain-silver": {
+        "vertices": 676,
+        "triangles": 338
+      },
+      "anodized": {
+        "vertices": 5024,
+        "triangles": 5976
+      },
+      "clear-glass": {
+        "vertices": 496,
+        "triangles": 608
+      },
+      "interior-floor": {
+        "vertices": 120,
+        "triangles": 180
+      },
+      "interior-wall": {
+        "vertices": 96,
+        "triangles": 144
+      },
+      "limestone": {
+        "vertices": 600,
+        "triangles": 900
+      },
+      "roof": {
+        "vertices": 296,
+        "triangles": 444
+      },
+      "cloth": {
+        "vertices": 224,
+        "triangles": 336
+      },
+      "light-strip": {
+        "vertices": 400,
+        "triangles": 600
+      },
+      "leaves-dark": {
+        "vertices": 424,
+        "triangles": 768
+      },
+      "copper": {
+        "vertices": 304,
+        "triangles": 456
+      },
+      "paving": {
+        "vertices": 8,
+        "triangles": 12
+      },
+      "soil": {
+        "vertices": 16,
+        "triangles": 24
+      },
+      "bark": {
+        "vertices": 496,
+        "triangles": 496
+      },
+      "leaves-light": {
+        "vertices": 720,
+        "triangles": 1344
+      }
+    },
+    "adaptedSourceMeshes": 1,
+    "sha256": "13065eeb44e00b89a642c9358c86a98456c2dd1b416bd0cd35ede6ef769c2801",
+    "id": "CL-H11-B",
+    "lod": true,
+    "editableSource": "work/terrace-lantern-b-lod.blend",
+    "blenderBounds": [
+      [
+        -47.0,
+        47.0
+      ],
+      [
+        -42.0,
+        42.0
+      ],
+      [
+        -0.26499998569488525,
+        132.8000030517578
+      ]
+    ],
+    "unit": "metre"
+  }
+]

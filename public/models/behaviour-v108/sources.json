@@ -1,0 +1,24 @@
+{
+  "license": "CC0-1.0",
+  "author": "CarbonTwin original procedural geometry",
+  "external_assets": [],
+  "paid_calls": 0,
+  "source_script": "scripts/build-v108-ecological-companions.py",
+  "files": [
+    {
+      "file": "cat.glb",
+      "bytes": 818296,
+      "sha256": "7a2286ed10c85df802ae6770e31cb473dc93302a3098e47dc032636dcf8a27e7"
+    },
+    {
+      "file": "cow.glb",
+      "bytes": 720084,
+      "sha256": "d207707cddf9290f76e54b37eeb068305837a2c80f437563d729d075351a11ff"
+    },
+    {
+      "file": "sheep.glb",
+      "bytes": 1046112,
+      "sha256": "8c418249f44f43c59f6c7c0918955736e6a07b2d39a1c72dfaa273f72e9fd653"
+    }
+  ]
+}

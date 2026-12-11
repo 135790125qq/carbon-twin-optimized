@@ -10,7 +10,7 @@ export async function onRequestGet(context) {
     region: info.region,
     endpointRegion: info.endpointRegion,
     workspaceConfigured: false,
-    publicBase: 'https://carbontwin.pages.dev',
+    publicBase: env.PUBLIC_SITE_URL || new URL(context.request.url).origin,
     humanDetection: info.humanDetection,
     imageTransport: info.imageTransport,
     quota: info.quota,

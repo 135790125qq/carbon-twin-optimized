@@ -1,0 +1,54 @@
+{
+  "asset_id": "TOWER_01_V17_MASSING_R1",
+  "status": "NEEDS_REWORK",
+  "units": "metres, provisional estimates",
+  "volumes": [
+    [
+      -0.5,
+      0,
+      37,
+      27,
+      7.5,
+      2
+    ],
+    [
+      -3.5,
+      1,
+      32,
+      23,
+      15.5,
+      2
+    ],
+    [
+      3.5,
+      2,
+      31,
+      22,
+      23.5,
+      2
+    ],
+    [
+      -4,
+      3,
+      25,
+      20,
+      31.5,
+      2
+    ],
+    [
+      5,
+      4,
+      29,
+      20,
+      39.5,
+      2
+    ]
+  ],
+  "limitations": [
+    "opaque proxy is not glass",
+    "no facade modules",
+    "no interior, vegetation or scene",
+    "proportions not independently reviewed",
+    "not the final building"
+  ]
+}

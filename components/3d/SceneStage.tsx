@@ -88,7 +88,10 @@ export default function SceneStage({children,label,fallback,sceneLights=true,pau
   // Reduced motion changes the render loop and animation amplitude; it must
   // never silently replace a real WebGL exhibit with a 2D poster. Users who
   // request reduced motion still deserve the same spatial model and controls.
-  const enabled=webgl||requested3d;
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => { setMobile(window.matchMedia('(max-width: 767px)').matches); }, []);
+  // Identity characters use their own renderer and remain 3D on phones.
+  const enabled=(webgl||requested3d)&&(!mobile||requested3d);
   const [pageVisible,setPageVisible]=useState(true);
   useEffect(()=>{if(!pauseWhenHidden)return;const update=()=>setPageVisible(!document.hidden);update();document.addEventListener('visibilitychange',update);return()=>document.removeEventListener('visibilitychange',update);},[pauseWhenHidden]);
   useEffect(()=>{
@@ -111,10 +114,10 @@ export default function SceneStage({children,label,fallback,sceneLights=true,pau
   const handleLowerResolution=useCallback((dpr:number)=>setAdaptiveDpr(current=>Math.min(current??1.25,dpr)),[]);
   const runtime=useSceneRuntime(enabled&&visible&&pageVisible,label);
   useEffect(()=>{if(runtime.generation>0)setFailed(false);},[runtime.generation]);
-  const mode:SceneMode=failed||runtime.error?'error-fallback':!enabled?'initializing':!visible?'offscreen':lost||runtime.lost?'context-lost':runtime.ready?'3d':runtime.phase==='error'?'error-fallback':runtime.phase==='rendered'?'rendering':runtime.phase;
+  const mode:SceneMode=failed||runtime.error?'error-fallback':!enabled?(mobile?'lite':'initializing'):!visible?'offscreen':lost||runtime.lost?'context-lost':runtime.ready?'3d':runtime.phase==='error'?'error-fallback':runtime.phase==='rendered'?'rendering':runtime.phase;
   useEffect(()=>onModeChange?.(mode),[mode,onModeChange]);
   const retry=()=>{runtime.retry();setRequested3d(true);setSlow(false);setFailed(false);setLost(false);setRevision(v=>v+1);};
-  const backup=<div className="stage-fallback"><span>2D / INTERACTIVE FIELD NOTES</span>{fallback}{runtime.error&&<p className="stage-error-reason">{runtime.error}</p>}{(!enabled||failed||lost||runtime.error)&&<button className="world-hotspot" onClick={retry}>重试三维视图</button>}</div>;
+  const backup=<div className="stage-fallback"><span>2D / INTERACTIVE FIELD NOTES</span>{fallback}{runtime.error&&<p className="stage-error-reason">{runtime.error}</p>}{(!enabled||failed||lost||runtime.error)&&<button className="world-hotspot" onClick={retry}>{mobile&&!requested3d?'加载三维场景':'重试三维视图'}</button>}</div>;
   return (
     <div ref={root} className="scene-stage" role="region" aria-label={label} data-mode={mode} data-load-state={runtime.phase} aria-busy={visible&&!runtime.ready&&!runtime.error} data-transparent={transparent || undefined}>
       {enabled && !failed && !runtime.error && resident && surface ? (

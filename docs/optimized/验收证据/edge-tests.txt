@@ -1,0 +1,21 @@
+
+> carbon-twin-optimized@0.2.0 test:edge
+> node --test tests/edge-chat.test.mjs
+
+✔ local introduction is labelled and works without a provider (23.67ms)
+✔ empty retrieval abstains without pretending to have sources (2.9666ms)
+✔ invalid values and malformed requests are rejected before calling a provider (1.9741ms)
+✔ missing provider is an explicit error for a knowledge question (2.79ms)
+✔ streams chunks before completion, validates citations, and shares deterministic math (3.3521ms)
+✔ unknown citations and executable actions never become verified answers (2.8472ms)
+✔ truncated upstream stream cannot be marked complete (1.2365ms)
+✔ a busy client is rate limited with a retry hint (3.0732ms)
+✔ cancelling the client stream aborts the upstream request (1.5041ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 133.45

@@ -1,0 +1,98 @@
+
+> carbon-twin-optimized@0.2.0 test:a1
+> node scripts/run-a1-tests.mjs
+
+
+Running 52 tests using 1 worker
+
+(node:24832) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  ok  1 __tests__\ai-executor.test.ts:10:5 › complete validated messages execute once; incomplete streams remain display-only (30ms)
+  ok  2 __tests__\ai-executor.test.ts:18:5 › HTML, oversized bodies, extra fields and untrusted targets never become actions (4ms)
+  ok  3 __tests__\ai-executor.test.ts:24:5 › streaming speech handles escapes without interpreting unfinished action fields (1ms)
+  ok  4 __tests__\ai-executor.test.ts:29:5 › all permanent quiz records survive temporary-history pruning (1ms)
+  ok  5 __tests__\ai-executor.test.ts:37:5 › retrieval returns bounded primary sources and prioritizes accounting boundaries (3ms)
+  ok  6 __tests__\ai-executor.test.ts:45:5 › retrieval omits unverified entries and returns no citations without matching terms (2ms)
+  ok  7 __tests__\ai-executor.test.ts:49:5 › scenario output changes with actual inputs and handles zero activity without NaN (1ms)
+  ok  8 __tests__\contracts.test.ts:4:5 › AI contract rejects unknown actions and unknown targets without executing anything (2ms)
+  ok  9 __tests__\contracts.test.ts:12:5 › storage contract rejects unprotected quiz records and unsupported versions (1ms)
+  ok 10 __tests__\contracts.test.ts:19:5 › worker control and calculation messages have separate validated identities (1ms)
+  ok 11 __tests__\copywriting.test.ts:4:5 › literary entries have unique IDs and text, metadata, and fourteen categories (1ms)
+  ok 12 __tests__\copywriting.test.ts:11:5 › selection is contextual, cycles and avoids immediate random repeats (2ms)
+  ok 13 __tests__\data-store.test.ts:6:5 › raw and visual values publish atomically, with immutable provenance and no exported setState (7ms)
+[EXPECTED error] [Security Alert] 拦截到非法直接写入！必须通过内部动作修改。 value
+[EXPECTED error] [Security Alert] 拦截到非法直接写入！必须通过内部动作修改。 value
+[EXPECTED error] [Security Alert] 拦截到非法直接写入！必须通过内部动作修改。 revision
+[EXPECTED error] [Security Alert] 禁止修改状态原型
+  ok 14 __tests__\data-store.test.ts:17:5 › deep set/delete/defineProperty/prototype mutations are blocked and logged (2ms)
+[EXPECTED error] [Security Alert] 非法计算结果已阻断
+[EXPECTED error] [Security Alert] 非法计算结果已阻断
+[EXPECTED error] [Security Alert] 非法计算结果已阻断
+[EXPECTED error] [Security Alert] 非法计算结果已阻断
+[EXPECTED error] [Security Alert] 非法计算结果已阻断
+[EXPECTED error] [Security Alert] 非法计算结果已阻断
+[EXPECTED error] [Security Alert] 非法计算结果已阻断
+[EXPECTED error] [Security Alert] 非法计算结果已阻断
+[EXPECTED error] [Security Alert] 非法计算结果已阻断
+  ok 15 __tests__\data-store.test.ts:30:5 › invalid raw values, normalized bounds and forged envelopes never enter state (3ms)
+  ok 16 __tests__\math.test.ts:5:5 › finite inputs: midpoint, monotonicity, saturation, negative slope and zero slope (2ms)
+  ok 17 __tests__\math.test.ts:14:5 › finite extreme subtraction and tiny slopes do not lose a representable result (1ms)
+[EXPECTED error] [Math Hub Error] 非法输入被拦截 { x: NaN, k: 0.1, x0: 0.5 }
+[EXPECTED error] [Math Hub Error] 非法输入被拦截 { x: 1, k: NaN, x0: 0.5 }
+[EXPECTED error] [Math Hub Error] 非法输入被拦截 { x: 1, k: 0.1, x0: NaN }
+[EXPECTED error] [Math Hub Error] 非法输入被拦截 { x: Infinity, k: 0.1, x0: 0.5 }
+[EXPECTED error] [Math Hub Error] 非法输入被拦截 { x: 1, k: Infinity, x0: 0.5 }
+[EXPECTED error] [Math Hub Error] 非法输入被拦截 { x: 1, k: 0.1, x0: Infinity }
+[EXPECTED error] [Math Hub Error] 非法输入被拦截 { x: -Infinity, k: 0.1, x0: 0.5 }
+[EXPECTED error] [Math Hub Error] 非法输入被拦截 { x: 1, k: -Infinity, x0: 0.5 }
+[EXPECTED error] [Math Hub Error] 非法输入被拦截 { x: 1, k: 0.1, x0: -Infinity }
+  ok 18 __tests__\math.test.ts:20:5 › NaN/Infinity in all three parameters returns neutral with explicit diagnostics (3ms)
+  ok 19 __tests__\math.test.ts:32:5 › mapping stays within [0,1] for a broad deterministic finite domain (769ms)
+  ok 20 __tests__\phase2-ai-roles.test.ts:8:5 › three role profiles are complete, distinct and free of credential material (6ms)
+  ok 21 __tests__\phase2-ai-roles.test.ts:29:5 › role names follow the three locked references (1ms)
+  ok 22 __tests__\phase2-ai-roles.test.ts:35:5 › system prompt section carries role scope/boundaries and forbids impersonating a vendor (3ms)
+  ok 23 __tests__\phase2-ai-roles.test.ts:46:5 › conversational intent detector only accepts greetings and self-introduction questions (3ms)
+  ok 24 __tests__\phase2-ai-roles.test.ts:63:5 › fallback introduction is deterministic, labelled and action-free (2ms)
+  ok 25 __tests__\phase2-ai-roles.test.ts:73:5 › provider resolution prefers Doubao only when both key and model are present (2ms)
+  ok 26 __tests__\phase2-ai-roles.test.ts:94:5 › chat guard enforces per-IP and global per-minute limits and resets on a new window (4ms)
+  ok 27 __tests__\phase2-completion.test.ts:5:5 › ASR error mapping is explicit about permission, device, network and abort (3ms)
+  ok 28 __tests__\phase2-completion.test.ts:19:5 › recognition text joining never double-spaces or drops interim speech (1ms)
+  ok 29 __tests__\phase2-completion.test.ts:27:5 › role-scoped retrieval stays bounded, verified-only and never invents evidence for no-match queries (10ms)
+  ok 30 __tests__\scene-retry.test.ts:4:5 › transient scene failures receive at most three bounded automatic retries (2ms)
+  ok 31 __tests__\scene-retry.test.ts:14:5 › permanent resource and renderer failures stay on manual recovery (1ms)
+  ok 32 __tests__\state-machine.test.ts:6:5 › legal transitions require ownership; LOCKED returns to its previous stable state (2ms)
+  ok 33 __tests__\state-machine.test.ts:20:5 › ten concurrent expansion requests produce one transition and nine refusals (1ms)
+  ok 34 __tests__\state-machine.test.ts:28:5 › invalid state edges and stale owners cannot complete or unlock a task (1ms)
+  ok 35 __tests__\state-machine.test.ts:37:5 › four-second fuse precisely cancels owned resources and resets once (1ms)
+  ok 36 __tests__\state-machine.test.ts:50:5 › old task timers do not reset a new owner; repeated disposal clears all resources (1ms)
+[EXPECTED error] [StateMachine Cleanup Error] injected-cleanup-failure
+  ok 37 __tests__\state-machine.test.ts:61:5 › one cleanup failure does not prevent remaining cleanups or unlocking (1ms)
+(node:24840) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  ok 38 __tests__\v124-city-safety.test.ts:10:5 › GPU fallback can reach all operating ledgers without a camera completion (3ms)
+  ok 39 __tests__\v124-city-safety.test.ts:23:5 › fallback switching preserves device settings and separates commercial electricity (1ms)
+  ok 40 __tests__\v124-city-safety.test.ts:33:5 › four artistic times remain independent from electricity and weather axes (3ms)
+LANDSCAPE_BUDGET {"triangles":10080,"draws":8}
+  ok 41 __tests__\v124-city-safety.test.ts:54:5 › landscape has bounded merged geometry and never mutates or disposes retained assets (43ms)
+  ok 42 __tests__\v124-city-safety.test.ts:62:5 › skyline retains source glass and releases both owned facade maps (119ms)
+[REAL WORKER] {"raw":88,"generation":2,"observationMs":892,"recoveryLogs":["[Worker Self-Healing] 后台计算线程假死，已自动重启恢复！ {reason: 后台计算线程心跳超时, nextGeneration: 2}"]}
+  ok 43 __tests__\worker-browser.spec.ts:5:5 › real Chrome module Worker: computation, forced termination, replay and cleanup (1.6s)
+  ok 44 __tests__\worker-client.test.ts:18:5 › start is lazy/idempotent; calculation waits for READY and publishes matching results (3ms)
+[EXPECTED warn] [Worker Self-Healing] 后台计算线程假死，已自动重启恢复！ { reason: '后台计算线程心跳超时', nextGeneration: 2 }
+  ok 45 __tests__\worker-client.test.ts:32:5 › 500ms foreground heartbeat threshold restarts and replays latest payload in a new generation (2ms)
+  ok 46 __tests__\worker-client.test.ts:52:5 › latest request wins, malformed/foreign responses are ignored, cancelled work cannot publish (1ms)
+[EXPECTED warn] [Worker Self-Healing] 后台计算线程假死，已自动重启恢复！ { reason: '后台计算线程心跳超时', nextGeneration: 2 }
+  ok 47 __tests__\worker-client.test.ts:66:5 › hidden tabs suspend timeout judgment, and foreground probes before restarting (1ms)
+[EXPECTED warn] [Worker Self-Healing] 后台计算线程假死，已自动重启恢复！ { reason: '后台计算线程心跳超时', nextGeneration: 2 }
+[EXPECTED warn] [Worker Self-Healing] 后台计算线程假死，已自动重启恢复！ { reason: '后台计算线程心跳超时', nextGeneration: 3 }
+[EXPECTED warn] [Worker Self-Healing] 后台计算线程假死，已自动重启恢复！ { reason: '后台计算线程心跳超时', nextGeneration: 4 }
+  ok 48 __tests__\worker-client.test.ts:77:5 › three failed recoveries terminate monitoring, release lock and report FAILED (2ms)
+  ok 49 __tests__\worker-client.test.ts:93:5 › mount/cleanup/remount is safe and removes every listener and owned timer (1ms)
+[EXPECTED warn] [Worker Self-Healing] 后台计算线程假死，已自动重启恢复！ { reason: '后台计算线程心跳超时', nextGeneration: 2 }
+  ok 50 __tests__\worker-client.test.ts:103:5 › startup timeout is distinct from heartbeat timeout and bounded if construction fails (1ms)
+  ok 51 __tests__\worker-client.test.ts:110:5 › invalid inputs do not lock the machine; mismatched result releases the owned lock (1ms)
+  ok 52 __tests__\worker-client.test.ts:121:5 › a stalled main thread probes first instead of falsely terminating a healthy worker (2ms)
+
+  52 passed (4.7s)

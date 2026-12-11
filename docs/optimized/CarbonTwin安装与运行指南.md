@@ -1,0 +1,38 @@
+# CarbonTwin 安装与运行指南
+
+## 1. 环境
+
+推荐 Node.js 24 LTS、npm 11。锁文件已更新，Wrangler 4.173.1 固定在开发依赖。Windows 浏览器测试默认使用 Edge；其他平台设置 `PLAYWRIGHT_CHANNEL` 为已安装的兼容浏览器通道。
+
+## 2. 首次运行
+
+进入 `代码规范/CarbonTwin项目源代码`，执行：
+
+```powershell
+npm ci
+npm run assets:verify
+npm run build
+npm run preview
+```
+
+访问 http://127.0.0.1:8788 。安装失败时先核对 npm 镜像是否同步所需版本；必要时使用 `npm ci --registry=https://registry.npmjs.org`。本地开发为 `npm run dev -- --hostname 127.0.0.1 --port 3014`，它只用于页面开发。完整 API 在 Pages 预览中检查。
+
+## 3. 资源恢复
+
+完整目录含 `public/`；236 个文件的实际总大小为 847245524 字节。`环境配置/runtime-assets.zip` 是同一份资源的离线包，SHA-256 见旁边的校验文件。先解压，再传入解压后的 public 路径：
+
+```powershell
+node scripts/restore-assets.mjs "D:/解压目录/public"
+```
+
+脚本对每项检查路径、大小与 SHA-256，只覆盖不匹配项；缺失时失败退出。不从旧站自动回退下载，也不把 node_modules、构建缓存或 API 密钥打入资源包。
+
+## 4. 可选云服务
+
+复制 `.env.example` 为 `.dev.vars`，仅在本地填写服务密钥。缺少凭据不影响静态构建与本地计算。正式项目的 Secrets 必须单独配置，旧项目的 Secrets 不会自动复制。详见《环境变量配置说明》。
+
+## 5. 检查与常见问题
+
+`npm run typecheck`、`npm run lint`、`npm run test:a1`、`npm run test:edge`、`npm run build`。
+
+若提示缺少模型，先运行资源校验；若 8788 被占用，可使用 `npm run preview -- --port 8790`。模型首次加载会受设备和磁盘影响，不代表计算失效。MediaPipe 构建仍有第三方动态依赖警告；这不被当作本项目的零运行风险证明。

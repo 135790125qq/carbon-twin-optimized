@@ -1,3 +1,5 @@
+> 优化版沿用原署名登记，未重新认定每项素材许可。已知待核验项保留于文末。
+
 # CarbonTwin 第三方资源及许可证说明
 
 > 本文档整理 CarbonTwin 实际使用的开源项目、三维模型、贴图、字体、影像与 AI 服务。**不能删除原有署名，也不能把第三方模型宣称为团队独立原创。** 所有条目来自工程内真实记录（`public/**/sources.json`、`ASSET-SOURCES.md`、`docs/academic-ai-assets/LICENSES.md`、`public/media/credits.json` 等）。未登记来源的资产单独列为“待核验”。
@@ -99,13 +101,13 @@
 | @playwright/test | 1.64.1 | Apache-2.0 | 浏览器测试 |
 | Blender（便携版 4.5 LTS / 5.2.3） | 制作工具 | GPL（应用程序本身） | 三维建模与导出；**不是产品运行时依赖**，导出的资产不受 GPL 传染 |
 
-> 依赖许可以 `node_modules/*/package.json` 中的 `license` 字段为准；上表为已核对或包声明明确者。若需逐包完整许可证清单，可在安装依赖后运行 `npx license-checker --summary` 生成（本轮未重新安装依赖，未生成完整清单）。
+> 依赖许可以 `node_modules/*/package.json` 中的 `license` 字段为准；上表为已核对或包声明明确者。若需逐包完整许可证清单，可在安装依赖后运行 `npx license-checker --summary` 生成（本轮已安装依赖，未另行生成全量 SPDX 清单）。
 
 ## 7. AI 服务与数据来源（非开源软件）
 
 | 服务/数据 | 提供方 | 使用方式 | 分发与费用边界 |
 |---|---|---|---|
-| DeepSeek Chat API | 深度求索 | 服务端调用 `deepseek-chat` | 按官方服务条款使用；密钥不入客户端；无付费套餐 |
+| DeepSeek Chat API | 深度求索 | 服务端调用 `deepseek-chat` | 按官方服务条款使用；密钥不入客户端；费用以服务商账户实际条款为准 |
 | 豆包 Seed-TTS 2.0 | 火山引擎 | 服务端调用语音合成 | 按官方服务条款；密钥不入客户端 |
 | Aidge 虚拟试穿 + 阿里云 OSS | 阿里云 | 服务端签名调用，私有桶临时图片 | 免费额度 30 张/90 天；用尽即停，不转按量付费 |
 | MediaPipe Pose Landmarker | Google | 浏览器本地推理 | Apache-2.0（代码/模型按官方条款） |

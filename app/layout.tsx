@@ -14,6 +14,7 @@ import './twin.css';
 import './atelier.css';
 import './world.css';
 import './fullsite.css';
+import './optimization.css';
 import GlobalChrome from '@/components/GlobalChrome';
 import Providers from '@/components/Providers';
 
@@ -21,8 +22,8 @@ const instrument = localFont({ src: [{ path: '../public/fonts/instrument-serif-l
 const manrope = localFont({ src: '../public/fonts/manrope-latin-variable.woff2', weight: '200 800', variable: '--font-manrope', display: 'swap', fallback: ['Arial', 'Microsoft YaHei', 'sans-serif'] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : process.env.URL ?? 'http://localhost:3000'),
-  title: "CarbonTwin — 城市碳足迹数字孪生",
+  metadataBase: new URL(process.env.PUBLIC_SITE_URL || 'https://carbontwin-optimized.pages.dev'),
+  title: "CarbonTwin — 碳排放与低碳生活交互平台",
   description: "三种身份，一个未来。在交互学习实验室探索碳知识，从权威资料出发，理解日常选择与城市系统的联系。",
   openGraph: { title: "CarbonTwin — See the unseen.", description: "One city. An invisible ledger. A different tomorrow.", images: ["/media/golden-hour.jpg"] },
 };

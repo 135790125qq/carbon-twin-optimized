@@ -1,0 +1,79 @@
+{
+  "file": "light-tower-v2.glb",
+  "bytes": 2651160,
+  "triangles": 36504,
+  "materials": {
+    "curtain-warm": {
+      "vertices": 1172,
+      "triangles": 586
+    },
+    "spandrel": {
+      "vertices": 6792,
+      "triangles": 4044
+    },
+    "anodized": {
+      "vertices": 26012,
+      "triangles": 26700
+    },
+    "curtain-silver": {
+      "vertices": 764,
+      "triangles": 382
+    },
+    "curtain-glass": {
+      "vertices": 4136,
+      "triangles": 2068
+    },
+    "office-glass": {
+      "vertices": 72,
+      "triangles": 36
+    },
+    "roof": {
+      "vertices": 136,
+      "triangles": 204
+    },
+    "limestone": {
+      "vertices": 376,
+      "triangles": 564
+    },
+    "leaf": {
+      "vertices": 128,
+      "triangles": 192
+    },
+    "copper": {
+      "vertices": 208,
+      "triangles": 312
+    },
+    "clear-glass": {
+      "vertices": 408,
+      "triangles": 612
+    },
+    "light-strip": {
+      "vertices": 184,
+      "triangles": 276
+    },
+    "interior-wall": {
+      "vertices": 72,
+      "triangles": 108
+    },
+    "interior-floor": {
+      "vertices": 56,
+      "triangles": 84
+    },
+    "cloth": {
+      "vertices": 224,
+      "triangles": 336
+    }
+  },
+  "sha256": "6a98bc8d6105e75bfa3b21e74b870398ff50aa253f6dc84492710bd240743f7e",
+  "id": "CL-T01",
+  "name": "光之塔",
+  "status": "candidate-unapproved",
+  "unit": "metre",
+  "dimensions": [
+    46,
+    133.8,
+    37
+  ],
+  "source": "scripts/build-citylight.py",
+  "license": "Original project-authored geometry and embedded textures; no reference image pixels"
+}

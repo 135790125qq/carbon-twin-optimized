@@ -60,7 +60,7 @@ export async function onRequestPost(context) {
       imageHeight: result.imageHeight,
       usageMap: result.usageMap,
       garment: result.garment,
-      notice: 'Aidge 真实生成成功；免费额度按成功处理张数扣减。照片已从临时 OSS 删除。',
+      notice: 'Aidge 真实生成成功；免费额度按成功处理张数扣减。系统已尝试删除临时照片，删除失败时可能暂时保留。',
     });
   } catch (error) {
     if (error instanceof TryOnError && error.code === 'invalid_garment') return json(400, { error: '服装 ID 不在七件白名单中。' });

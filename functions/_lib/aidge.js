@@ -55,7 +55,7 @@ export function providerInfo(env = {}) {
     model: 'AiTryOn',
     region: env.AIDGE_REGION || 'cn-beijing',
     endpointRegion: 'Beijing (aidge.cn-beijing.aliyuncs.com)',
-    imageTransport: 'Alibaba Cloud OSS private bucket + 15-minute presigned URL; deleted after each request',
+    imageTransport: 'Alibaba Cloud OSS private bucket + 15-minute presigned URL; best-effort deletion after each request',
     humanDetection: 'MediaPipe Pose Landmarker (browser local)',
     quota: 'Aidge 虚拟试穿免费额度 30 张 / 90 天；控制台已开启“免费额度用完即停”',
     reason: configured(env) ? null : '服务端未配置 Aidge AccessKey 或 OSS Bucket；不会上传照片，也不会调用 Aidge。',

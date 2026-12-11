@@ -1,0 +1,33 @@
+{
+  "assetId": "CL-G2-FACADE-14",
+  "status": "RESEARCH_NOT_PASSED",
+  "metres": [
+    9.8,
+    7.42,
+    6.7
+  ],
+  "triangles": 60600,
+  "drawMaterialGroups": 16,
+  "originalParts": {
+    "limestone": 15,
+    "parquet": 8,
+    "wall": 14,
+    "bronze": 32,
+    "frame": 32,
+    "glass": 10,
+    "light": 6,
+    "black": 77,
+    "screen": 3,
+    "chair-mesh": 80,
+    "paper": 2,
+    "fabric": 12,
+    "chrome": 64,
+    "porcelain": 3,
+    "soil": 3,
+    "leaf": 54
+  },
+  "sha256": "7c6bfca8acda739e926712151abe932d3901a6d4b9648073aa9d9e1122108b9b",
+  "bytes": 4281504,
+  "source": "C:\\Users\\23242\\Desktop\\CarbonTwin_App\\work\\citylight-v14-assets\\CL-G2-FACADE-14\\source.blend",
+  "script": "C:\\Users\\23242\\Desktop\\CarbonTwin_App\\scripts\\citylight\\build-v14-facade.py"
+}

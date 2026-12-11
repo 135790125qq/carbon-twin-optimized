@@ -51,23 +51,6 @@ function AIChatWindow({ identity, close, presentationQuestion }: { identity: Ide
     setReadingId(id);
     speakAnswer(text);
   };
-  // UI-level fallback trigger: some SDK paths never invoke the hook completion callback, so
-  // watch the busy -> idle transition and speak the last assistant message exactly once.
-  const prevBusy = useRef(false);
-  useEffect(() => {
-    const finished = prevBusy.current && !busy && !error;
-    prevBusy.current = busy;
-    if (!finished || !speechAutoSpeak) return;
-    const last = [...messages].reverse().find(m => m.role === 'assistant');
-    if (!last || autoHandled.current === last.id) return;
-    const raw = messageText(last);
-    const parsed = parseCompleteResponse(raw);
-    const text = parsed ? [parsed.speech, parsed.question].filter(Boolean).join('\n') || raw : raw;
-    if (!text) return;
-    autoHandled.current = last.id;
-    setReadingId(last.id);
-    speakAnswer(text);
-  }, [busy, error, messages, speechAutoSpeak, speakAnswer]);
   useEffect(()=>{if(presentationQuestion&&submittedPresentation.current!==presentationQuestion){submittedPresentation.current=presentationQuestion;void send(presentationQuestion);}},[presentationQuestion,send]);
   useEffect(()=>{const stop=()=>cancel();window.addEventListener('carbon-presentation-cancel',stop);return()=>window.removeEventListener('carbon-presentation-cancel',stop);},[cancel]);
   const scroll = useRef<HTMLDivElement>(null), input = useRef<HTMLInputElement>(null);
@@ -102,8 +85,8 @@ function AIChatWindow({ identity, close, presentationQuestion }: { identity: Ide
       {messages.map(message => {
         const raw = messageText(message), parsed = message.role === 'assistant' ? parseCompleteResponse(raw) : null;
         const speech = message.role === 'user' ? raw : parsed?.speech ?? preview(raw), citations = message.metadata?.citations ?? [];
-        const answer=`${speech}\n${parsed?.question??''}`,verified=!!parsed&&validateCitations(answer,citations)&&validateFactorUnits(answer)&&validateSourceAttribution(answer,citations),displayCitations=verified?usedCitations(answer,citations):[];
-        return <article key={message.id} className={`chat-message ${message.role}`}><span className="tiny-label">{message.role === 'user' ? 'YOU' : message.metadata?.mode === 'intro' ? `${message.metadata?.role ? roleProfile(message.metadata.role).name : role.name} · 角色介绍（非文献引用）` : verified?'EVIDENCE COACH / 引用编号已校验':'待核验 · 不作诊断'}</span><p>{renderCitations(speech, displayCitations)}</p>{message.role === 'assistant' && parsed && !busy && <button type="button" className="speech-read-button" onClick={() => { if (readingId === message.id && (speechPlayer.speaking || speechPlayer.loading || speechPlayer.paused)) speechPlayer.stop(); else { setReadingId(message.id); speechPlayer.speak([answer, verified && message.metadata?.calculationSummary].filter(Boolean).join('\n\n')); } }}>{readingId === message.id && (speechPlayer.speaking || speechPlayer.loading || speechPlayer.paused) ? '停止朗读' : '朗读回复'}</button>}{verified&&parsed?.storyboard && <AIStoryboard storyboard={parsed.storyboard}/>}{parsed?.question && <p className="coach-question">{renderCitations(parsed.question,displayCitations)}</p>}{verified&&message.metadata?.calculationSummary&&<p className="coach-question" style={{whiteSpace:'pre-line'}}>{message.metadata.calculationSummary}</p>}{displayCitations.length > 0 && <div className="chat-references">{displayCitations.map(c => <button key={c.id} onClick={() => cite(c)}>[{c.id}] {c.title} ↗</button>)}</div>}</article>;
+        const answer=`${speech}\n${parsed?.question??''}`,verified=message.metadata?.validated===true&&!busy&&!!parsed&&validateCitations(answer,citations)&&validateFactorUnits(answer)&&validateSourceAttribution(answer,citations),displayCitations=verified?usedCitations(answer,citations):[];
+        return <article key={message.id} className={`chat-message ${message.role}`}><span className="tiny-label">{message.role === 'user' ? 'YOU' : message.metadata?.mode === 'intro' ? `${message.metadata?.role ? roleProfile(message.metadata.role).name : role.name} · 角色介绍（非文献引用）` : busy?'正在生成 · 尚未核验':verified?'EVIDENCE COACH / 引用编号已校验':'待核验 · 不作诊断'}</span><p>{renderCitations(speech, displayCitations)}</p>{message.role === 'assistant' && message.metadata?.validated === true && parsed && !busy && <button type="button" className="speech-read-button" onClick={() => { if (readingId === message.id && (speechPlayer.speaking || speechPlayer.loading || speechPlayer.paused)) speechPlayer.stop(); else { setReadingId(message.id); speechPlayer.speak([answer, verified && message.metadata?.calculationSummary].filter(Boolean).join('\n\n')); } }}>{readingId === message.id && (speechPlayer.speaking || speechPlayer.loading || speechPlayer.paused) ? '停止朗读' : '朗读回复'}</button>}{verified&&parsed?.storyboard && <AIStoryboard storyboard={parsed.storyboard}/>}{parsed?.question && <p className="coach-question">{renderCitations(parsed.question,displayCitations)}</p>}{message.role === 'assistant'&&message.metadata?.calculationSummary&&<p className="coach-question" style={{whiteSpace:'pre-line'}}>{message.metadata.calculationSummary}</p>}{displayCitations.length > 0 && <div className="chat-references">{displayCitations.map(c => <button key={c.id} onClick={() => cite(c)}>[{c.id}] {c.title} ↗</button>)}</div>}</article>;
       })}
       {busy && <AIStoryboard streaming/>}{busy && <p className="stream-status" role="status"><span className="live-dot" /> {status === 'submitted' ? '检索文献与连接模型…' : '正在生成 · 可随时停止'}</p>}
       {(failure || error) && <div className="chat-error" role="alert">{failure || '连接暂时中断，本地计算与知识库依然可用。'}</div>}

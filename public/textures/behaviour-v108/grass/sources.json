@@ -1,0 +1,26 @@
+{
+  "asset": "aerial_grass_rock",
+  "source": "https://polyhaven.com/a/aerial_grass_rock",
+  "files": [
+    {
+      "file": "public\\textures\\behaviour-v108\\grass\\color.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_diff_1k.jpg",
+      "sha256": "57B8041BFE0D0F01430E4DBAAD45E7DDDDF0A9FC97317F90DBC51F7B0D9E1B5D",
+      "bytes": 666655
+    },
+    {
+      "file": "public\\textures\\behaviour-v108\\grass\\normal.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_nor_gl_1k.jpg",
+      "sha256": "1AA3E23BFF453F152E089B9F83AA36B4901651E019F7E2CA01D5331A9BBBDA78",
+      "bytes": 904956
+    },
+    {
+      "file": "public\\textures\\behaviour-v108\\grass\\roughness.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_rough_1k.jpg",
+      "sha256": "B9F3F76ABA74007F708333C0DBE73C52EB83EA0C4187A13E2E994F888A25114A",
+      "bytes": 362214
+    }
+  ],
+  "license": "CC0",
+  "license_url": "https://polyhaven.com/license"
+}

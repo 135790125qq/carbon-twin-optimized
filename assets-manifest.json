@@ -1,944 +1,1188 @@
-﻿{
-    "base":  "https://carbontwin.pages.dev",
-    "generatedAt":  "2026-11-18 14:05:09",
-    "fileCount":  234,
-    "totalBytes":  847245178,
-    "files":  [
-                  {
-                      "path":  "/audio/aircon-loop.wav",
-                      "bytes":  176444
-                  },
-                  {
-                      "path":  "/draco/draco_decoder.js",
-                      "bytes":  512465
-                  },
-                  {
-                      "path":  "/draco/draco_decoder.wasm",
-                      "bytes":  192420
-                  },
-                  {
-                      "path":  "/draco/draco_wasm_wrapper.js",
-                      "bytes":  58456
-                  },
-                  {
-                      "path":  "/environments/citylight/kloppenheim_06_puresky_1k.hdr",
-                      "bytes":  1173154
-                  },
-                  {
-                      "path":  "/environments/citylight/kloppenheim_06_puresky_4k.hdr",
-                      "bytes":  17385661
-                  },
-                  {
-                      "path":  "/environments/citylight/LICENSE.md",
-                      "bytes":  636
-                  },
-                  {
-                      "path":  "/fonts/instrument-serif-latin-italic.woff2",
-                      "bytes":  15684
-                  },
-                  {
-                      "path":  "/fonts/instrument-serif-latin-normal.woff2",
-                      "bytes":  15040
-                  },
-                  {
-                      "path":  "/fonts/instrument-serif-OFL.txt",
-                      "bytes":  4405
-                  },
-                  {
-                      "path":  "/fonts/instrument-serif.woff2",
-                      "bytes":  21032
-                  },
-                  {
-                      "path":  "/fonts/manrope-latin-variable.woff2",
-                      "bytes":  24436
-                  },
-                  {
-                      "path":  "/fonts/manrope-OFL.txt",
-                      "bytes":  4387
-                  },
-                  {
-                      "path":  "/fonts/manrope.woff2",
-                      "bytes":  24532
-                  },
-                  {
-                      "path":  "/garments/coat.png",
-                      "bytes":  341419
-                  },
-                  {
-                      "path":  "/garments/jacket.png",
-                      "bytes":  421993
-                  },
-                  {
-                      "path":  "/garments/jeans.png",
-                      "bytes":  404137
-                  },
-                  {
-                      "path":  "/garments/longsleeve.png",
-                      "bytes":  597866
-                  },
-                  {
-                      "path":  "/garments/shorts.png",
-                      "bytes":  882333
-                  },
-                  {
-                      "path":  "/garments/sweater.png",
-                      "bytes":  207294
-                  },
-                  {
-                      "path":  "/garments/trousers.png",
-                      "bytes":  113560
-                  },
-                  {
-                      "path":  "/garments/tshirt.png",
-                      "bytes":  116259
-                  },
-                  {
-                      "path":  "/garments/wool.png",
-                      "bytes":  148565
-                  },
-                  {
-                      "path":  "/media/ambient.mp3",
-                      "bytes":  769148
-                  },
-                  {
-                      "path":  "/media/city-poster.svg",
-                      "bytes":  2413232
-                  },
-                  {
-                      "path":  "/media/credits.json",
-                      "bytes":  2532
-                  },
-                  {
-                      "path":  "/media/deep-woods.jpg",
-                      "bytes":  121589
-                  },
-                  {
-                      "path":  "/media/deep-woods.mp4",
-                      "bytes":  9154070
-                  },
-                  {
-                      "path":  "/media/golden-hour.jpg",
-                      "bytes":  171901
-                  },
-                  {
-                      "path":  "/media/golden-hour.mp4",
-                      "bytes":  8375587
-                  },
-                  {
-                      "path":  "/media/quiet-dawn.jpg",
-                      "bytes":  87424
-                  },
-                  {
-                      "path":  "/media/quiet-dawn.mp4",
-                      "bytes":  205033
-                  },
-                  {
-                      "path":  "/media/sakura-poster.png",
-                      "bytes":  539265
-                  },
-                  {
-                      "path":  "/media/still-water.jpg",
-                      "bytes":  429694
-                  },
-                  {
-                      "path":  "/media/still-water.mp4",
-                      "bytes":  9702084
-                  },
-                  {
-                      "path":  "/media/avatars/business.png",
-                      "bytes":  25750
-                  },
-                  {
-                      "path":  "/media/avatars/city.png",
-                      "bytes":  29435
-                  },
-                  {
-                      "path":  "/media/avatars/student.png",
-                      "bytes":  27879
-                  },
-                  {
-                      "path":  "/media/explore-v10/culture-v5.webp",
-                      "bytes":  225162
-                  },
-                  {
-                      "path":  "/media/explore-v10/full-business-v108.webp",
-                      "bytes":  39984
-                  },
-                  {
-                      "path":  "/media/explore-v10/full-city-v108.webp",
-                      "bytes":  41586
-                  },
-                  {
-                      "path":  "/media/explore-v10/full-student-v108.webp",
-                      "bytes":  57644
-                  },
-                  {
-                      "path":  "/media/explore-v10/innovation-v5.webp",
-                      "bytes":  284552
-                  },
-                  {
-                      "path":  "/media/explore-v10/mobility-v5.webp",
-                      "bytes":  162586
-                  },
-                  {
-                      "path":  "/media/explore-v10/role-business-v108.webp",
-                      "bytes":  39984
-                  },
-                  {
-                      "path":  "/media/explore-v10/role-city-v108.webp",
-                      "bytes":  41586
-                  },
-                  {
-                      "path":  "/media/explore-v10/role-student-v108.webp",
-                      "bytes":  57644
-                  },
-                  {
-                      "path":  "/media/explore-v10/symbiosis-v6.webp",
-                      "bytes":  152690
-                  },
-                  {
-                      "path":  "/media/explore-v10/valley-v5.webp",
-                      "bytes":  323422
-                  },
-                  {
-                      "path":  "/media/explore-v10/valley-v8.webp",
-                      "bytes":  212320
-                  },
-                  {
-                      "path":  "/media/explore-v10/waterfront-v5.webp",
-                      "bytes":  187714
-                  },
-                  {
-                      "path":  "/mediapipe/pose_landmarker_full.task",
-                      "bytes":  9398198
-                  },
-                  {
-                      "path":  "/mediapipe/pose_landmarker_lite.task",
-                      "bytes":  5777746
-                  },
-                  {
-                      "path":  "/mediapipe/wasm/vision_wasm_internal.js",
-                      "bytes":  336624
-                  },
-                  {
-                      "path":  "/mediapipe/wasm/vision_wasm_internal.wasm",
-                      "bytes":  14665716
-                  },
-                  {
-                      "path":  "/mediapipe/wasm/vision_wasm_module_internal.js",
-                      "bytes":  336662
-                  },
-                  {
-                      "path":  "/mediapipe/wasm/vision_wasm_module_internal.wasm",
-                      "bytes":  14665738
-                  },
-                  {
-                      "path":  "/mediapipe/wasm/vision_wasm_nosimd_internal.js",
-                      "bytes":  204669
-                  },
-                  {
-                      "path":  "/mediapipe/wasm/vision_wasm_nosimd_internal.wasm",
-                      "bytes":  10647962
-                  },
-                  {
-                      "path":  "/models/denim_jacket.glb",
-                      "bytes":  6614128
-                  },
-                  {
-                      "path":  "/models/denim_jacket.sources.json",
-                      "bytes":  1304
-                  },
-                  {
-                      "path":  "/models/avatars/business.glb",
-                      "bytes":  1386976
-                  },
-                  {
-                      "path":  "/models/avatars/city.glb",
-                      "bytes":  1414840
-                  },
-                  {
-                      "path":  "/models/avatars/student.glb",
-                      "bytes":  1412284
-                  },
-                  {
-                      "path":  "/models/behaviour-v108/cat.glb",
-                      "bytes":  818296
-                  },
-                  {
-                      "path":  "/models/behaviour-v108/cow.glb",
-                      "bytes":  720084
-                  },
-                  {
-                      "path":  "/models/behaviour-v108/sheep.glb",
-                      "bytes":  1046112
-                  },
-                  {
-                      "path":  "/models/behaviour-v108/sources.json",
-                      "bytes":  666
-                  },
-                  {
-                      "path":  "/models/behaviour-v113-candidate/woodland-companion-v113e.glb",
-                      "bytes":  3147444
-                  },
-                  {
-                      "path":  "/models/behaviour-v123/courtyard-tree.glb",
-                      "bytes":  52288
-                  },
-                  {
-                      "path":  "/models/behaviour-v123/courtyard-tree.sources.json",
-                      "bytes":  448
-                  },
-                  {
-                      "path":  "/models/characters-v10/CT_Citizen_Rain_LOD_v1.glb",
-                      "bytes":  665524
-                  },
-                  {
-                      "path":  "/models/characters-v12-candidate/CT_Business_Explore_v123g-lite.glb",
-                      "bytes":  10789132
-                  },
-                  {
-                      "path":  "/models/characters-v12-candidate/CT_Business_Explore_v123g.glb",
-                      "bytes":  15413780
-                  },
-                  {
-                      "path":  "/models/characters-v12-candidate/CT_City_Explore_v123e-lite.glb",
-                      "bytes":  15803632
-                  },
-                  {
-                      "path":  "/models/characters-v12-candidate/CT_City_Explore_v123e.glb",
-                      "bytes":  21921180
-                  },
-                  {
-                      "path":  "/models/characters-v12-candidate/CT_Student_Explore_v123b-lite.glb",
-                      "bytes":  16081048
-                  },
-                  {
-                      "path":  "/models/characters-v12-candidate/CT_Student_Explore_v123b.glb",
-                      "bytes":  21731036
-                  },
-                  {
-                      "path":  "/models/characters-v13-candidate/CT_Student_Explore_v132.glb",
-                      "bytes":  23549792
-                  },
-                  {
-                      "path":  "/models/characters-v13-candidate/CT_Student_Explore_v133-web.glb",
-                      "bytes":  8084896
-                  },
-                  {
-                      "path":  "/models/characters-v13-candidate/CT_Student_Explore_v134-lite.glb",
-                      "bytes":  19046304
-                  },
-                  {
-                      "path":  "/models/characters-v13-candidate/CT_Student_Explore_v134-web.glb",
-                      "bytes":  24215708
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/CT_Student_Explore_Master_v135-lite.glb",
-                      "bytes":  19521420
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/CT_Student_Explore_Master_v135.glb",
-                      "bytes":  24256060
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/manifest.json",
-                      "bytes":  2302
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/eyeline_enh.png",
-                      "bytes":  108281
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/eyeline_final.png",
-                      "bytes":  91930
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/eyeline_new.png",
-                      "bytes":  8817
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/face_skin_enh.png",
-                      "bytes":  3678686
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/face_skin_final.png",
-                      "bytes":  3051623
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/face_skin_new.png",
-                      "bytes":  4159381
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/hair_back_enh.png",
-                      "bytes":  213102
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/hair_back_final.png",
-                      "bytes":  229892
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/hair_back_new.png",
-                      "bytes":  4091721
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/hair_front_enh.png",
-                      "bytes":  109387
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/hair_front_final.png",
-                      "bytes":  117375
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/hair_front_new.png",
-                      "bytes":  2051468
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/hair_normal_new.png",
-                      "bytes":  113982
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/iris_big.png",
-                      "bytes":  278056
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/iris_enh.png",
-                      "bytes":  242863
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/iris_new.png",
-                      "bytes":  210711
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/jacket_new.png",
-                      "bytes":  5246716
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/lash_card.png",
-                      "bytes":  5193
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/mouth_enh.png",
-                      "bytes":  60145
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/mouth_final.png",
-                      "bytes":  60145
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/mouth_new.png",
-                      "bytes":  83409
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/pants_new.png",
-                      "bytes":  5097676
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/plait_enh.png",
-                      "bytes":  492843
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/plait_final.png",
-                      "bytes":  592547
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/plait_new.png",
-                      "bytes":  1069752
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/plait_normal_new.png",
-                      "bytes":  84684
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/plait_normal_strong.png",
-                      "bytes":  749471
-                  },
-                  {
-                      "path":  "/models/characters-v13-master/student/textures/twill_normal_new.png",
-                      "bytes":  169977
-                  },
-                  {
-                      "path":  "/models/characters-v1311-candidate/CT_Student_Explore_v1311A_desktop.glb",
-                      "bytes":  24559236
-                  },
-                  {
-                      "path":  "/models/characters-v1311-candidate/CT_Student_Explore_v1311A_mobile.glb",
-                      "bytes":  19757696
-                  },
-                  {
-                      "path":  "/models/characters-v1311-candidate/CT_Student_Explore_v1311C_desktop.glb",
-                      "bytes":  24660080
-                  },
-                  {
-                      "path":  "/models/characters-v1311-candidate/CT_Student_Explore_v1311C_mobile.glb",
-                      "bytes":  19662340
-                  },
-                  {
-                      "path":  "/models/characters-v1311-candidate/CT_Student_Explore_v1311D_desktop.glb",
-                      "bytes":  24956968
-                  },
-                  {
-                      "path":  "/models/characters-v1311-candidate/CT_Student_Explore_v1311D_mobile.glb",
-                      "bytes":  20082924
-                  },
-                  {
-                      "path":  "/models/characters-v1312-candidate/CT_Student_Explore_v1312A_desktop.glb",
-                      "bytes":  24960148
-                  },
-                  {
-                      "path":  "/models/characters-v1312-candidate/CT_Student_Explore_v1312A_mobile.glb",
-                      "bytes":  20082176
-                  },
-                  {
-                      "path":  "/models/characters-v136-candidate/CT_Student_Explore_Master_v136_E-lite.glb",
-                      "bytes":  4615636
-                  },
-                  {
-                      "path":  "/models/characters-v136-candidate/CT_Student_Explore_Master_v136_E.glb",
-                      "bytes":  9747828
-                  },
-                  {
-                      "path":  "/models/characters-v137-candidate/CT_Student_Explore_v137C_desktop.glb",
-                      "bytes":  24658324
-                  },
-                  {
-                      "path":  "/models/characters-v137-candidate/CT_Student_Explore_v137C_mobile.glb",
-                      "bytes":  19741184
-                  },
-                  {
-                      "path":  "/models/characters-v138-candidate/CT_Student_Explore_v138B_desktop.glb",
-                      "bytes":  24662380
-                  },
-                  {
-                      "path":  "/models/characters-v138-candidate/CT_Student_Explore_v138B_mobile.glb",
-                      "bytes":  19752204
-                  },
-                  {
-                      "path":  "/models/characters-v139-candidate/CT_Student_Explore_v139A_desktop.glb",
-                      "bytes":  24653612
-                  },
-                  {
-                      "path":  "/models/characters-v139-candidate/CT_Student_Explore_v139A_mobile.glb",
-                      "bytes":  19755416
-                  },
-                  {
-                      "path":  "/models/city-studies/ASSET-SOURCES.md",
-                      "bytes":  2442
-                  },
-                  {
-                      "path":  "/models/city-studies/b01-diagrid-lod.glb",
-                      "bytes":  499388
-                  },
-                  {
-                      "path":  "/models/city-studies/b01-diagrid.glb",
-                      "bytes":  3045132
-                  },
-                  {
-                      "path":  "/models/city-studies/b02-spiral-lod.glb",
-                      "bytes":  734996
-                  },
-                  {
-                      "path":  "/models/city-studies/b02-spiral.glb",
-                      "bytes":  4629012
-                  },
-                  {
-                      "path":  "/models/city-studies/b03-deco-lod.glb",
-                      "bytes":  332404
-                  },
-                  {
-                      "path":  "/models/city-studies/b03-deco.glb",
-                      "bytes":  1627172
-                  },
-                  {
-                      "path":  "/models/city-studies/manifest.json",
-                      "bytes":  8897
-                  },
-                  {
-                      "path":  "/models/city-studies/pedestrian.glb",
-                      "bytes":  16832
-                  },
-                  {
-                      "path":  "/models/city-studies/potsdamer_platz_1k.hdr",
-                      "bytes":  1540678
-                  },
-                  {
-                      "path":  "/models/city-studies/vehicle-bus.glb",
-                      "bytes":  37228
-                  },
-                  {
-                      "path":  "/models/city-studies/vehicle-delivery.glb",
-                      "bytes":  25780
-                  },
-                  {
-                      "path":  "/models/city-studies/vehicle-electric.glb",
-                      "bytes":  25816
-                  },
-                  {
-                      "path":  "/models/city-studies/vehicle-sedan.glb",
-                      "bytes":  25328
-                  },
-                  {
-                      "path":  "/models/city-studies/vehicle-taxi.glb",
-                      "bytes":  26884
-                  },
-                  {
-                      "path":  "/models/city-studies/venice_sunset_1k.hdr",
-                      "bytes":  1440400
-                  },
-                  {
-                      "path":  "/models/citylight/light-tower-v1.glb",
-                      "bytes":  2597960
-                  },
-                  {
-                      "path":  "/models/citylight/light-tower-v2.glb",
-                      "bytes":  2651160
-                  },
-                  {
-                      "path":  "/models/citylight/manifest-v1.json",
-                      "bytes":  1555
-                  },
-                  {
-                      "path":  "/models/citylight/manifest-v2.json",
-                      "bytes":  1635
-                  },
-                  {
-                      "path":  "/models/citylight/manifest.json",
-                      "bytes":  1635
-                  },
-                  {
-                      "path":  "/models/citylight/v11/manifest.json",
-                      "bytes":  8262
-                  },
-                  {
-                      "path":  "/models/citylight/v11/terrace-lantern-b-lod.glb",
-                      "bytes":  1382836
-                  },
-                  {
-                      "path":  "/models/citylight/v11/terrace-lantern-b.glb",
-                      "bytes":  4220472
-                  },
-                  {
-                      "path":  "/models/citylight/v11/tide-gate-a-lod.glb",
-                      "bytes":  1679736
-                  },
-                  {
-                      "path":  "/models/citylight/v11/tide-gate-a.glb",
-                      "bytes":  5710028
-                  },
-                  {
-                      "path":  "/models/citylight/v12/light-court-lod.glb",
-                      "bytes":  4137180
-                  },
-                  {
-                      "path":  "/models/citylight/v12/light-court.glb",
-                      "bytes":  25444628
-                  },
-                  {
-                      "path":  "/models/citylight/v12/manifest.json",
-                      "bytes":  11687
-                  },
-                  {
-                      "path":  "/models/citylight/v12/sample-room-night-irradiance-r28c.png",
-                      "bytes":  212237
-                  },
-                  {
-                      "path":  "/models/citylight/v12/sample-room-night-irradiance-r28d.png",
-                      "bytes":  635129
-                  },
-                  {
-                      "path":  "/models/citylight/v12/sample-room-night-irradiance-r29.png",
-                      "bytes":  2777179
-                  },
-                  {
-                      "path":  "/models/citylight/v12/sample-room-night-irradiance-r31.png",
-                      "bytes":  2649373
-                  },
-                  {
-                      "path":  "/models/citylight/v12/sample-room-night-irradiance-r32.png",
-                      "bytes":  3341328
-                  },
-                  {
-                      "path":  "/models/citylight/v14-lab/facade-specimen.glb",
-                      "bytes":  4281504
-                  },
-                  {
-                      "path":  "/models/citylight/v14-lab/manifest.json",
-                      "bytes":  818
-                  },
-                  {
-                      "path":  "/models/citylight/v14-lab/resources/concrete_tiles_02_diff_1k.jpg",
-                      "bytes":  599451
-                  },
-                  {
-                      "path":  "/models/citylight/v14-lab/resources/concrete_tiles_02_nor_gl_1k.jpg",
-                      "bytes":  649927
-                  },
-                  {
-                      "path":  "/models/citylight/v14-lab/resources/concrete_tiles_02_rough_1k.jpg",
-                      "bytes":  170230
-                  },
-                  {
-                      "path":  "/models/citylight/v14-lab/resources/sources.json",
-                      "bytes":  1979
-                  },
-                  {
-                      "path":  "/models/citylight/v14-lab/resources/venice_sunset_1k.hdr",
-                      "bytes":  1440400
-                  },
-                  {
-                      "path":  "/models/citylight/v16-study/r2/crystal.glb",
-                      "bytes":  2505400
-                  },
-                  {
-                      "path":  "/models/citylight/v16-study/r2/manifest.json",
-                      "bytes":  55483
-                  },
-                  {
-                      "path":  "/models/citylight/v16-study/r2/terrace.glb",
-                      "bytes":  2592984
-                  },
-                  {
-                      "path":  "/models/citylight/v16-study/r3/crystal.glb",
-                      "bytes":  2381916
-                  },
-                  {
-                      "path":  "/models/citylight/v16-study/r3/manifest.json",
-                      "bytes":  56689
-                  },
-                  {
-                      "path":  "/models/citylight/v16-study/r3/terrace.glb",
-                      "bytes":  2256368
-                  },
-                  {
-                      "path":  "/models/citylight/v17/massing-r1/manifest.json",
-                      "bytes":  747
-                  },
-                  {
-                      "path":  "/models/citylight/v17/massing-r1/tower01-massing.glb",
-                      "bytes":  84764
-                  },
-                  {
-                      "path":  "/models/clothing/jacket.glb",
-                      "bytes":  947364
-                  },
-                  {
-                      "path":  "/models/clothing/jeans.glb",
-                      "bytes":  2743972
-                  },
-                  {
-                      "path":  "/models/clothing/shorts.glb",
-                      "bytes":  339944
-                  },
-                  {
-                      "path":  "/models/clothing/sources.json",
-                      "bytes":  6566
-                  },
-                  {
-                      "path":  "/models/clothing/sweater.glb",
-                      "bytes":  380772
-                  },
-                  {
-                      "path":  "/models/clothing/trousers.glb",
-                      "bytes":  900796
-                  },
-                  {
-                      "path":  "/models/clothing/tshirt.glb",
-                      "bytes":  221752
-                  },
-                  {
-                      "path":  "/models/clothing/textures/denim_fabric-Diffuse.jpg",
-                      "bytes":  886486
-                  },
-                  {
-                      "path":  "/models/clothing/textures/denim_fabric-nor_gl.jpg",
-                      "bytes":  474669
-                  },
-                  {
-                      "path":  "/models/clothing/textures/fabric_pattern_05-nor_gl.jpg",
-                      "bytes":  903085
-                  },
-                  {
-                      "path":  "/models/clothing/textures/knitted_fleece-Diffuse.jpg",
-                      "bytes":  887569
-                  },
-                  {
-                      "path":  "/models/clothing/textures/knitted_fleece-nor_gl.jpg",
-                      "bytes":  1128139
-                  },
-                  {
-                      "path":  "/models/draco/draco_decoder.js",
-                      "bytes":  512465
-                  },
-                  {
-                      "path":  "/models/draco/draco_decoder.wasm",
-                      "bytes":  192420
-                  },
-                  {
-                      "path":  "/models/draco/draco_wasm_wrapper.js",
-                      "bytes":  58456
-                  },
-                  {
-                      "path":  "/models/research/CT_AcademicPlant_LOD.glb",
-                      "bytes":  954820
-                  },
-                  {
-                      "path":  "/models/research/CT_LibraryShelf_v104.glb",
-                      "bytes":  1497684
-                  },
-                  {
-                      "path":  "/models/twin/aircon.glb",
-                      "bytes":  603424
-                  },
-                  {
-                      "path":  "/models/twin/barChair.glb",
-                      "bytes":  370632
-                  },
-                  {
-                      "path":  "/models/twin/city.glb",
-                      "bytes":  185960
-                  },
-                  {
-                      "path":  "/models/twin/coffeeCart.glb",
-                      "bytes":  485280
-                  },
-                  {
-                      "path":  "/models/twin/desk.glb",
-                      "bytes":  168272
-                  },
-                  {
-                      "path":  "/models/twin/facade.glb",
-                      "bytes":  929044
-                  },
-                  {
-                      "path":  "/models/twin/interior.hdr",
-                      "bytes":  1476953
-                  },
-                  {
-                      "path":  "/models/twin/kettle.glb",
-                      "bytes":  383004
-                  },
-                  {
-                      "path":  "/models/twin/night.hdr",
-                      "bytes":  1745132
-                  },
-                  {
-                      "path":  "/models/twin/plant.glb",
-                      "bytes":  636960
-                  },
-                  {
-                      "path":  "/models/twin/sofa.glb",
-                      "bytes":  187652
-                  },
-                  {
-                      "path":  "/models/twin/sofaModern.glb",
-                      "bytes":  272024
-                  },
-                  {
-                      "path":  "/models/twin/sources.json",
-                      "bytes":  2341
-                  },
-                  {
-                      "path":  "/models/twin/table.glb",
-                      "bytes":  148908
-                  },
-                  {
-                      "path":  "/models/twin/television.glb",
-                      "bytes":  140208
-                  },
-                  {
-                      "path":  "/models/twin/wood-color.jpg",
-                      "bytes":  721641
-                  },
-                  {
-                      "path":  "/models/twin/wood-normal.jpg",
-                      "bytes":  515725
-                  },
-                  {
-                      "path":  "/models/twin/wood-rough.jpg",
-                      "bytes":  560815
-                  },
-                  {
-                      "path":  "/models/urban-vegetation/CT_ParkTree_Hero_v4.glb",
-                      "bytes":  12747772
-                  },
-                  {
-                      "path":  "/models/urban-vegetation/CT_ParkTree_StreetLite_v3.glb",
-                      "bytes":  1326004
-                  },
-                  {
-                      "path":  "/models/urban-vegetation/CT_ParkTree_Web_v3.glb",
-                      "bytes":  6975580
-                  },
-                  {
-                      "path":  "/textures/home-grain.png",
-                      "bytes":  25800
-                  },
-                  {
-                      "path":  "/textures/behaviour-v108/grass/color.jpg",
-                      "bytes":  666655
-                  },
-                  {
-                      "path":  "/textures/behaviour-v108/grass/normal.jpg",
-                      "bytes":  904956
-                  },
-                  {
-                      "path":  "/textures/behaviour-v108/grass/roughness.jpg",
-                      "bytes":  362214
-                  },
-                  {
-                      "path":  "/textures/behaviour-v108/grass/sources.json",
-                      "bytes":  1134
-                  },
-                  {
-                      "path":  "/textures/characters-v11/business-emerald-brocade.png",
-                      "bytes":  38941
-                  },
-                  {
-                      "path":  "/textures/characters-v11/business-midnight-pinstripe.png",
-                      "bytes":  27164
-                  },
-                  {
-                      "path":  "/textures/characters-v11/city-ivory-wool.png",
-                      "bytes":  21650
-                  },
-                  {
-                      "path":  "/textures/characters-v11/student-lavender-canvas.png",
-                      "bytes":  21058
-                  },
-                  {
-                      "path":  "/textures/characters-v11/student-sand-cargo.png",
-                      "bytes":  22608
-                  },
-                  {
-                      "path":  "/textures/research/natural-earth-land.png",
-                      "bytes":  13800
-                  },
-                  {
-                      "path":  "/textures/research/SOURCES.md",
-                      "bytes":  613
-                  },
-                  {
-                      "path":  "/textures/research/library-floor-v104/color.jpg",
-                      "bytes":  729028
-                  },
-                  {
-                      "path":  "/textures/research/library-floor-v104/normal.jpg",
-                      "bytes":  434460
-                  },
-                  {
-                      "path":  "/textures/research/library-floor-v104/roughness.jpg",
-                      "bytes":  548918
-                  },
-                  {
-                      "path":  "/textures/sakura/bark-color.jpg",
-                      "bytes":  659592
-                  },
-                  {
-                      "path":  "/textures/sakura/bark-normal.jpg",
-                      "bytes":  1015623
-                  },
-                  {
-                      "path":  "/textures/sakura/bark-roughness.jpg",
-                      "bytes":  337946
-                  }
-              ]
+{
+  "version": "2026-12-12",
+  "description": "优化版全部 public 资源；校验依据为交付时实际文件。旧站恢复记录另存。",
+  "files": [
+    {
+      "path": "/_headers",
+      "bytes": 298,
+      "sha256": "042f9e6477916b86afa55fe5c2521985a5e9269f1bf13119df7edfcb5e3890a0"
+    },
+    {
+      "path": "/_routes.json",
+      "bytes": 48,
+      "sha256": "360e860744356015a17e9e78ab59916576d7d31cea7a05e72d66a850bf17b56a"
+    },
+    {
+      "path": "/audio/aircon-loop.wav",
+      "bytes": 176444,
+      "sha256": "59a3ae0d8aae5977f85d19938535f435950c1553390c5cbccc3ee8f46aff40db"
+    },
+    {
+      "path": "/draco/draco_decoder.js",
+      "bytes": 512465,
+      "sha256": "8625489da79a805f4f2a7d511c3e52d8b4085608a9d2a4d5f4f9de5db0aea04f"
+    },
+    {
+      "path": "/draco/draco_decoder.wasm",
+      "bytes": 192420,
+      "sha256": "a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac"
+    },
+    {
+      "path": "/draco/draco_wasm_wrapper.js",
+      "bytes": 58456,
+      "sha256": "8bb2952d2ba7d67e1414f8df819410cb0434a666be53f671fff75f68843d76f6"
+    },
+    {
+      "path": "/environments/citylight/kloppenheim_06_puresky_1k.hdr",
+      "bytes": 1173154,
+      "sha256": "206c67e3a1b992282821cf06662bdd69bbb4915c1c4444a66338a40d6a7d4e34"
+    },
+    {
+      "path": "/environments/citylight/kloppenheim_06_puresky_4k.hdr",
+      "bytes": 17385661,
+      "sha256": "1bebd7cbbfb5c48a642f03d93bffbabb2c42d0b109061f37a72259d1cbdb3053"
+    },
+    {
+      "path": "/environments/citylight/LICENSE.md",
+      "bytes": 636,
+      "sha256": "0b22057f5419ecb2cae35861584776ddc44252b72da6e159df0b9fb38b547007"
+    },
+    {
+      "path": "/fonts/instrument-serif-latin-italic.woff2",
+      "bytes": 15684,
+      "sha256": "6ee678c33f388dd7ba59700ebea635deb98821baafd817b09891f7927177f702"
+    },
+    {
+      "path": "/fonts/instrument-serif-latin-normal.woff2",
+      "bytes": 15040,
+      "sha256": "60c06664b5a95c7de6cc3e00d1f9034d78bd1e40b564016b241674449a067d4d"
+    },
+    {
+      "path": "/fonts/instrument-serif-OFL.txt",
+      "bytes": 4405,
+      "sha256": "129ed7618959716959f2941fdd5b49e0ad6e6c1d78726761786a00253d865521"
+    },
+    {
+      "path": "/fonts/instrument-serif.woff2",
+      "bytes": 21032,
+      "sha256": "5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31"
+    },
+    {
+      "path": "/fonts/manrope-latin-variable.woff2",
+      "bytes": 24436,
+      "sha256": "8bd97e6bbbc1f602a8f791530eed1064c9a357d5731bbc76e3fc587fb068728f"
+    },
+    {
+      "path": "/fonts/manrope-OFL.txt",
+      "bytes": 4387,
+      "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+    },
+    {
+      "path": "/fonts/manrope.woff2",
+      "bytes": 24532,
+      "sha256": "8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e"
+    },
+    {
+      "path": "/garments/coat.png",
+      "bytes": 341419,
+      "sha256": "5e601270ae41d43b4ca9db066355aefa9d4bf7278a03e7ed51197bd19ba34c34"
+    },
+    {
+      "path": "/garments/jacket.png",
+      "bytes": 421993,
+      "sha256": "767de01c67fd4ae9c1bf014f6ca95bfa9cc3f4fcc26dcf1d30026c64ca212e25"
+    },
+    {
+      "path": "/garments/jeans.png",
+      "bytes": 404137,
+      "sha256": "4a600b7befccdb45d338ce13f6a9c38232d08b58fa0d7f644ad649d75af9dfe4"
+    },
+    {
+      "path": "/garments/longsleeve.png",
+      "bytes": 597866,
+      "sha256": "fbb92e6e9d73b4890522c3c088a1fdc3700fea6605ee3261e6a4b0a6e71cfb9d"
+    },
+    {
+      "path": "/garments/shorts.png",
+      "bytes": 882333,
+      "sha256": "1c469fa13a6f112b615bdcf7bd2f5a388f32348fc4ffbc5a4d56dedea23888f1"
+    },
+    {
+      "path": "/garments/sweater.png",
+      "bytes": 207294,
+      "sha256": "91cd3a2fe689ee192e8939d16ec481929b9929de40bd49b49e7534d096f9eb02"
+    },
+    {
+      "path": "/garments/trousers.png",
+      "bytes": 113560,
+      "sha256": "d219ffab45726839e27b1afcbaad8b7612f7e5aae4829eb1ab13a796fde89223"
+    },
+    {
+      "path": "/garments/tshirt.png",
+      "bytes": 116259,
+      "sha256": "38a5cba14d22905561c4de307eed31cd172b9522d0fdded5bb99ab95c5e88199"
+    },
+    {
+      "path": "/garments/wool.png",
+      "bytes": 148565,
+      "sha256": "96451c7704c13189eb53e1dcc76cd7ca1943d8d52f126d912afb6982fabc9c3e"
+    },
+    {
+      "path": "/media/ambient.mp3",
+      "bytes": 769148,
+      "sha256": "0993349f3f617845e916144a4399c5a70aeba1f87d8e99d79024258284f792bb"
+    },
+    {
+      "path": "/media/avatars/business.png",
+      "bytes": 25750,
+      "sha256": "e4e20e1305a86cc74a0c75da4555bd0f971e4645b08271aaa50b2d31f854cbf2"
+    },
+    {
+      "path": "/media/avatars/city.png",
+      "bytes": 29435,
+      "sha256": "b5e91e8d38dece7d425c5b125a79eb2a9a63193e8f6d5ddd1393d6b9b731cbb4"
+    },
+    {
+      "path": "/media/avatars/student.png",
+      "bytes": 27879,
+      "sha256": "a7c6bcee8e451de7f0f6e3ff739f9f255e3412fc42d6ccd8e7a74b188b46387b"
+    },
+    {
+      "path": "/media/city-poster.svg",
+      "bytes": 2413232,
+      "sha256": "f2f23b1f08e7d7512a8adc1f2247ae65781a36d283140cc0d9aed35f51ae7ff5"
+    },
+    {
+      "path": "/media/credits.json",
+      "bytes": 2532,
+      "sha256": "bd801a28fefc150e9f59bf1d8d4c87d30fc1a3be86089a6a7f13014a434ab46a"
+    },
+    {
+      "path": "/media/deep-woods.jpg",
+      "bytes": 121589,
+      "sha256": "b611024c98322ffaa03acf2fa9bb64b74f29b945fe6b90be96b287c868298c48"
+    },
+    {
+      "path": "/media/deep-woods.mp4",
+      "bytes": 9154070,
+      "sha256": "f65c42184f94a8fa1e48027015b7579ebca38c85df6ff4951daf99e02cb2c4b0"
+    },
+    {
+      "path": "/media/explore-v10/culture-v5.webp",
+      "bytes": 225162,
+      "sha256": "a10daf03e86b4ac8d215b18a40604eb1a7080a7d455741087f8d06a30867de81"
+    },
+    {
+      "path": "/media/explore-v10/full-business-v108.webp",
+      "bytes": 39984,
+      "sha256": "66233ed7ed9b1be4fa6712971724a590fafbe1d79488cd6f60c420c8c5f532df"
+    },
+    {
+      "path": "/media/explore-v10/full-city-v108.webp",
+      "bytes": 41586,
+      "sha256": "1df7553744b36f3c25096d7fa588ce3ed35fc07ef36db0036162142428f1864c"
+    },
+    {
+      "path": "/media/explore-v10/full-student-v108.webp",
+      "bytes": 57644,
+      "sha256": "ea451d4b708e53ca5aaaedc927789e8b39c3594845f82414677f7ce454d7071c"
+    },
+    {
+      "path": "/media/explore-v10/innovation-v5.webp",
+      "bytes": 284552,
+      "sha256": "8152a48a00d1f0c0cc85855ff118426244c5e779c9e5b04878c2f2bd357f00d8"
+    },
+    {
+      "path": "/media/explore-v10/mobility-v5.webp",
+      "bytes": 162586,
+      "sha256": "1983f3c546420c3b61042afbd31fdd99351971ab226d8380cb73e238e09035e7"
+    },
+    {
+      "path": "/media/explore-v10/role-business-v108.webp",
+      "bytes": 39984,
+      "sha256": "66233ed7ed9b1be4fa6712971724a590fafbe1d79488cd6f60c420c8c5f532df"
+    },
+    {
+      "path": "/media/explore-v10/role-city-v108.webp",
+      "bytes": 41586,
+      "sha256": "1df7553744b36f3c25096d7fa588ce3ed35fc07ef36db0036162142428f1864c"
+    },
+    {
+      "path": "/media/explore-v10/role-student-v108.webp",
+      "bytes": 57644,
+      "sha256": "ea451d4b708e53ca5aaaedc927789e8b39c3594845f82414677f7ce454d7071c"
+    },
+    {
+      "path": "/media/explore-v10/symbiosis-v6.webp",
+      "bytes": 152690,
+      "sha256": "76560471444271978d08b74c5a1a391f4a6d8f059438cca5571eece47cb62ed4"
+    },
+    {
+      "path": "/media/explore-v10/valley-v5.webp",
+      "bytes": 323422,
+      "sha256": "75608d86ba37f9511cc5734c97f66ab13e8e2923da0d6e42ad61c00cd06ae7a1"
+    },
+    {
+      "path": "/media/explore-v10/valley-v8.webp",
+      "bytes": 212320,
+      "sha256": "a3d2386f5370ef41323e951d6cd88fdf72f29f30cbd40b9cf2c89728eb0b5e96"
+    },
+    {
+      "path": "/media/explore-v10/waterfront-v5.webp",
+      "bytes": 187714,
+      "sha256": "f1aff38dc16f3880b3018e0f575be0fb2e7b39ee5069a93c1aa906855ca59c71"
+    },
+    {
+      "path": "/media/golden-hour.jpg",
+      "bytes": 171901,
+      "sha256": "80f8a4e103eb798f6563b70add77bf9aa8d7a300b43ba783decef98f53fb4f03"
+    },
+    {
+      "path": "/media/golden-hour.mp4",
+      "bytes": 8375587,
+      "sha256": "fa4d9e2897b3ee4cc805106ee852ea5a58c1c66cbe3a1ae5c37c6b4b1c39e0c6"
+    },
+    {
+      "path": "/media/quiet-dawn.jpg",
+      "bytes": 87424,
+      "sha256": "2e8b42e94f733dc8f9665686dfb5d199d04d8093641ec1082aaaa3e6942472d8"
+    },
+    {
+      "path": "/media/quiet-dawn.mp4",
+      "bytes": 205033,
+      "sha256": "14551af846a782f3c766faed8694d32752303207f42eebaa4c57497abb43ee94"
+    },
+    {
+      "path": "/media/sakura-poster.png",
+      "bytes": 539265,
+      "sha256": "610dfc2958636bf4507fb4cdb8340f76f406bc6c377991e00ed44a5fee232c52"
+    },
+    {
+      "path": "/media/still-water.jpg",
+      "bytes": 429694,
+      "sha256": "d7ab3491f3ca1f06fd35556a3d35e4c7b8f8a030a279078772e5c90e5b6723bf"
+    },
+    {
+      "path": "/media/still-water.mp4",
+      "bytes": 9702084,
+      "sha256": "5aaa38f6de0f05c7997e678305768f7ac310e02d7f6c4c52845bc4ba02f6c894"
+    },
+    {
+      "path": "/mediapipe/pose_landmarker_full.task",
+      "bytes": 9398198,
+      "sha256": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1"
+    },
+    {
+      "path": "/mediapipe/pose_landmarker_lite.task",
+      "bytes": 5777746,
+      "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a"
+    },
+    {
+      "path": "/mediapipe/wasm/vision_wasm_internal.js",
+      "bytes": 336624,
+      "sha256": "2aa5fd3fdd3d8208cd7587df0bb19fb6925c4ea16a76dd025aedc1f64d6a6309"
+    },
+    {
+      "path": "/mediapipe/wasm/vision_wasm_internal.wasm",
+      "bytes": 14665716,
+      "sha256": "225bc06c0f51a9cf31fea0e9e0b0243e9e01fb5ef332cc1a7fa6656dbdfdaabf"
+    },
+    {
+      "path": "/mediapipe/wasm/vision_wasm_module_internal.js",
+      "bytes": 336662,
+      "sha256": "d29996249490361715c769c6a49b43ad47e6ac9a28a8e8bce8d02b238e897851"
+    },
+    {
+      "path": "/mediapipe/wasm/vision_wasm_module_internal.wasm",
+      "bytes": 14665738,
+      "sha256": "a269e84b12aefc93c9d6a4d62b01f41e5434a9fa941533bb8e75b1e3d1669e46"
+    },
+    {
+      "path": "/mediapipe/wasm/vision_wasm_nosimd_internal.js",
+      "bytes": 204669,
+      "sha256": "9f8fc960e363f0fb2f42f7937b97ae9cf9a5630490f71031fa90caa9bb121938"
+    },
+    {
+      "path": "/mediapipe/wasm/vision_wasm_nosimd_internal.wasm",
+      "bytes": 10647962,
+      "sha256": "924274fcd5ac8985f6570a8573e7971b7bd2d580ba1b8f3beb0ba8f95db6347c"
+    },
+    {
+      "path": "/models/avatars/business.glb",
+      "bytes": 1386976,
+      "sha256": "1aee4ac4cc9692f009c19c4af77beeee8f4cca86291a420c1a15884d2fa9f18f"
+    },
+    {
+      "path": "/models/avatars/city.glb",
+      "bytes": 1414840,
+      "sha256": "ac4c4dce2e82ae4d5efcaa239c1029107c6bb2dfbc4f67a5c5d181e30226f921"
+    },
+    {
+      "path": "/models/avatars/student.glb",
+      "bytes": 1412284,
+      "sha256": "440e1934c7dfc7d8a5aaa7e7ebb5474384b2e122bfcfa54a3c1c85797a072591"
+    },
+    {
+      "path": "/models/behaviour-v108/cat.glb",
+      "bytes": 818296,
+      "sha256": "7a2286ed10c85df802ae6770e31cb473dc93302a3098e47dc032636dcf8a27e7"
+    },
+    {
+      "path": "/models/behaviour-v108/cow.glb",
+      "bytes": 720084,
+      "sha256": "d207707cddf9290f76e54b37eeb068305837a2c80f437563d729d075351a11ff"
+    },
+    {
+      "path": "/models/behaviour-v108/sheep.glb",
+      "bytes": 1046112,
+      "sha256": "8c418249f44f43c59f6c7c0918955736e6a07b2d39a1c72dfaa273f72e9fd653"
+    },
+    {
+      "path": "/models/behaviour-v108/sources.json",
+      "bytes": 666,
+      "sha256": "ad3b80dba7217319226489c248f46d6826477956488850c351923b19e0699453"
+    },
+    {
+      "path": "/models/behaviour-v113-candidate/woodland-companion-v113e.glb",
+      "bytes": 3147444,
+      "sha256": "be8260615770a536bb78965a6c068551e171eb87ba2536eb4fa7ca2390547ec8"
+    },
+    {
+      "path": "/models/behaviour-v123/courtyard-tree.glb",
+      "bytes": 52288,
+      "sha256": "90c85413ed6fa82942298731e8e4105bffe1fbf8ed9d9af0e9fba70be6de1ca4"
+    },
+    {
+      "path": "/models/behaviour-v123/courtyard-tree.sources.json",
+      "bytes": 448,
+      "sha256": "29d0edc7e826d72449c3b741e7a794b7f1540903dec49b86a37eff64671b15f1"
+    },
+    {
+      "path": "/models/characters-v10/CT_Citizen_Rain_LOD_v1.glb",
+      "bytes": 665524,
+      "sha256": "c74ca53ee1fbfccd73fd5dff5443bf2da37009ce3daf9eeb51fec9bb4cf20655"
+    },
+    {
+      "path": "/models/characters-v12-candidate/CT_Business_Explore_v123g-lite.glb",
+      "bytes": 10789132,
+      "sha256": "714e497ab1715a79328b00bd2022e917efa9ef754217306bc328627e2ba8f10c"
+    },
+    {
+      "path": "/models/characters-v12-candidate/CT_Business_Explore_v123g.glb",
+      "bytes": 15413780,
+      "sha256": "f936b1a5eb04e0f6b63f3b80f09c9a3620dc5db72970814df0091c75fa4b4e6f"
+    },
+    {
+      "path": "/models/characters-v12-candidate/CT_City_Explore_v123e-lite.glb",
+      "bytes": 15803632,
+      "sha256": "1fed6b8de4c9e4f5f3f0a7cf7368415542117de077124490be81231a15c0d244"
+    },
+    {
+      "path": "/models/characters-v12-candidate/CT_City_Explore_v123e.glb",
+      "bytes": 21921180,
+      "sha256": "632a88fa4a4cda91e496bbecbcc638f78d7400433e613cf0a33a3859452dc7e4"
+    },
+    {
+      "path": "/models/characters-v12-candidate/CT_Student_Explore_v123b-lite.glb",
+      "bytes": 16081048,
+      "sha256": "7dd676b3391daabc6d5dcb19ed9b2cb6999f0e2143904953f370383403d9e44b"
+    },
+    {
+      "path": "/models/characters-v12-candidate/CT_Student_Explore_v123b.glb",
+      "bytes": 21731036,
+      "sha256": "4fbfde3dadc2792218a901628755b3b9292f5c5a0a72bbc611aae72ef55ea043"
+    },
+    {
+      "path": "/models/characters-v13-candidate/CT_Student_Explore_v132.glb",
+      "bytes": 23549792,
+      "sha256": "fa43756024372088433ca22a445bab9f8b8cc45299c01e955d67dc7deea282d7"
+    },
+    {
+      "path": "/models/characters-v13-candidate/CT_Student_Explore_v133-web.glb",
+      "bytes": 8084896,
+      "sha256": "9489a112a720e01c2747328d561c1510138dc82b3b1a211d4379ed0a87e61d11"
+    },
+    {
+      "path": "/models/characters-v13-candidate/CT_Student_Explore_v134-lite.glb",
+      "bytes": 19046304,
+      "sha256": "2850d7fae9777a74011de399f001c442f2b20c1fa1667ad1be2d089844bb79af"
+    },
+    {
+      "path": "/models/characters-v13-candidate/CT_Student_Explore_v134-web.glb",
+      "bytes": 24215708,
+      "sha256": "51aa199a154d04166485c14ab894878516b23546f20024ac84bd21c008de450b"
+    },
+    {
+      "path": "/models/characters-v13-master/student/CT_Student_Explore_Master_v135-lite.glb",
+      "bytes": 19521420,
+      "sha256": "ca911e3f9c16d361e4588583720b8d64fd8eb4389398b636520e39bfc307ef05"
+    },
+    {
+      "path": "/models/characters-v13-master/student/CT_Student_Explore_Master_v135.glb",
+      "bytes": 24256060,
+      "sha256": "ffb01c7ca96b8ad6309981868548d92ccc1d5266ae1d22e1dc6c2860ff133511"
+    },
+    {
+      "path": "/models/characters-v13-master/student/manifest.json",
+      "bytes": 2302,
+      "sha256": "87dcced6ea572006acee7f6ce814a1e20e9cce7058c7453eb5b77113386ad875"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/eyeline_enh.png",
+      "bytes": 108281,
+      "sha256": "f57bd7c5fcf30343e1d9921ae714e37537d77757299ab003d990d1e02973ccf1"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/eyeline_final.png",
+      "bytes": 91930,
+      "sha256": "23a493ad1f105855037c03c0f25e084383a4777198bcb9cfa69b8eef579ca789"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/eyeline_new.png",
+      "bytes": 8817,
+      "sha256": "4caedf3a4164af080eebe5f092ce105485d20286cc4e5ff73494aada84317caa"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/face_skin_enh.png",
+      "bytes": 3678686,
+      "sha256": "f8080571d57d8f8fc0685cb5338ce336fd7c196ce35401f7705d49cd47bdcfeb"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/face_skin_final.png",
+      "bytes": 3051623,
+      "sha256": "3f79b9617a89c9cc12e0273b2b3fa87b546310f23536367f690df072e009117f"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/face_skin_new.png",
+      "bytes": 4159381,
+      "sha256": "4ee86976bb5134d51855fe3e4223fe797f20bd880a60b6e9e04dc1eb90d5151e"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/hair_back_enh.png",
+      "bytes": 213102,
+      "sha256": "7fc87d533615e0453260808d8dd8e235b6d8f27d897e50a3c2eb572357a56841"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/hair_back_final.png",
+      "bytes": 229892,
+      "sha256": "815b35fdc2c0a1c33a91448498cc4859d86ab9d564a0a107e2664b48e017e876"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/hair_back_new.png",
+      "bytes": 4091721,
+      "sha256": "a706b89d32a4fc05e510180f29bc16254bc4ca6cf0078f417a5cd71243669376"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/hair_front_enh.png",
+      "bytes": 109387,
+      "sha256": "f90e37ec2186dbe8e49737cd7da89f0a71566c952d03e79f274f66a8a18333ad"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/hair_front_final.png",
+      "bytes": 117375,
+      "sha256": "c411e01c8a3f61bffb75199e4af53929d345ad9908a91df82a739b76abb2c793"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/hair_front_new.png",
+      "bytes": 2051468,
+      "sha256": "5baf7e77ed4e534d3e92abe2f491f2fa44fc52dcbcc3f5ef7a1310e9e24c2fcc"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/hair_normal_new.png",
+      "bytes": 113982,
+      "sha256": "a3a0c801e927235d2fabae7d63d496599bd4821eb58715988cbf6317453b8de9"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/iris_big.png",
+      "bytes": 278056,
+      "sha256": "a54db690e239db47364ef5b58d0ca58327ada2141475053e71cac913a522e7f5"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/iris_enh.png",
+      "bytes": 242863,
+      "sha256": "75cbbeafaa5643ba3e69d2fa2fa00d5eb28187842c959a41d20f9ae41e2edff6"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/iris_new.png",
+      "bytes": 210711,
+      "sha256": "b867737349840d990e35470110744bc0b40779ae970c1ccc3ab5157693c2de5b"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/jacket_new.png",
+      "bytes": 5246716,
+      "sha256": "3ee20ee68f1e8c52bc2767855566905d210bda4342818adac2d3e13ad3dd4fdb"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/lash_card.png",
+      "bytes": 5193,
+      "sha256": "40cf21f74036dabee4d45361844dfb0b86e7ac555e8bf642d282638a16cdd48c"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/mouth_enh.png",
+      "bytes": 60145,
+      "sha256": "b54a03de8b2d870b15612ad9b69187038b4f2e0854a1e12088c7f61358fa4419"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/mouth_final.png",
+      "bytes": 60145,
+      "sha256": "b54a03de8b2d870b15612ad9b69187038b4f2e0854a1e12088c7f61358fa4419"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/mouth_new.png",
+      "bytes": 83409,
+      "sha256": "db5af072b1ceb07a6bb20225132e797bcab4307435d40c3f97991f1e01924869"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/pants_new.png",
+      "bytes": 5097676,
+      "sha256": "4b2fde2ed960da47ba3725c1c5928dfdc53a47a5acd9584eeba405b832d7de8c"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/plait_enh.png",
+      "bytes": 492843,
+      "sha256": "cbe04dbf75fd6820f3b18b5049b9174a354707771991fd005efd76ee6def83ae"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/plait_final.png",
+      "bytes": 592547,
+      "sha256": "277b00f4f484af9aac026f158769b3f9f963578fd42f420c23970990039f0045"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/plait_new.png",
+      "bytes": 1069752,
+      "sha256": "f0df099dd75ce557dba9148dd9b36368268d267068fec0904ce0df2115bb42e5"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/plait_normal_new.png",
+      "bytes": 84684,
+      "sha256": "dacd59490504203abcc102d67505f0d6dee341ac8f14a75029cf0a1aa99d8858"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/plait_normal_strong.png",
+      "bytes": 749471,
+      "sha256": "10c832e8a0b22bbd6a5bd74b96e1a8b1e41222320b88915be4e56ee4a813c959"
+    },
+    {
+      "path": "/models/characters-v13-master/student/textures/twill_normal_new.png",
+      "bytes": 169977,
+      "sha256": "511f5928a604936c5074baf3bc64e9eb68fab761f1065327fa41e8365e47bda9"
+    },
+    {
+      "path": "/models/characters-v1311-candidate/CT_Student_Explore_v1311A_desktop.glb",
+      "bytes": 24559236,
+      "sha256": "9a84b97f9fbae6a37b4ea86ec43702b78fe6a0a69b65ce5a5ce5c3a4fda362e2"
+    },
+    {
+      "path": "/models/characters-v1311-candidate/CT_Student_Explore_v1311A_mobile.glb",
+      "bytes": 19757696,
+      "sha256": "6f91d8583604fc4ba7f1df04f8521da77dd178039fc2f05797745ce025dab40b"
+    },
+    {
+      "path": "/models/characters-v1311-candidate/CT_Student_Explore_v1311C_desktop.glb",
+      "bytes": 24660080,
+      "sha256": "c4177dcd18f7c6873ee0bdcda5c8f43fe239acc3e06271a4883a380acaa2ad61"
+    },
+    {
+      "path": "/models/characters-v1311-candidate/CT_Student_Explore_v1311C_mobile.glb",
+      "bytes": 19662340,
+      "sha256": "855af540d8beb66b988d99fa6dfebffeb21871e6328f3298b5133918b8dac19f"
+    },
+    {
+      "path": "/models/characters-v1311-candidate/CT_Student_Explore_v1311D_desktop.glb",
+      "bytes": 24956968,
+      "sha256": "91492e7a9d173123209ec93ca379c132dc08efa9f330129d401d7f5c5bce9055"
+    },
+    {
+      "path": "/models/characters-v1311-candidate/CT_Student_Explore_v1311D_mobile.glb",
+      "bytes": 20082924,
+      "sha256": "a4d2a666b8cd09f80a50c8ef75ea9a34564c171834108702af8f0d9212ac2e10"
+    },
+    {
+      "path": "/models/characters-v1312-candidate/CT_Student_Explore_v1312A_desktop.glb",
+      "bytes": 24960148,
+      "sha256": "6eb7206f54fa20ad38d3c10896e5af201c5123bd5f2f692f5939b3f73981cf74"
+    },
+    {
+      "path": "/models/characters-v1312-candidate/CT_Student_Explore_v1312A_mobile.glb",
+      "bytes": 20082176,
+      "sha256": "8b68d623d9e3eff6638770a7036aaa48ee39811d8f4c000fe93ee0e9ab77b8f6"
+    },
+    {
+      "path": "/models/characters-v136-candidate/CT_Student_Explore_Master_v136_E-lite.glb",
+      "bytes": 4615636,
+      "sha256": "d80c6642718e4a1e14c23c63812f8f5db2532ee4bd066882c9540193ed2863f7"
+    },
+    {
+      "path": "/models/characters-v136-candidate/CT_Student_Explore_Master_v136_E.glb",
+      "bytes": 9747828,
+      "sha256": "8f9e576a5bf83f3333183caee7e163faec99412631cfeecd5c89a60c2e322051"
+    },
+    {
+      "path": "/models/characters-v137-candidate/CT_Student_Explore_v137C_desktop.glb",
+      "bytes": 24658324,
+      "sha256": "dbf731c34aa72b231c3847257192eb454d24322ecf08889969a680153b933f9c"
+    },
+    {
+      "path": "/models/characters-v137-candidate/CT_Student_Explore_v137C_mobile.glb",
+      "bytes": 19741184,
+      "sha256": "2d350bfeac3046bdb2ac293c2da439a0ff9103e93ddc7682d96cdbe26cf9b905"
+    },
+    {
+      "path": "/models/characters-v138-candidate/CT_Student_Explore_v138B_desktop.glb",
+      "bytes": 24662380,
+      "sha256": "ff8587f977bf626d99530247c67f59803de0ce2571bd70e4d49285af3b527a90"
+    },
+    {
+      "path": "/models/characters-v138-candidate/CT_Student_Explore_v138B_mobile.glb",
+      "bytes": 19752204,
+      "sha256": "7f1373fd7254e89e18e05799c019085083f9f169e57f6846e513a63c1778443a"
+    },
+    {
+      "path": "/models/characters-v139-candidate/CT_Student_Explore_v139A_desktop.glb",
+      "bytes": 24653612,
+      "sha256": "b32d1dd3fd574f95a59d54c35bd215144e4ddd224bb571b9dc8d783407b12d5a"
+    },
+    {
+      "path": "/models/characters-v139-candidate/CT_Student_Explore_v139A_mobile.glb",
+      "bytes": 19755416,
+      "sha256": "6eed89a627888471cbe650b1aabb540c22d7bc0292752fd67dedf552275e1639"
+    },
+    {
+      "path": "/models/city-studies/ASSET-SOURCES.md",
+      "bytes": 2442,
+      "sha256": "5d7c40ed9afcce7191e8d489f85b6d8187993ff0c455cb6f69684b88b0125983"
+    },
+    {
+      "path": "/models/city-studies/b01-diagrid-lod.glb",
+      "bytes": 499388,
+      "sha256": "2d7c49b6b9beda2564f6980567301acdd49bfdf37c9db3a664380a9b679d6f06"
+    },
+    {
+      "path": "/models/city-studies/b01-diagrid.glb",
+      "bytes": 3045132,
+      "sha256": "4df2e4a2b0364517ff8a351f729bbfb5d83615c04b2310d5987a0aeeed887348"
+    },
+    {
+      "path": "/models/city-studies/b02-spiral-lod.glb",
+      "bytes": 734996,
+      "sha256": "eb399f7e6903cd3728da33917c5a70fd5281a6b85e6774ec853e625674d40408"
+    },
+    {
+      "path": "/models/city-studies/b02-spiral.glb",
+      "bytes": 4629012,
+      "sha256": "57a36a6db87bcef42bbb4b4b38d5e395f6719e80e2af755de5b4d483daea1c03"
+    },
+    {
+      "path": "/models/city-studies/b03-deco-lod.glb",
+      "bytes": 332404,
+      "sha256": "d052a9cb97da8650d11a5901d7adc511ebbd916d88f02604679ce89af89bfbc1"
+    },
+    {
+      "path": "/models/city-studies/b03-deco.glb",
+      "bytes": 1627172,
+      "sha256": "dbaa4579ba589cacf50d1589ce35d879be092c084ad1ec351a1c9cb3d6671a28"
+    },
+    {
+      "path": "/models/city-studies/manifest.json",
+      "bytes": 8897,
+      "sha256": "79b1d0e57d218ab4a4284b4e6798f5205611d669c99213ef80c244943c494413"
+    },
+    {
+      "path": "/models/city-studies/pedestrian.glb",
+      "bytes": 16832,
+      "sha256": "06be9fd8184fc7448d7126172dc86f00509da6d4e9928f8caff10b2c2bd8da61"
+    },
+    {
+      "path": "/models/city-studies/potsdamer_platz_1k.hdr",
+      "bytes": 1540678,
+      "sha256": "7afe4c2f9700ee78c7477c53fa355463d7dda1fdede401432d6b5f9ff0a95696"
+    },
+    {
+      "path": "/models/city-studies/vehicle-bus.glb",
+      "bytes": 37228,
+      "sha256": "760fc442d4be768711871dab6f63bccdaca13b1b9636f7f80b327ce5e96cf9ec"
+    },
+    {
+      "path": "/models/city-studies/vehicle-delivery.glb",
+      "bytes": 25780,
+      "sha256": "d117b440db2fa4366323ab94aad55502a144345efca4947a4ad98b021f72ae39"
+    },
+    {
+      "path": "/models/city-studies/vehicle-electric.glb",
+      "bytes": 25816,
+      "sha256": "bc29c15fc473a16897bd04ffaea06750ce84698963135ee79fbd643b414a606b"
+    },
+    {
+      "path": "/models/city-studies/vehicle-sedan.glb",
+      "bytes": 25328,
+      "sha256": "97c7ece07697b7dec1172b3f2a26d41e054a805c07e869988d518aea7ae5930b"
+    },
+    {
+      "path": "/models/city-studies/vehicle-taxi.glb",
+      "bytes": 26884,
+      "sha256": "e60530325eff66b4d896dc2254d34feeb3e4b4f78a67ae0f1c72885f855663ba"
+    },
+    {
+      "path": "/models/city-studies/venice_sunset_1k.hdr",
+      "bytes": 1440400,
+      "sha256": "92fe2b29b1957828fb8925a57633540bbba5bf380d9285ed553443e834249352"
+    },
+    {
+      "path": "/models/citylight/light-tower-v1.glb",
+      "bytes": 2597960,
+      "sha256": "cb41677bfb98e8920772efc80b1bd5dfff952f98238cd326b6b40ec3015ee7b8"
+    },
+    {
+      "path": "/models/citylight/light-tower-v2.glb",
+      "bytes": 2651160,
+      "sha256": "6a98bc8d6105e75bfa3b21e74b870398ff50aa253f6dc84492710bd240743f7e"
+    },
+    {
+      "path": "/models/citylight/manifest-v1.json",
+      "bytes": 1555,
+      "sha256": "1bab8e3c9126cad5715369e7eb6c0f41350508b48045d4d10b6324cd1be0dbfa"
+    },
+    {
+      "path": "/models/citylight/manifest-v2.json",
+      "bytes": 1635,
+      "sha256": "625b8a8457ced7dc0d09ce2560b2ed9d8f47d0172a5de21a329d04e1c727b6f4"
+    },
+    {
+      "path": "/models/citylight/manifest.json",
+      "bytes": 1635,
+      "sha256": "625b8a8457ced7dc0d09ce2560b2ed9d8f47d0172a5de21a329d04e1c727b6f4"
+    },
+    {
+      "path": "/models/citylight/v11/manifest.json",
+      "bytes": 8262,
+      "sha256": "1d9d83d117662d4815bfaa63c0c86d27ea1b60cabd61cb7d0582db24c8f1aa69"
+    },
+    {
+      "path": "/models/citylight/v11/terrace-lantern-b-lod.glb",
+      "bytes": 1382836,
+      "sha256": "13065eeb44e00b89a642c9358c86a98456c2dd1b416bd0cd35ede6ef769c2801"
+    },
+    {
+      "path": "/models/citylight/v11/terrace-lantern-b.glb",
+      "bytes": 4220472,
+      "sha256": "f67548bb105b76645f41d3c5939d58cd764074a8a245b6f2360bea231d494b6b"
+    },
+    {
+      "path": "/models/citylight/v11/tide-gate-a-lod.glb",
+      "bytes": 1679736,
+      "sha256": "36a10b1fd7fd6a57430d04eeeb109ccf82db67aa593d11a52fbdd08ef06e6cc6"
+    },
+    {
+      "path": "/models/citylight/v11/tide-gate-a.glb",
+      "bytes": 5710028,
+      "sha256": "3700a5a81cf8633cea981d75ecea6a9d5e02e3668896012aadc2a291d8619ff1"
+    },
+    {
+      "path": "/models/citylight/v12/light-court-lod.glb",
+      "bytes": 4137180,
+      "sha256": "4db0d0d54fc141e3e3017b80e11a61f84ec7a16c8aeb54764a1309e6f7af733f"
+    },
+    {
+      "path": "/models/citylight/v12/light-court.glb",
+      "bytes": 25444628,
+      "sha256": "63668a59171c7e340ca50656368d053faec6669c3b4a1205d247f18c0d53e6d8"
+    },
+    {
+      "path": "/models/citylight/v12/manifest.json",
+      "bytes": 11687,
+      "sha256": "935677f493e982475d41b1017392932d342df7d0b7cec8bde63b70437e33bda1"
+    },
+    {
+      "path": "/models/citylight/v12/sample-room-night-irradiance-r28c.png",
+      "bytes": 212237,
+      "sha256": "cce7cb00c89e4d2f6f5d8866ebc3f3b01b359eaa52c01e07bea25e0117d6e58f"
+    },
+    {
+      "path": "/models/citylight/v12/sample-room-night-irradiance-r28d.png",
+      "bytes": 635129,
+      "sha256": "531c455814b47755ccddc68f483211296ee9cca619ef6a40dfd056f4f029ff84"
+    },
+    {
+      "path": "/models/citylight/v12/sample-room-night-irradiance-r29.png",
+      "bytes": 2777179,
+      "sha256": "1ec7e2188f7c677421eee7c5a4846f3e7b3f47befca9985e252bca68e85987a7"
+    },
+    {
+      "path": "/models/citylight/v12/sample-room-night-irradiance-r31.png",
+      "bytes": 2649373,
+      "sha256": "781b98a10e0e4b78092c37c5cc5a232f9a5a16d970385d97f8d65ae74a353f68"
+    },
+    {
+      "path": "/models/citylight/v12/sample-room-night-irradiance-r32.png",
+      "bytes": 3341328,
+      "sha256": "5a64f5bd7e545f7f5623e87c6d4d49b72ce557e750591d3b13247bedcee11770"
+    },
+    {
+      "path": "/models/citylight/v14-lab/facade-specimen.glb",
+      "bytes": 4281504,
+      "sha256": "7c6bfca8acda739e926712151abe932d3901a6d4b9648073aa9d9e1122108b9b"
+    },
+    {
+      "path": "/models/citylight/v14-lab/manifest.json",
+      "bytes": 818,
+      "sha256": "2abe3ccb1799cdc55a6dd5b489c3206133cbf054bd84453dcba879de820b833b"
+    },
+    {
+      "path": "/models/citylight/v14-lab/resources/concrete_tiles_02_diff_1k.jpg",
+      "bytes": 599451,
+      "sha256": "2b0af74cd45e3e0e31ad309499929b8957eab624994e820ac39ed4c0d1022b39"
+    },
+    {
+      "path": "/models/citylight/v14-lab/resources/concrete_tiles_02_nor_gl_1k.jpg",
+      "bytes": 649927,
+      "sha256": "4efe50cb11d1443991741d9fa7707332ff2cedb9e77a3726b064068f14b696a4"
+    },
+    {
+      "path": "/models/citylight/v14-lab/resources/concrete_tiles_02_rough_1k.jpg",
+      "bytes": 170230,
+      "sha256": "3b81ce1c8e7f6061c8dc2ef79ee17b6484e86b9d2071866deab384b0a8435ae0"
+    },
+    {
+      "path": "/models/citylight/v14-lab/resources/sources.json",
+      "bytes": 1979,
+      "sha256": "522fe488a311584b087c842432c935a8d4555d52c6988db0a11492e70d9a1c87"
+    },
+    {
+      "path": "/models/citylight/v14-lab/resources/venice_sunset_1k.hdr",
+      "bytes": 1440400,
+      "sha256": "92fe2b29b1957828fb8925a57633540bbba5bf380d9285ed553443e834249352"
+    },
+    {
+      "path": "/models/citylight/v16-study/r2/crystal.glb",
+      "bytes": 2505400,
+      "sha256": "94aff3d221c6ddb5e1edc3c1fc4dbbfa541849c51ce91de73642c66fbd7f713c"
+    },
+    {
+      "path": "/models/citylight/v16-study/r2/manifest.json",
+      "bytes": 55483,
+      "sha256": "cffb58535d33cbe7ab2b26d46fbcedf213a24ac0ae3a84c8ae8a58ef25194383"
+    },
+    {
+      "path": "/models/citylight/v16-study/r2/terrace.glb",
+      "bytes": 2592984,
+      "sha256": "83a8f31363d7c1cc5af42f6c8c2de42669f02b847e0218afba574a884a12bb85"
+    },
+    {
+      "path": "/models/citylight/v16-study/r3/crystal.glb",
+      "bytes": 2381916,
+      "sha256": "63e23f0fdbb2baeae48adaffc2aaf4db0b7b1e3e5866d28a68d0e73393566bf4"
+    },
+    {
+      "path": "/models/citylight/v16-study/r3/manifest.json",
+      "bytes": 56689,
+      "sha256": "33333189c372b84416fe9883f6a17a9f97a2925720f72039f1c7e2538a15a786"
+    },
+    {
+      "path": "/models/citylight/v16-study/r3/terrace.glb",
+      "bytes": 2256368,
+      "sha256": "c139872326842f143a00e58ce4a9bc460dcba0d3c3b477bd43c17d505ee84b24"
+    },
+    {
+      "path": "/models/citylight/v17/massing-r1/manifest.json",
+      "bytes": 747,
+      "sha256": "ccce332d70737a7f563135634ab28bee519ae71fe8bb7fc9292c6a0b1c111ac8"
+    },
+    {
+      "path": "/models/citylight/v17/massing-r1/tower01-massing.glb",
+      "bytes": 84764,
+      "sha256": "f4b11d1dfd95a8926a62cdf2c5597a197d619be04a7314b4d0f49eea08a8f3bf"
+    },
+    {
+      "path": "/models/clothing/jacket.glb",
+      "bytes": 947364,
+      "sha256": "914435e686fdcfb0883c9a4a3cb53a5a6b864bab1462fcc75bfe9c7492dbf8af"
+    },
+    {
+      "path": "/models/clothing/jeans.glb",
+      "bytes": 2743972,
+      "sha256": "9c26bd48593aa1f00948021e8ad119a69fb0e9530ad323d8baff3a0a11052234"
+    },
+    {
+      "path": "/models/clothing/shorts.glb",
+      "bytes": 339944,
+      "sha256": "f7087a276bb509f8a909ec1c5b5c621552f8613b8200080d54d80ef5b8c3fdc3"
+    },
+    {
+      "path": "/models/clothing/sources.json",
+      "bytes": 6566,
+      "sha256": "bcd9b1f3e683537eab10dccd05cc357aa786aa19d670af276b9f833a3d13e48a"
+    },
+    {
+      "path": "/models/clothing/sweater.glb",
+      "bytes": 380772,
+      "sha256": "c1464af4c79a7a3f2d8d7e1160175a7227b543cdf37a82b883c889840c9ab593"
+    },
+    {
+      "path": "/models/clothing/textures/denim_fabric-Diffuse.jpg",
+      "bytes": 886486,
+      "sha256": "d6d0254e2c90768482b0be8cfdc16e18117acc92bad00d406fd4b9be24facdec"
+    },
+    {
+      "path": "/models/clothing/textures/denim_fabric-nor_gl.jpg",
+      "bytes": 474669,
+      "sha256": "de0e9c5ed5cce7dacd50a67be16c6d8b8dc036907638e3702729c2f60296094e"
+    },
+    {
+      "path": "/models/clothing/textures/fabric_pattern_05-nor_gl.jpg",
+      "bytes": 903085,
+      "sha256": "caa5a948c768c7173b1d8647aa2618d39b4ec5ba4575820e02fb500dac54596d"
+    },
+    {
+      "path": "/models/clothing/textures/knitted_fleece-Diffuse.jpg",
+      "bytes": 887569,
+      "sha256": "57d7e416b698d02171a260da1a47109fc0f85b232f565d2a42d6d1be416c32e0"
+    },
+    {
+      "path": "/models/clothing/textures/knitted_fleece-nor_gl.jpg",
+      "bytes": 1128139,
+      "sha256": "ca1f965fee9957665a78a54bfa09e2c44f4e626d38fff6238a9a214cad5bab99"
+    },
+    {
+      "path": "/models/clothing/trousers.glb",
+      "bytes": 900796,
+      "sha256": "1f100755d1687d236378b4e8c60267e43b318858da6ecd0a4a54cd51a630dab2"
+    },
+    {
+      "path": "/models/clothing/tshirt.glb",
+      "bytes": 221752,
+      "sha256": "e9b93b74f888e8693bd35a1807d1e5855777fcbc1f303d846e8c223a5ddc0beb"
+    },
+    {
+      "path": "/models/denim_jacket.glb",
+      "bytes": 6614128,
+      "sha256": "7c6c9651013166e0d6b6fea2ff28f40bf88f15e34465e78591433ea6ef52e918"
+    },
+    {
+      "path": "/models/denim_jacket.sources.json",
+      "bytes": 1304,
+      "sha256": "371b2ed0d48b37a3766bab0a29dae9f740bd75590a62eff5632cb2448c8bb4da"
+    },
+    {
+      "path": "/models/draco/draco_decoder.js",
+      "bytes": 512465,
+      "sha256": "8625489da79a805f4f2a7d511c3e52d8b4085608a9d2a4d5f4f9de5db0aea04f"
+    },
+    {
+      "path": "/models/draco/draco_decoder.wasm",
+      "bytes": 192420,
+      "sha256": "a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac"
+    },
+    {
+      "path": "/models/draco/draco_wasm_wrapper.js",
+      "bytes": 58456,
+      "sha256": "8bb2952d2ba7d67e1414f8df819410cb0434a666be53f671fff75f68843d76f6"
+    },
+    {
+      "path": "/models/research/CT_AcademicPlant_LOD.glb",
+      "bytes": 954820,
+      "sha256": "0f54119fb76f65cab967455c01ce2bdfa5a6c49d07300b9a717570d644efd3fb"
+    },
+    {
+      "path": "/models/research/CT_LibraryShelf_v104.glb",
+      "bytes": 1497684,
+      "sha256": "d90cfb1c11e7b231797ab094861eb0518e520c35329c52fab3df2f1ffe2ddd41"
+    },
+    {
+      "path": "/models/twin/aircon.glb",
+      "bytes": 603424,
+      "sha256": "3e873123b683b77b0367871c0c56f0aa7421ccdb07a8ffef576607375f23d8c5"
+    },
+    {
+      "path": "/models/twin/barChair.glb",
+      "bytes": 370632,
+      "sha256": "887f87b1dab600474dc70539b1c23ece0256e8d01d6a80909d4c214494a16e0b"
+    },
+    {
+      "path": "/models/twin/city.glb",
+      "bytes": 185960,
+      "sha256": "0c511546802d01c31443f22936cd0686b167ff140b15f0995045c053a5e6844b"
+    },
+    {
+      "path": "/models/twin/coffeeCart.glb",
+      "bytes": 485280,
+      "sha256": "89bf4f6e3c06b375fcc33a9fa589574d501b839d16a7798b7ff653aed5c10baa"
+    },
+    {
+      "path": "/models/twin/desk.glb",
+      "bytes": 168272,
+      "sha256": "60cc04d22ac499366d278ed40ed215800f5098811d1c58f0852e47b2bf42131b"
+    },
+    {
+      "path": "/models/twin/facade.glb",
+      "bytes": 929044,
+      "sha256": "a2a4c5401e700c720162a00cee20898eac4313f57614603cafa18e8d0e909b76"
+    },
+    {
+      "path": "/models/twin/interior.hdr",
+      "bytes": 1476953,
+      "sha256": "a02c9615adeba91a753c3e4737c3ce7a719273df822eeaa85d24982bd43c9ecb"
+    },
+    {
+      "path": "/models/twin/kettle.glb",
+      "bytes": 383004,
+      "sha256": "5813060e53a175a181f8c0da464331dedb62524680047ba6ec6ad1b99ca5b7e7"
+    },
+    {
+      "path": "/models/twin/night.hdr",
+      "bytes": 1745132,
+      "sha256": "6861489f983cdc0c22435b781a3487171bd25f25f9cc52c46ac402d48e08249e"
+    },
+    {
+      "path": "/models/twin/plant.glb",
+      "bytes": 636960,
+      "sha256": "1ce7018a0cb3adf4312cdcb9cc01f78253b75fe3bfa649dc3b306adee85bab89"
+    },
+    {
+      "path": "/models/twin/sofa.glb",
+      "bytes": 187652,
+      "sha256": "c14cf26d21b50696348594541f2a7e52aea541bb64b0c3a487de2f940a49c552"
+    },
+    {
+      "path": "/models/twin/sofaModern.glb",
+      "bytes": 272024,
+      "sha256": "b07fe3bbbaa4fce3084e75ca2cce31069c7a7e91846f24941c7add9547c07f34"
+    },
+    {
+      "path": "/models/twin/sources.json",
+      "bytes": 2341,
+      "sha256": "3504b8350bd42bf70a7e57243ffc19732da6925f7cb4e4ea5bed8bbe56067ca6"
+    },
+    {
+      "path": "/models/twin/table.glb",
+      "bytes": 148908,
+      "sha256": "047d342bccefa6e8a26a8d55a1ed1fc846c14a83bce79837524d2ae7083c0758"
+    },
+    {
+      "path": "/models/twin/television.glb",
+      "bytes": 140208,
+      "sha256": "458d565ed0573768dee0eae2d7272e68481699016722fce7982125b025649bba"
+    },
+    {
+      "path": "/models/twin/wood-color.jpg",
+      "bytes": 721641,
+      "sha256": "c112a8fb107d8600a2974af2f9fa9b595c491a33a59982e22706e9650990bf8f"
+    },
+    {
+      "path": "/models/twin/wood-normal.jpg",
+      "bytes": 515725,
+      "sha256": "ec501e1c76269cabc1648ab0e3f38db1b062ffef7ff4ce037fdc369383afd005"
+    },
+    {
+      "path": "/models/twin/wood-rough.jpg",
+      "bytes": 560815,
+      "sha256": "1d48d21a8497d83d4148e4378bf6891e052c98b58cdce1f79003bcc24a3aff8f"
+    },
+    {
+      "path": "/models/urban-vegetation/CT_ParkTree_Hero_v4.glb",
+      "bytes": 12747772,
+      "sha256": "2bd5235939557cad8eb9d9af914f2fb0251f263b24d3857eeec083912d69ffda"
+    },
+    {
+      "path": "/models/urban-vegetation/CT_ParkTree_StreetLite_v3.glb",
+      "bytes": 1326004,
+      "sha256": "3200017e9596a5a726cce6cf9589db60d624d58327caa9f0b7e9620d8a54c0a7"
+    },
+    {
+      "path": "/models/urban-vegetation/CT_ParkTree_Web_v3.glb",
+      "bytes": 6975580,
+      "sha256": "3443a5421bd88f7549779f3207ab0092f8e02e34aaed7cf68d13fd4bfcfc0e9e"
+    },
+    {
+      "path": "/textures/behaviour-v108/grass/color.jpg",
+      "bytes": 666655,
+      "sha256": "57b8041bfe0d0f01430e4dbaad45e7ddddf0a9fc97317f90dbc51f7b0d9e1b5d"
+    },
+    {
+      "path": "/textures/behaviour-v108/grass/normal.jpg",
+      "bytes": 904956,
+      "sha256": "1aa3e23bff453f152e089b9f83aa36b4901651e019f7e2ca01d5331a9bbbda78"
+    },
+    {
+      "path": "/textures/behaviour-v108/grass/roughness.jpg",
+      "bytes": 362214,
+      "sha256": "b9f3f76aba74007f708333c0dbe73c52eb83ea0c4187a13e2e994f888a25114a"
+    },
+    {
+      "path": "/textures/behaviour-v108/grass/sources.json",
+      "bytes": 1134,
+      "sha256": "29d62af77cbb1be64b23cb5f65b13a3303d93076cdc9961cb3d04eb5b7012b33"
+    },
+    {
+      "path": "/textures/characters-v11/business-emerald-brocade.png",
+      "bytes": 38941,
+      "sha256": "cf0e6b52dc26797c61dd1c856b34cc87e362f181ad2ba2dd95560f8bfcb8068b"
+    },
+    {
+      "path": "/textures/characters-v11/business-midnight-pinstripe.png",
+      "bytes": 27164,
+      "sha256": "b135014cec6b87a01bb7759d18f877e927c448d3b5236eefe55e64b62cb04bb9"
+    },
+    {
+      "path": "/textures/characters-v11/city-ivory-wool.png",
+      "bytes": 21650,
+      "sha256": "89ff82d1666419ecb4824d2881e9422af2dcd14de9de53ce324e1093d271bd10"
+    },
+    {
+      "path": "/textures/characters-v11/student-lavender-canvas.png",
+      "bytes": 21058,
+      "sha256": "c88d9812cd22bc5053f10bb3c6e84cecabc7405781d6ffa4ca61546c7eceebaa"
+    },
+    {
+      "path": "/textures/characters-v11/student-sand-cargo.png",
+      "bytes": 22608,
+      "sha256": "7e3d33bd7fbe8b013ad9146ec3d2db2daf9ede22ca1a00ededad4f4a47bd6ce1"
+    },
+    {
+      "path": "/textures/home-grain.png",
+      "bytes": 25800,
+      "sha256": "c80cb131ea14fedc069de22793a2e6c4adacdd86f090e562b971fb669b8c64ca"
+    },
+    {
+      "path": "/textures/research/library-floor-v104/color.jpg",
+      "bytes": 729028,
+      "sha256": "82e56941b7554ad8069d3e5fffa149165b01f52bafa2f631f1618a6cf166fd88"
+    },
+    {
+      "path": "/textures/research/library-floor-v104/normal.jpg",
+      "bytes": 434460,
+      "sha256": "4ed9a5ddf84c7362642f1d866d838c746621448c421a9a85f58b4debc14e8ba1"
+    },
+    {
+      "path": "/textures/research/library-floor-v104/roughness.jpg",
+      "bytes": 548918,
+      "sha256": "6226c1fc88ace4d7aa8d8d11bc87b66dbc693fb51134709ee560bd0c71bd40eb"
+    },
+    {
+      "path": "/textures/research/natural-earth-land.png",
+      "bytes": 13800,
+      "sha256": "9ed0f9b64f1247bef2fadd24915992fb855ddf593c7a60dd40fe0de737aecc50"
+    },
+    {
+      "path": "/textures/research/SOURCES.md",
+      "bytes": 613,
+      "sha256": "27766d14219448676276bfa1cf76a8b8e7500a5b2953707ad60d39b74f327ba3"
+    },
+    {
+      "path": "/textures/sakura/bark-color.jpg",
+      "bytes": 659592,
+      "sha256": "920fa0bed0c9d78c1d530e99795113afd532d7db746de440f4a85d7c83ed0f1a"
+    },
+    {
+      "path": "/textures/sakura/bark-normal.jpg",
+      "bytes": 1015623,
+      "sha256": "0d5e691e8ad8bcd093a3587887fda2a6b4a948b5708a4f256f7919584c6eb857"
+    },
+    {
+      "path": "/textures/sakura/bark-roughness.jpg",
+      "bytes": 337946,
+      "sha256": "68125592de36e15bae7aa6db85c4d135aeb7e5653199ba226483a70f6d69837d"
+    }
+  ],
+  "count": 236,
+  "totalBytes": 847245524
 }

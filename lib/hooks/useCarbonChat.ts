@@ -27,6 +27,7 @@ function textServiceFailure(error: unknown) {
   const status = [candidate?.status, candidate?.statusCode, candidate?.response?.status].find(value => typeof value === 'number') as number | undefined;
   const name = typeof candidate?.name === 'string' ? candidate.name : '';
   const message = typeof candidate?.message === 'string' ? candidate.message : '';
+  if (status === 503) return 'AI 问答暂未配置或暂不可用；站内搜索、学术档案和碳排放计算仍可使用。';
   if (status === 401) return 'AI文本服务认证失败（HTTP 401），请检查服务端凭证。';
   if (status === 402) return 'AI文本服务余额不足（HTTP 402），请为服务端账户充值或切换供应商；本地碳计算与知识库仍可用。';
   if (status === 403) return 'AI文本服务拒绝请求（HTTP 403），请检查服务权限。';
@@ -65,13 +66,8 @@ export function useCarbonChat(identity: Identity, onSpeakable?: (id: string, tex
         setFailure('回复未完整通过校验；已保留可读文字，并阻止执行动作。');
         return;
       }
-      // A response without citation metadata is a conversational intro/answer, not an
-      // evidence-backed advisory answer: surface it for reading + TTS instead of failing
-      // the citation gate (which previously left a red error under a perfectly good reply).
-      if (message.metadata?.citations === undefined || message.metadata?.citations?.length === 0) {
-        const plain = [parsed.speech, parsed.question].filter(Boolean).join('\n') || source;
-        setCompletedResponse({ id: message.id, text: plain });
-        onSpeakable?.(message.id, plain);
+      if (message.metadata?.validated !== true) {
+        setFailure(message.metadata?.validationError || '回复尚未通过校验，未保存为建议或自动朗读。');
         return;
       }
       // Role self-introduction turns carry no citations by design (no external factual
@@ -120,7 +116,12 @@ export function useCarbonChat(identity: Identity, onSpeakable?: (id: string, tex
     const snapshot=useTwinStore.getState(),kind=spaceForBuilding(snapshot.experience.building);
     owner.current = { id: requestId, lease, account,context:evidenceContext(kind,snapshot.experience.selected,snapshot.energy,snapshot.devices,inputs) }; setFailure(''); setCompletedResponse(null);
     void recordLearning({ type: 'question', text, activity: inputs, identity }, account).catch(() => notifyToast('提问已发送，但浏览器未能保存这次学习记录。'));
-    try { await chat.sendMessage({ text }, { body: { activities: inputs, identity, requestId, room:snapshot.energy,space:{kind,selected:snapshot.experience.selected,devices:snapshot.devices} } }); }
+    const pageContext = typeof window !== 'undefined' ? {
+      path: window.location.pathname.slice(0, 200),
+      title: document.title.slice(0, 200),
+      text: document.body.innerText.replace(/\s+/g, ' ').slice(0, 2200),
+    } : undefined;
+    try { await chat.sendMessage({ text }, { body: { activities: inputs, identity, requestId, room:snapshot.energy,space:{kind,selected:snapshot.experience.selected,devices:snapshot.devices},pageContext } }); }
     catch (error) {
       if (owner.current?.id === requestId) { owner.current = null; lease.finish(); setFailure(textServiceFailure(error)); notifyToast(offlineMessage); }
     }
