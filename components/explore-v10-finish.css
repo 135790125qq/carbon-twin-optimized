@@ -1,8 +1,5 @@
 /* V10 finish: preserve the working controls while giving the city room. */
 .ct-v7-explore{--explore-ink:#edf1dd;--explore-muted:#c1d0b9;--explore-lime:#cceba4;background:#081a14}
-.explore-active .site-header .nav-item.active,.explore-active .site-header .nav-item.active :is(span,svg){color:#142b1d}
-body:has(.ct-v7-explore) .site-header .nav-item[aria-current=page]{background:#cde8a4;color:#142b1d}
-body:has(.ct-v7-explore) .site-header .nav-item[aria-current=page] :is(span,svg){color:inherit}
 .explore-active .site-header{border:1px solid #bed5a52b;border-radius:14px;background:#0a1d16ed}
 .ct-v7-explore #home .research-masthead{font-size:9px;padding-block:12px}
 .ct-v7-explore #home .research-grid{min-height:650px}

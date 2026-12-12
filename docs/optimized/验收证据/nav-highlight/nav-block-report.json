@@ -1,0 +1,72 @@
+[
+  {
+    "width": 1440,
+    "name": "探索",
+    "radius": "99px",
+    "background": "rgba(255, 255, 255, 0.063)",
+    "current": "page"
+  },
+  {
+    "width": 1440,
+    "name": "学术档案",
+    "radius": "99px",
+    "background": "rgba(255, 255, 255, 0.063)",
+    "current": "page"
+  },
+  {
+    "width": 1440,
+    "name": "探索",
+    "radius": "99px",
+    "background": "rgba(255, 255, 255, 0.063)",
+    "current": "page"
+  },
+  {
+    "width": 1440,
+    "name": "行为沙盘",
+    "radius": "99px",
+    "background": "rgba(255, 255, 255, 0.063)",
+    "current": "page"
+  },
+  {
+    "width": 1440,
+    "name": "探索",
+    "radius": "99px",
+    "background": "rgba(255, 255, 255, 0.063)",
+    "current": "page"
+  },
+  {
+    "width": 390,
+    "name": "探索",
+    "radius": "99px",
+    "background": "rgba(255, 255, 255, 0.063)",
+    "current": "page"
+  },
+  {
+    "width": 390,
+    "name": "学术档案",
+    "radius": "99px",
+    "background": "rgba(255, 255, 255, 0.063)",
+    "current": "page"
+  },
+  {
+    "width": 390,
+    "name": "探索",
+    "radius": "99px",
+    "background": "rgba(255, 255, 255, 0.063)",
+    "current": "page"
+  },
+  {
+    "width": 390,
+    "name": "行为沙盘",
+    "radius": "99px",
+    "background": "rgba(255, 255, 255, 0.063)",
+    "current": "page"
+  },
+  {
+    "width": 390,
+    "name": "探索",
+    "radius": "99px",
+    "background": "rgba(255, 255, 255, 0.063)",
+    "current": "page"
+  }
+]
