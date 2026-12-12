@@ -88,7 +88,12 @@ export async function onRequestPost({ request, env }) {
         method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` }, signal: abort.signal,
         body: JSON.stringify({ model: env.DEEPSEEK_MODEL || 'deepseek-chat', temperature: 0.25, max_tokens: 1400, stream: true, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: system }, ...messages.map(m => ({ role: m.role, content: textOf(m).slice(0, 3000) }))] }),
       });
-      if (!upstream.ok || !upstream.body) { await upstream.body?.cancel(); cleanup(); return json(upstream.status === 429 ? 429 : 502, upstream.status === 402 ? 'AI 服务额度不足，本地计算与知识库仍可使用。' : 'AI 服务暂不可用，请稍后重试。'); }
+      if (!upstream.ok || !upstream.body) {
+        await upstream.body?.cancel(); cleanup();
+        const status = [401, 402, 403, 429].includes(upstream.status) ? upstream.status : 502;
+        const messages = { 401: 'AI 服务认证失败，请检查服务端凭证。', 402: 'AI 服务额度不足，本地计算与知识库仍可使用。', 403: 'AI 服务拒绝请求，请检查服务权限。', 429: 'AI 服务请求频率或额度受限，请稍后重试。' };
+        return json(status, messages[status] || 'AI 服务暂不可用，请稍后重试。');
+      }
     } catch { cleanup(); return json(abort.signal.aborted ? 504 : 502, abort.signal.aborted ? 'AI 响应超时，请稍后重试。' : 'AI 连接失败，本地计算与知识库仍可使用。'); }
   }
   const id = crypto.randomUUID();

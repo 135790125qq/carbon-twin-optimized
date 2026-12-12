@@ -1,6 +1,7 @@
 'use client';
 import { evidenceContext, validateCitations, usedCitations, isEvidenceAbstention, validateFactorUnits, validateSourceAttribution } from '@/lib/ai/evidence';
 import { useChat } from '@ai-sdk/react';
+import { textServiceFailure } from '@/lib/ai/service-error';
 import { DefaultChatTransport } from 'ai';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSimulator } from '@/lib/core/SimulatorEngine';
@@ -21,22 +22,6 @@ import {useTwinStore} from '@/lib/experience/store';
 export const messageText = (message: CarbonMessage) => message.parts.filter(p => p.type === 'text').map(p => p.text).join('');
 type RequestOwner = { id: string; lease: NonNullable<ReturnType<typeof acquireDialogueLease>>; account: string; context: string };
 type CompletedResponse = { id: string; text: string };
-
-function textServiceFailure(error: unknown) {
-  const candidate = error as { name?: unknown; message?: unknown; status?: unknown; statusCode?: unknown; response?: { status?: unknown } } | null;
-  const status = [candidate?.status, candidate?.statusCode, candidate?.response?.status].find(value => typeof value === 'number') as number | undefined;
-  const name = typeof candidate?.name === 'string' ? candidate.name : '';
-  const message = typeof candidate?.message === 'string' ? candidate.message : '';
-  if (status === 503) return 'AI 问答暂未配置或暂不可用；站内搜索、学术档案和碳排放计算仍可使用。';
-  if (status === 401) return 'AI文本服务认证失败（HTTP 401），请检查服务端凭证。';
-  if (status === 402) return 'AI文本服务余额不足（HTTP 402），请为服务端账户充值或切换供应商；本地碳计算与知识库仍可用。';
-  if (status === 403) return 'AI文本服务拒绝请求（HTTP 403），请检查服务权限。';
-  if (status === 429) return 'AI文本服务请求频率或额度受限（HTTP 429），请稍后重试。';
-  if (status && status >= 500) return `AI文本服务暂不可用（HTTP ${status}），请稍后重试。`;
-  if (/timeout|timed out|超时/i.test(`${name} ${message}`)) return 'AI文本服务请求超时；语音服务尚未调用，请稍后重试。';
-  if (error instanceof TypeError || /network|fetch|连接中断/i.test(`${name} ${message}`)) return 'AI文本服务网络连接中断；语音服务尚未调用，请检查网络后重试。';
-  return 'AI文本服务返回错误；语音服务尚未调用，请稍后重试。';
-}
 
 /** Each identity owns a separate mounted session; late/aborted streams cannot execute actions. */
 export function useCarbonChat(identity: Identity, onSpeakable?: (id: string, text: string) => void) {

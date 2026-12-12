@@ -1,0 +1,65 @@
+{
+  "results": [
+    {
+      "label": "学术档案",
+      "visibleMs": 331,
+      "longTasks": 3,
+      "longTaskMs": 707,
+      "maxTaskMs": 574,
+      "requests": [
+        "/_next/static/chunks/136.2f16ea738e4fe2d2.js",
+        "/_next/static/chunks/2794.24e72f80246915b4.js",
+        "/models/research/CT_LibraryShelf_v104.glb",
+        "/models/research/CT_AcademicPlant_LOD.glb"
+      ]
+    },
+    {
+      "label": "探索",
+      "visibleMs": 584,
+      "longTasks": 15,
+      "longTaskMs": 2136,
+      "maxTaskMs": 636,
+      "requests": [
+        "/_next/static/chunks/3295.35dd47a7a861fabd.js",
+        "/_next/static/chunks/5834.8caceec69100df31.js",
+        "/_next/static/chunks/7593.4e5e4cd6e4a76e7c.js",
+        "/_next/static/chunks/7642.fb9a52579ca02b3e.js",
+        "/_next/static/chunks/5090-207ce30501aab4c8.js",
+        "/_next/static/chunks/894-04c6be4823735ad3.js",
+        "/_next/static/chunks/app/citylight/studio/page-8571543bd3f4e727.js",
+        "/models/urban-vegetation/CT_ParkTree_Hero_v4.glb",
+        "/models/urban-vegetation/CT_ParkTree_StreetLite_v3.glb",
+        "/models/characters-v10/CT_Citizen_Rain_LOD_v1.glb",
+        "/models/city-studies/vehicle-sedan.glb",
+        "/models/city-studies/vehicle-taxi.glb",
+        "/models/city-studies/vehicle-bus.glb",
+        "/models/city-studies/b01-diagrid-lod.glb",
+        "/models/city-studies/b02-spiral-lod.glb",
+        "/models/city-studies/b03-deco-lod.glb",
+        "/models/citylight/v12/light-court-lod.glb",
+        "/models/citylight/v11/tide-gate-a-lod.glb",
+        "/environments/citylight/kloppenheim_06_puresky_4k.hdr",
+        "/models/urban-vegetation/CT_ParkTree_Hero_v4.glb",
+        "/models/characters-v10/CT_Citizen_Rain_LOD_v1.glb",
+        "/models/urban-vegetation/CT_ParkTree_StreetLite_v3.glb"
+      ]
+    },
+    {
+      "label": "行为沙盘",
+      "visibleMs": 337,
+      "longTasks": 7,
+      "longTaskMs": 12287,
+      "maxTaskMs": 11669,
+      "requests": []
+    },
+    {
+      "label": "学术档案",
+      "visibleMs": 540,
+      "longTasks": 3,
+      "longTaskMs": 337,
+      "maxTaskMs": 173,
+      "requests": []
+    }
+  ],
+  "errors": []
+}

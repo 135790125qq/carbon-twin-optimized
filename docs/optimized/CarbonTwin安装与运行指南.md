@@ -36,3 +36,7 @@ node scripts/restore-assets.mjs "D:/解压目录/public"
 `npm run typecheck`、`npm run lint`、`npm run test:a1`、`npm run test:edge`、`npm run build`。
 
 若提示缺少模型，先运行资源校验；若 8788 被占用，可使用 `npm run preview -- --port 8790`。模型首次加载会受设备和磁盘影响，不代表计算失效。MediaPipe 构建仍有第三方动态依赖警告；这不被当作本项目的零运行风险证明。
+
+## 本地 AI 配置与重启（2026-12-13）
+
+Wrangler Pages 本地服务读取源码根目录 .dev.vars；不会自动读取另一工程的 .env.local。当前电脑已接入原工程问答与语音配置，复制交付目录到其他电脑后需自行配置 DEEPSEEK_API_KEY、VOLCENGINE_TTS_API_KEY，不能从公开模板取得密钥。执行 npm run preview 会报告配置是否存在；实际请求才验证连通性。修改配置或重新构建后重新启动预览。127.0.0.1:8788 仅在当前电脑的预览进程运行期间可访问。

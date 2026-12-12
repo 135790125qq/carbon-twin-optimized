@@ -3,6 +3,7 @@ import { SceneFrameReady, SceneLifecycle, useSceneRuntime } from '@/lib/three/sc
 import { SceneResources, Environment, useTexture } from '@/lib/three/scene-assets';
 import { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import AsyncSceneRenderer from '@/lib/three/AsyncSceneRenderer';
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -65,7 +66,7 @@ export default function SakuraScene({ending=false,paused=false,reaction=0,onInte
  return <div className="sakura-scene" role="group" ref={ref} data-ready={runtime.ready&&visible} data-load-state={runtime.phase} data-weather={weather} data-ending={ending} data-paused={reduced} aria-label={ending?'樱花下的重逢：女孩、猫咪、羊羔与滨水花园':'随选择与微风变化的三维樱花树'}>
  {(!runtime.ready||runtime.error)&&<div className="sakura-poster" aria-hidden="true"/>}
  {runtime.error?<div className="sakura-retry" role="status"><p>自然场景暂时无法显示。数值计算和情景比较仍然可用。</p><small>{runtime.error}</small><button onClick={runtime.retry}>重新加载自然场景</button></div>:visible&&!runtime.ready&&<div className="sakura-retry" role="status">{runtime.lost?'图形连接暂停，等待恢复':'正在载入樱花、角色与环境材质'} · {runtime.progress.loaded}/{runtime.progress.total} 组资源</div>}
- {visible&&!runtime.error&&<Boundary key={runtime.generation} onError={runtime.fail}><SceneResources.Provider value={runtime.scope}><Canvas shadows={!compact} dpr={[1,compact?1:1.5]} camera={{position:ending?[3.1,2.7,12.5]:[.1,2.6,12.3],fov:39}} frameloop={!pageVisible||runtime.lost?'never':reduced?'demand':'always'} gl={{antialias:!compact,alpha:true,powerPreference:'low-power'}} onCreated={({camera,gl})=>{camera.lookAt(ending?.35:-1.8,1.45,ending?1:0);gl.toneMapping=THREE.ACESFilmicToneMapping;}}>
- <SceneLifecycle runtime={runtime}/><ambientLight intensity={.18}/><Suspense fallback={null}><StorySky paused={reduced}/><Environment files="/environments/citylight/kloppenheim_06_puresky_1k.hdr" environmentIntensity={.35}/><Tree reduced={reduced} compact={compact} wind={wind}/><WatersideLife paused={reduced} ending={ending} reaction={reaction} onInteract={onInteract}/><SceneFrameReady scope={runtime.scope} onReady={runtime.onRendered}/></Suspense>
+ {visible&&!runtime.error&&<Boundary key={runtime.generation} onError={runtime.fail}><SceneResources.Provider value={runtime.scope}><Canvas shadows={!compact} dpr={[1,compact?1:1.5]} camera={{position:ending?[3.1,2.7,12.5]:[.1,2.6,12.3],fov:39}} frameloop={!pageVisible||runtime.lost?'never':reduced?'demand':'always'} gl={{antialias:!compact,alpha:true,powerPreference:'low-power'}} onCreated={({camera,gl})=>{gl.debug.checkShaderErrors=process.env.NODE_ENV==='development';camera.lookAt(ending?.35:-1.8,1.45,ending?1:0);gl.toneMapping=THREE.ACESFilmicToneMapping;}}>
+ <SceneLifecycle runtime={runtime}/><ambientLight intensity={.18}/><Suspense fallback={null}><StorySky paused={reduced}/><Environment files="/environments/citylight/kloppenheim_06_puresky_1k.hdr" environmentIntensity={.35}/><Tree reduced={reduced} compact={compact} wind={wind}/><WatersideLife paused={reduced} ending={ending} reaction={reaction} onInteract={onInteract}/><AsyncSceneRenderer scope={runtime.scope} onError={runtime.fail}/><SceneFrameReady scope={runtime.scope} onReady={runtime.onRendered}/></Suspense>
  </Canvas></SceneResources.Provider></Boundary>}</div>;
 }

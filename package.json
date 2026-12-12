@@ -18,6 +18,7 @@
     "test:tts:page": "node scripts/test-tts-page.cjs",
     "build:ai": "node scripts/build-ai-runtime.mjs",
     "test:edge": "node --test tests/edge-chat.test.mjs",
+    "prepreview": "node scripts/check-preview.mjs",
     "preview": "wrangler pages dev out --ip 127.0.0.1 --port 8788",
     "assets:verify": "node scripts/restore-assets.mjs",
     "deploy": "wrangler pages deploy out --project-name carbontwin-optimized --branch main"

@@ -1,0 +1,32 @@
+[
+  {
+    "width": 1440,
+    "topNavigation": true,
+    "deferredCity": true,
+    "expandedChart": true,
+    "sakuraRendered": true,
+    "identity3D": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "topNavigation": true,
+    "deferredCity": true,
+    "expandedChart": true,
+    "sakuraRendered": true,
+    "identity3D": true,
+    "errors": []
+  },
+  {
+    "liveProvider": true,
+    "knowledgeAnswer": true,
+    "citations": true,
+    "ttsStatus": 200,
+    "audioBytes": 136162
+  },
+  {
+    "simulatedMissingConfig": true,
+    "actionableError": true,
+    "inputUnlocked": true
+  }
+]

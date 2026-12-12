@@ -1,5 +1,6 @@
 'use client';
 import dynamic from 'next/dynamic';
+import { useState } from 'react';
 import Link from 'next/link';
 import { SlidersHorizontal } from 'lucide-react';
 import { useSimulator } from '@/lib/core/SimulatorEngine';
@@ -25,6 +26,7 @@ import './behaviour-v108.css';
 const EmissionChart = dynamic(() => import('./EmissionChart'), { ssr: false, loading: () => <div className="chart-loading">正在装配可视化引擎…</div> });
 const CityTour = dynamic(() => import('../3d/CityTour'), { ssr: false });
 export default function SimulatorPanel() {
+  const [chartOpen, setChartOpen] = useState(false);
   const { inputs, update, error } = useSimulator(), result = useDataStore(s => s.emissions);
   const state = useStateMachineStore(s => s.state), networkBusy = useUIStore(s => s.networkBusy);
   const pending = useUIStore(s => s.chartPending);
@@ -34,7 +36,7 @@ export default function SimulatorPanel() {
     <StoryProgress /><RoleGuide/>
     <ScenarioSelector disabled={busy || networkBusy} />
     <section id="activity-lab" aria-label="活动量与排放情景实验"><header className="lab-experiment-heading"><span className="section-kicker"><SlidersHorizontal size={14} /> 01 / CHANGE THE INPUT</span><h2>让改变，<i>有据可比。</i></h2><p>调整左侧活动量，右侧结果由同一套因子重新计算。保存 A / B，比较你的两个选择。</p></header><div id="carbon-report" className="lab-grid"><GlassSurface className="control-panel"><div className="panel-heading"><span>01 / YOUR ACTIVITY</span><span className="live-dot" /></div>{ACTIVITY_CONTROLS.map(control => <ActivityControl key={control.key} control={control} value={inputs[control.key]} disabled={networkBusy} highlighted={highlighted === control.sector} onChange={update} />)}<p className="method-note">三类活动的混合边界教学估算，不是完整个人足迹或认证清单。电力与汽油为 CO₂，牛肉为生命周期 CO₂e；相加仅作情景比较。1 年 = 12 月 / 52 周。预设只改变相应活动量，不代表现实人群水平。</p>{error && <p role="status">{error}</p>}</GlassSurface>
-    <GlassSurface className="chart-panel" tilt={false}><div className="panel-heading"><span>02 / THE INVISIBLE LEDGER</span><span>{busy ? 'CALCULATING' : 'WORKER VERIFIED'}</span></div>{result ? <><div className="annual-readout"><strong><AnimatedNumber value={result.annual/1000}/></strong><span>t / year<br />教学估算</span></div><CarbonEnergyCore result={result}/><details className="original-chart"><summary>展开原有环形图 ↗</summary><EmissionChart result={result} busy={busy}/></details><div className="horizon-readout"><span>固定习惯推演至 2050<br /><small>{result.startYear}—2050 · {result.years} 个完整年度</small></span><strong>{(result.cumulative/1000).toFixed(1)}<small> t</small></strong></div></> : <div className="chart-loading">启动独立计算线程…</div>}</GlassSurface></div></section>
+    <GlassSurface className="chart-panel" tilt={false}><div className="panel-heading"><span>02 / THE INVISIBLE LEDGER</span><span>{busy ? 'CALCULATING' : 'WORKER VERIFIED'}</span></div>{result ? <><div className="annual-readout"><strong><AnimatedNumber value={result.annual/1000}/></strong><span>t / year<br />教学估算</span></div><CarbonEnergyCore result={result}/><details className="original-chart" onToggle={event => setChartOpen(event.currentTarget.open)}><summary>展开原有环形图 ↗</summary>{chartOpen && <EmissionChart result={result} busy={busy}/>}</details><div className="horizon-readout"><span>固定习惯推演至 2050<br /><small>{result.startYear}—2050 · {result.years} 个完整年度</small></span><strong>{(result.cumulative/1000).toFixed(1)}<small> t</small></strong></div></> : <div className="chart-loading">启动独立计算线程…</div>}</GlassSurface></div></section>
     <NextChapter n={2} /><EcologyLab /><NextChapter n={3} />
     <CityTour /><NextChapter n={4} />
     <CafeChapter /><CompanionChapter /><BuildingsChapter /><PastureChapter />

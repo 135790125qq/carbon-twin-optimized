@@ -2,7 +2,7 @@
 import {useEffect,useRef,useState} from 'react';
 import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
-import TwinViewport from './TwinViewport';
+import TwinViewport from './DeferredTwinViewport';
 import PresentationMode from './PresentationMode';
 import {useTwinStore,twinClock} from '@/lib/experience/store';
 import {CAPABILITIES,type ExperienceState,type RoomObject} from '@/lib/experience/ExperienceMachine';

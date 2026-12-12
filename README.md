@@ -1,6 +1,6 @@
 # CarbonTwin 碳排放与低碳生活交互平台
 
-> 优化版使用说明。本地优化版：2026-12-12，v0.2.0。新仓库与新站点尚未发布；当前环境未登录 GitHub、Cloudflare。DeepSeek、豆包和 Aidge 凭据未配置，不能将本地测试视为云服务已开通。
+> 优化版使用说明。本地优化版：2026-12-13，v0.2.0。新仓库与新站点尚未发布。已接入本机原工程提供的 DeepSeek 和豆包配置，真实问答及语音请求通过；Aidge 未配置、未验证。密钥不随交付包或 Git 分发。
 
 ## 01 项目简介
 
@@ -21,7 +21,7 @@ CarbonTwin 将生活活动量、碳排放计算、知识阅读和场景观察放
 
 ## 03 安装与运行
 
-当前目录即源码。推荐 Node.js 24 LTS、npm 11，Windows 可使用 Edge 进行浏览器测试。
+源码位于 `代码规范/CarbonTwin项目源代码`。推荐 Node.js 24 LTS、npm 11，Windows 可使用 Edge 进行浏览器测试。
 
 ```powershell
 npm ci
@@ -68,3 +68,7 @@ Next.js 14 静态导出、React 18、TypeScript、Tailwind CSS、Three.js / Reac
 ## 09 发布状态
 
 拟创建独立仓库 `carbon-twin-optimized` 和 Pages 项目 `carbontwin-optimized`；如重名使用 `-20261212` 后缀。名称只是发布目标，不是已创建的链接。需完成账号登录、创建项目、上传资源、配置可选云服务后，才能给出真实访问地址。
+
+## 导航与本地服务维护（2026-12-13）
+
+樱花场景采用 lib/three/AsyncSceneRenderer.tsx 异步编译首帧；DeferredTwinViewport.tsx 按视口延后城市模块，折叠图表按展开状态挂载。scripts/check-preview.mjs 检查本地预览输出及 .dev.vars 配置存在性，不输出密钥。functions/api/chat.js 和 lib/ai/service-error.ts 保留可区分的服务故障信息。复测数据及限制见技术文档/更新记录.md。

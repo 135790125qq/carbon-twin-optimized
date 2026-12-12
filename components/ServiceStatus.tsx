@@ -25,11 +25,11 @@ export default function ServiceStatus() {
     return () => { active = false; };
   }, []);
 
-  const label = (state: State) => state === 'connected' ? 'CONNECTED' : state === 'missing' ? 'NOT CONFIGURED' : state === 'error' ? 'CHECK FAILED' : 'CHECKING';
+  const label = (state: State) => state === 'connected' ? '已配置' : state === 'missing' ? '未配置' : state === 'error' ? '检查失败' : '检查中';
   const color = (state: State) => state === 'connected' ? '#b8e986' : state === 'missing' ? '#e0b45c' : '#8a8f98';
 
   return (
-    <div aria-live="polite" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', margin: '2px 0 4px', fontSize: '9px', letterSpacing: '0.12em', color: '#8a8f98' }}>
+    <div title="配置存在不等于服务调用成功，以实际问答和朗读结果为准。" aria-live="polite" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', margin: '2px 0 4px', fontSize: '9px', letterSpacing: '0.12em', color: '#8a8f98' }}>
       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
         <i style={{ width: 5, height: 5, borderRadius: '50%', background: color(deepseek), display: 'inline-block' }} />
         DEEPSEEK · {label(deepseek)}

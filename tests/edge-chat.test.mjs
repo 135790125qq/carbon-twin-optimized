@@ -32,6 +32,20 @@ test('missing provider is an explicit error for a knowledge question', async () 
   assert.ok(retrieve('Scope 2 购入电力').length);
   assert.equal((await onRequestPost({ request: request(body('Scope 2 购入电力')), env: {} })).status, 503);
 });
+
+test('provider authentication, balance and rate errors retain actionable status without leaking bodies', async () => {
+  const original = globalThis.fetch;
+  try {
+    for (const [status, phrase] of [[401, '认证失败'], [402, '额度不足'], [403, '拒绝请求'], [429, '频率或额度受限'], [500, '暂不可用']]) {
+      globalThis.fetch = async () => new Response('private upstream detail', { status });
+      const response = await onRequestPost({ request: request(body('Scope 2 购入电力')), env: { DEEPSEEK_API_KEY: 'test-placeholder' } });
+      assert.equal(response.status, status === 500 ? 502 : status);
+      const text = await response.text();
+      assert.ok(text.includes(phrase));
+      assert.ok(!text.includes('private upstream detail'));
+    }
+  } finally { globalThis.fetch = original; }
+});
 test('streams chunks before completion, validates citations, and shares deterministic math', async () => {
   const original = globalThis.fetch;
   let source, payload;

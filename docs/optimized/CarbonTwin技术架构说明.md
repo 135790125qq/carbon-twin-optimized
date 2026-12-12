@@ -35,3 +35,7 @@
 GardenCompanion 根据 StoryChapters 中的 mood 切换三张主图，不再固定显示平衡图。图片同时预加载，稳定后只有当前状态可见，过渡约 0.5 秒；减少动态效果时取消过渡。原有 ecologyState 判定与排放计算不变。
 
 BuildingDiagram 使用住宅、办公楼与河岸 WebP；年度结果由 BuildingsChapter 传入，素材不包含实时数据。app/illustrated-states.css 负责状态过渡、建筑面板和手机排版。原始素材及处理说明见各资源目录 sources.json。
+
+## 导航与本地服务维护（2026-12-13）
+
+樱花场景采用 lib/three/AsyncSceneRenderer.tsx 异步编译首帧；DeferredTwinViewport.tsx 按视口延后城市模块，折叠图表按展开状态挂载。scripts/check-preview.mjs 检查本地预览输出及 .dev.vars 配置存在性，不输出密钥。functions/api/chat.js 和 lib/ai/service-error.ts 保留可区分的服务故障信息。复测数据及限制见技术文档/更新记录.md。
