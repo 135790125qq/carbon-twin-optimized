@@ -16,6 +16,7 @@ import './world.css';
 import './fullsite.css';
 import './optimization.css';
 import './garden.css';
+import './illustrated-states.css';
 import GlobalChrome from '@/components/GlobalChrome';
 import Providers from '@/components/Providers';
 

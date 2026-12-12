@@ -19,7 +19,7 @@ npm run preview
 
 ## 3. 资源恢复
 
-完整目录含 `public/`；241 个文件的实际总大小为 847420505 字节。`环境配置/runtime-assets.zip` 是同一份资源的离线包，SHA-256 见旁边的校验文件。先解压，再传入解压后的 public 路径：
+完整目录含 `public/`；245 个文件的实际总大小为 847518740 字节。`环境配置/runtime-assets.zip` 是同一份资源的离线包，SHA-256 见旁边的校验文件。先解压，再传入解压后的 public 路径：
 
 ```powershell
 node scripts/restore-assets.mjs "D:/解压目录/public"

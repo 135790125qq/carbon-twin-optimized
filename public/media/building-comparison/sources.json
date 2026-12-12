@@ -1,0 +1,11 @@
+{
+  "source": "D:\\bi sai\\完整CarbonTwin 碳排放与低碳生活交互平台\\CarbonTwin_App\\行为沙盘精细\\b0080cf17ff1dbd8c8b577da905414cd.jpg",
+  "sourceSha256": "5d2af6addfd4e78fc6737da1387d78afe1dde016e69423577659009e5d7ec820",
+  "use": "原工程用户提供的建筑对比设计图；仅提取建筑与河岸插画，所有数字和控件由页面实现。",
+  "changes": [
+    "裁切住宅、办公楼与河岸画面",
+    "建筑边缘透明过渡",
+    "WebP 编码"
+  ],
+  "license": "沿用用户提供项目素材权属；不声明为本次新绘制。"
+}

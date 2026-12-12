@@ -1,6 +1,7 @@
 'use client';
 
-import { Building2, Home, Leaf, Factory, Truck, Milk } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowUpRight, Leaf, Factory, Truck, Milk } from 'lucide-react';
 
 export function CompanionIllustration({ mood, touches, onTouch }: { mood: string; touches: number; onTouch: () => void }) {
   return <button type="button" className="companion-illustration" onClick={onTouch} aria-label="轻触猫咪" data-mood={mood}>
@@ -23,11 +24,24 @@ export function CompanionIllustration({ mood, touches, onTouch }: { mood: string
   </button>;
 }
 
-export function BuildingDiagram({ view, onSelect, home, office }: { view: 'both' | 'home' | 'office'; onSelect: (v: 'home' | 'office') => void; home: number; office: number }) {
-  return <div className="building-diagram" aria-label="住宅与办公用电强度示意">
-    {([{ id: 'home', title: '住宅', value: home, Icon: Home }, { id: 'office', title: '办公', value: office, Icon: Building2 }] as const).map(({ id, title, value, Icon }) => <button key={id} type="button" className="building-diagram-card" data-selected={view === id || view === 'both'} aria-pressed={view === id} onClick={() => onSelect(id)}>
-      <span className="section-kicker">{id === 'home' ? 'A / HOME' : 'B / OFFICE'}</span><Icon size={88} strokeWidth={1} aria-hidden="true" /><strong>{title}</strong><span>{value} <small>kWh / m²·年</small></span><meter min={0} max={350} value={value} aria-label={`${title}年度用电强度`} /><small>调整下方参数，查看同一口径的比较。</small>
-    </button>)}
+export function BuildingDiagram({ view, onSelect, home, office, homeAnnual, officeAnnual }: { view: 'both' | 'home' | 'office'; onSelect: (v: 'home' | 'office') => void; home: number; office: number; homeAnnual: number; officeAnnual: number }) {
+  const scenes = [
+    { id: 'home', title: '住宅', english: 'A quieter home.', description: '阳台绿意，窗里的日常。', value: home, annual: homeAnnual, width: 214, height: 240, alt: '暖灯亮起的住宅，层层阳台种着绿植' },
+    { id: 'office', title: '办公', english: 'A working city.', description: '幕墙灯火，城市的另一面。', value: office, annual: officeAnnual, width: 216, height: 295, alt: '暮色中的玻璃办公楼，楼层灯光映照公共空间' },
+  ] as const;
+  return <div className="building-illustrated" aria-label="住宅与办公用电强度示意" data-view={view}>
+    <div className="building-illustrated-grid">{scenes.map(scene => <button key={scene.id} type="button" className="building-illustrated-card" data-building={scene.id} data-selected={view === scene.id || view === 'both'} aria-label={`查看${scene.title}情景`} aria-pressed={view === scene.id} onClick={() => onSelect(scene.id)}>
+      <span className="building-card-heading"><span><small>情景 {scene.id === 'home' ? 'A' : 'B'} / {scene.id.toUpperCase()}</small><strong>{scene.title}<Leaf size={19} /></strong><em>{scene.english}</em></span><ArrowUpRight size={22} /></span>
+      <span className="building-art-stage">
+        <Image src={`/media/building-comparison/${scene.id}.webp`} alt={scene.alt} width={scene.width} height={scene.height} />
+        <span className="building-art-caption">{scene.description}</span>
+        <span className="building-annual"><small>年度购电排放</small><strong>{(scene.annual / 1000).toFixed(2)}</strong><span>t CO₂ / 年</span></span>
+      </span>
+      <span className="building-intensity"><span>年度用电强度</span><strong>{scene.value}<small> kWh / m²·年</small></strong></span>
+      <meter min={0} max={350} value={scene.value} aria-label={`${scene.title}年度用电强度`} />
+      <span className="building-card-note">{view === scene.id ? '正在查看此情景' : '点击聚焦此情景'}<ArrowUpRight size={13} /></span>
+    </button>)}</div>
+    <div className="building-riverside"><div><span>THE SAME BOUNDARY / 同一核算边界</span><p>两种生活，同一把尺。</p><small>调整下方的面积、人数和用电强度，再比较每平方米或每人的排放。</small></div><Leaf size={27} aria-hidden="true" /></div>
   </div>;
 }
 

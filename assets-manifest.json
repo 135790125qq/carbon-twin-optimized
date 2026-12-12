@@ -1,6 +1,6 @@
 {
   "version": "2026-12-12",
-  "description": "优化版全部 public 资源；包含参考设计图的书房与伙伴插画修订。",
+  "description": "优化版全部运行资源，包含书房伙伴与住宅/办公插画；每项按实际文件生成 SHA-256。",
   "files": [
     {
       "path": "/_headers",
@@ -33,6 +33,11 @@
       "sha256": "8bb2952d2ba7d67e1414f8df819410cb0434a666be53f671fff75f68843d76f6"
     },
     {
+      "path": "/environments/citylight/LICENSE.md",
+      "bytes": 636,
+      "sha256": "0b22057f5419ecb2cae35861584776ddc44252b72da6e159df0b9fb38b547007"
+    },
+    {
       "path": "/environments/citylight/kloppenheim_06_puresky_1k.hdr",
       "bytes": 1173154,
       "sha256": "206c67e3a1b992282821cf06662bdd69bbb4915c1c4444a66338a40d6a7d4e34"
@@ -43,9 +48,9 @@
       "sha256": "1bebd7cbbfb5c48a642f03d93bffbabb2c42d0b109061f37a72259d1cbdb3053"
     },
     {
-      "path": "/environments/citylight/LICENSE.md",
-      "bytes": 636,
-      "sha256": "0b22057f5419ecb2cae35861584776ddc44252b72da6e159df0b9fb38b547007"
+      "path": "/fonts/instrument-serif-OFL.txt",
+      "bytes": 4405,
+      "sha256": "129ed7618959716959f2941fdd5b49e0ad6e6c1d78726761786a00253d865521"
     },
     {
       "path": "/fonts/instrument-serif-latin-italic.woff2",
@@ -58,24 +63,19 @@
       "sha256": "60c06664b5a95c7de6cc3e00d1f9034d78bd1e40b564016b241674449a067d4d"
     },
     {
-      "path": "/fonts/instrument-serif-OFL.txt",
-      "bytes": 4405,
-      "sha256": "129ed7618959716959f2941fdd5b49e0ad6e6c1d78726761786a00253d865521"
-    },
-    {
       "path": "/fonts/instrument-serif.woff2",
       "bytes": 21032,
       "sha256": "5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31"
     },
     {
-      "path": "/fonts/manrope-latin-variable.woff2",
-      "bytes": 24436,
-      "sha256": "8bd97e6bbbc1f602a8f791530eed1064c9a357d5731bbc76e3fc587fb068728f"
-    },
-    {
       "path": "/fonts/manrope-OFL.txt",
       "bytes": 4387,
       "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+    },
+    {
+      "path": "/fonts/manrope-latin-variable.woff2",
+      "bytes": 24436,
+      "sha256": "8bd97e6bbbc1f602a8f791530eed1064c9a357d5731bbc76e3fc587fb068728f"
     },
     {
       "path": "/fonts/manrope.woff2",
@@ -146,6 +146,26 @@
       "path": "/media/avatars/student.png",
       "bytes": 27879,
       "sha256": "a7c6bcee8e451de7f0f6e3ff739f9f255e3412fc42d6ccd8e7a74b188b46387b"
+    },
+    {
+      "path": "/media/building-comparison/home.webp",
+      "bytes": 25696,
+      "sha256": "dc7245b68fbb33c118b16c1f495c33aea913374ce425cf5546d7007ae2285587"
+    },
+    {
+      "path": "/media/building-comparison/office.webp",
+      "bytes": 26606,
+      "sha256": "a03c796e3c94917d064876dd62e165d178772377e4e9b11a5d7ce01133448c86"
+    },
+    {
+      "path": "/media/building-comparison/riverside.webp",
+      "bytes": 45344,
+      "sha256": "138652f442282bdab058f5ffd6f72d17b48d61885278b8bb967890adcf74adc0"
+    },
+    {
+      "path": "/media/building-comparison/sources.json",
+      "bytes": 589,
+      "sha256": "f400e1c4bf7a8747c9d72fb660e79de0463f822596e78d360d807b4955c457d0"
     },
     {
       "path": "/media/city-poster.svg",
@@ -231,6 +251,31 @@
       "path": "/media/explore-v10/waterfront-v5.webp",
       "bytes": 187714,
       "sha256": "f1aff38dc16f3880b3018e0f575be0fb2e7b39ee5069a93c1aa906855ca59c71"
+    },
+    {
+      "path": "/media/garden/companion.webp",
+      "bytes": 55524,
+      "sha256": "2480c0a3b09e5db9f6f4179ff9bd36422a499118059252245c0baf34e7377d78"
+    },
+    {
+      "path": "/media/garden/lively.webp",
+      "bytes": 10398,
+      "sha256": "29ccbfacabf2c91ef271a24a693eb6f8dedb2fee45727765caa21e1bccc3b8b8"
+    },
+    {
+      "path": "/media/garden/reading-room.webp",
+      "bytes": 98930,
+      "sha256": "ce51c12a5bb098c8e5ff61a19313655a70c90037bf2c63ab431c41c0e5b4a8f5"
+    },
+    {
+      "path": "/media/garden/resting.webp",
+      "bytes": 9480,
+      "sha256": "3152d99d0edf22c8f0a1492a1914b6462c632ee73ec63981d961b923b0d6fcf6"
+    },
+    {
+      "path": "/media/garden/sources.json",
+      "bytes": 649,
+      "sha256": "4f4c461c5d9229f4ce7d7c2146df441babf84a1d8c047f6b374099805af8b0c6"
     },
     {
       "path": "/media/golden-hour.jpg",
@@ -1143,6 +1188,11 @@
       "sha256": "c80cb131ea14fedc069de22793a2e6c4adacdd86f090e562b971fb669b8c64ca"
     },
     {
+      "path": "/textures/research/SOURCES.md",
+      "bytes": 613,
+      "sha256": "27766d14219448676276bfa1cf76a8b8e7500a5b2953707ad60d39b74f327ba3"
+    },
+    {
       "path": "/textures/research/library-floor-v104/color.jpg",
       "bytes": 729028,
       "sha256": "82e56941b7554ad8069d3e5fffa149165b01f52bafa2f631f1618a6cf166fd88"
@@ -1163,11 +1213,6 @@
       "sha256": "9ed0f9b64f1247bef2fadd24915992fb855ddf593c7a60dd40fe0de737aecc50"
     },
     {
-      "path": "/textures/research/SOURCES.md",
-      "bytes": 613,
-      "sha256": "27766d14219448676276bfa1cf76a8b8e7500a5b2953707ad60d39b74f327ba3"
-    },
-    {
       "path": "/textures/sakura/bark-color.jpg",
       "bytes": 659592,
       "sha256": "920fa0bed0c9d78c1d530e99795113afd532d7db746de440f4a85d7c83ed0f1a"
@@ -1181,33 +1226,8 @@
       "path": "/textures/sakura/bark-roughness.jpg",
       "bytes": 337946,
       "sha256": "68125592de36e15bae7aa6db85c4d135aeb7e5653199ba226483a70f6d69837d"
-    },
-    {
-      "path": "/media/garden/companion.webp",
-      "bytes": 55524,
-      "sha256": "2480c0a3b09e5db9f6f4179ff9bd36422a499118059252245c0baf34e7377d78"
-    },
-    {
-      "path": "/media/garden/lively.webp",
-      "bytes": 10398,
-      "sha256": "29ccbfacabf2c91ef271a24a693eb6f8dedb2fee45727765caa21e1bccc3b8b8"
-    },
-    {
-      "path": "/media/garden/reading-room.webp",
-      "bytes": 98930,
-      "sha256": "ce51c12a5bb098c8e5ff61a19313655a70c90037bf2c63ab431c41c0e5b4a8f5"
-    },
-    {
-      "path": "/media/garden/resting.webp",
-      "bytes": 9480,
-      "sha256": "3152d99d0edf22c8f0a1492a1914b6462c632ee73ec63981d961b923b0d6fcf6"
-    },
-    {
-      "path": "/media/garden/sources.json",
-      "bytes": 649,
-      "sha256": "4f4c461c5d9229f4ce7d7c2146df441babf84a1d8c047f6b374099805af8b0c6"
     }
   ],
-  "count": 241,
-  "totalBytes": 847420505
+  "count": 245,
+  "totalBytes": 847518740
 }

@@ -127,3 +127,7 @@
 2. 部分历史阶段资产（如 V5/V16 光之塔研究资产）在 `SOURCE_LICENSES.csv` 中标注为“private local study / NOT_APPROVED”，**未纳入正式比赛版发布**；若后续使用需重新核验。
 3. 依赖许可清单（完整 SPDX 列表）未在本轮重新生成；上表为已核对项，未逐包复核的以包声明为准。
 4. GSAP 为自有许可而非 MIT，若未来用于商业分发需确认其授权范围。
+
+## 10. 本轮界面插画
+
+书房猫咪、住宅、办公楼和河岸均取自用户提供的原工程设计图，仅裁切与调整透明边缘；不声明为本次原创或 AI 新生成。来源及 SHA-256 记录在 public/media/garden/sources.json 和 public/media/building-comparison/sources.json。原图中的界面标签及数值不用于计算。
