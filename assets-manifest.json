@@ -1,6 +1,6 @@
 {
   "version": "2026-12-12",
-  "description": "优化版全部 public 资源；校验依据为交付时实际文件。旧站恢复记录另存。",
+  "description": "优化版全部 public 资源；包含参考设计图的书房与伙伴插画修订。",
   "files": [
     {
       "path": "/_headers",
@@ -1181,8 +1181,33 @@
       "path": "/textures/sakura/bark-roughness.jpg",
       "bytes": 337946,
       "sha256": "68125592de36e15bae7aa6db85c4d135aeb7e5653199ba226483a70f6d69837d"
+    },
+    {
+      "path": "/media/garden/companion.webp",
+      "bytes": 55524,
+      "sha256": "2480c0a3b09e5db9f6f4179ff9bd36422a499118059252245c0baf34e7377d78"
+    },
+    {
+      "path": "/media/garden/lively.webp",
+      "bytes": 10398,
+      "sha256": "29ccbfacabf2c91ef271a24a693eb6f8dedb2fee45727765caa21e1bccc3b8b8"
+    },
+    {
+      "path": "/media/garden/reading-room.webp",
+      "bytes": 98930,
+      "sha256": "ce51c12a5bb098c8e5ff61a19313655a70c90037bf2c63ab431c41c0e5b4a8f5"
+    },
+    {
+      "path": "/media/garden/resting.webp",
+      "bytes": 9480,
+      "sha256": "3152d99d0edf22c8f0a1492a1914b6462c632ee73ec63981d961b923b0d6fcf6"
+    },
+    {
+      "path": "/media/garden/sources.json",
+      "bytes": 649,
+      "sha256": "4f4c461c5d9229f4ce7d7c2146df441babf84a1d8c047f6b374099805af8b0c6"
     }
   ],
-  "count": 236,
-  "totalBytes": 847245524
+  "count": 241,
+  "totalBytes": 847420505
 }

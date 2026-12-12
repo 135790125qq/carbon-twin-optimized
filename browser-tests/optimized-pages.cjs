@@ -9,7 +9,7 @@ await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:60000});await p
 if(route.includes('search')){await page.locator('#site-search').waitFor();if(await page.locator('#site-search').inputValue()!=='Scope')throw new Error('search query lost');if(await page.locator('.site-search-result').count()===0)throw new Error('search empty');}
 if(route==='/simulator/'){
  for(const id of ['eco-companion','two-lives','pasture-letter']){await page.locator('#'+id).scrollIntoViewIfNeeded();await page.waitForTimeout(700);await page.locator('#'+id).screenshot({path:__dirname+`/new-${width}-${id}.png`});if(await page.locator('#'+id+' canvas').count())throw new Error('Auxiliary canvas still mounted');}
- await page.locator('.companion-illustration').click();if(!(await page.locator('#eco-companion').innerText()).includes('已轻触 1 次'))throw new Error('companion interaction');
+ await page.locator('.garden-pet').click();if(!(await page.locator('#eco-companion').innerText()).includes('已回应 1 次轻触'))throw new Error('companion interaction');
  await page.getByRole('button',{name:'按使用人数',exact:true}).click();if(await page.locator('.building-comparison').getAttribute('data-metric')!=='person')throw new Error('comparison metric');
  await page.locator('.milk-journey-diagram button').nth(2).click();if(await page.locator('#pasture-letter').getAttribute('data-milk-stage')!=='2')throw new Error('milk stage');
 }

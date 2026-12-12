@@ -1,0 +1,34 @@
+[
+  {
+    "width": 1440,
+    "passed": true,
+    "checked": [
+      "default-result",
+      "touch",
+      "input-update",
+      "fatigued-state",
+      "invalid-input",
+      "zero-result",
+      "lively-state",
+      "overflow",
+      "no-canvas"
+    ],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "passed": true,
+    "checked": [
+      "default-result",
+      "touch",
+      "input-update",
+      "fatigued-state",
+      "invalid-input",
+      "zero-result",
+      "lively-state",
+      "overflow",
+      "no-canvas"
+    ],
+    "errors": []
+  }
+]

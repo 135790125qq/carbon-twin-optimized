@@ -1,0 +1,61 @@
+
+> carbon-twin-optimized@0.2.0 prebuild
+> node scripts/check-config.mjs && npm run build:ai
+
+Config verified: Tailwind / PostCSS / CSS import / separate development and production output directories.
+
+> carbon-twin-optimized@0.2.0 build:ai
+> node scripts/build-ai-runtime.mjs
+
+Pages knowledge bundle generated from shared references, retrieval and calculations.
+
+> carbon-twin-optimized@0.2.0 build
+> next build
+
+  ▲ Next.js 14.2.35
+
+   Creating an optimized production build ...
+ ⚠ Compiled with warnings
+
+./node_modules/@mediapipe/tasks-vision/vision_bundle.mjs
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./node_modules/@mediapipe/tasks-vision/vision_bundle.mjs
+./lib/hooks/usePoseLandmarker.ts
+./components/3d/ARGarmentTryOn.tsx
+
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/18) ...
+   Generating static pages (4/18)
+   Generating static pages (8/18)
+   Generating static pages (13/18)
+ ✓ Generating static pages (18/18)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    47.8 kB         303 kB
+├ ○ /_not-found                          880 B          90.1 kB
+├ ○ /city-studies                        14.9 kB         393 kB
+├ ○ /citylight                           10.7 kB         389 kB
+├ ○ /citylight/lab                       9.66 kB         388 kB
+├ ○ /citylight/material-lab              8.72 kB         393 kB
+├ ○ /citylight/review                    143 B          89.4 kB
+├ ○ /citylight/studio                    12.6 kB         397 kB
+├ ○ /citylight/tower-study               7.49 kB         386 kB
+├ ○ /citylight/tower-study-v17           3.89 kB         383 kB
+├ ○ /icon.svg                            0 B                0 B
+├ ○ /learn                               25.3 kB         247 kB
+├ ○ /search                              5.64 kB         120 kB
+├ ○ /simulator                           59.3 kB         606 kB
+├ ○ /tts-audition                        3.43 kB        97.9 kB
+└ ○ /workspace                           25.3 kB         412 kB
++ First Load JS shared by all            89.2 kB
+  ├ chunks/2117-5cd6b2556a9105dc.js      32 kB
+  ├ chunks/fd9d1056-1b2263830d00611d.js  53.6 kB
+  └ other shared chunks (total)          3.58 kB
+
+
+○  (Static)  prerendered as static content

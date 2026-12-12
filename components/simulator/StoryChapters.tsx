@@ -1,7 +1,7 @@
 'use client';
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDownRight, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { ArrowDownRight, Pause, Play } from 'lucide-react';
 import { useSimulator } from '@/lib/core/SimulatorEngine';
 import { useDataStore } from '@/lib/stores/DataStore';
 import { useUIStore } from '@/lib/stores/UIStore';
@@ -11,8 +11,8 @@ import { FACTORS } from '@/lib/emissions';
 import { ECOLOGY_BASELINE, ecologyState } from '@/lib/ecology';
 import { useStoryState } from '@/lib/hooks/useStoryState';
 import LightweightScene from '../LightweightScene';
-import { CompanionIllustration, BuildingDiagram, MilkJourneyDiagram } from './StoryDiagrams';
-import ActivityControl, { ACTIVITY_CONTROLS } from './ActivityControl';
+import { BuildingDiagram, MilkJourneyDiagram } from './StoryDiagrams';
+import GardenCompanion from './GardenCompanion';
 const Scene = dynamic(() => import('./StoryScenes'), { ssr: false, loading: () => <div className="story-loading">正在装配场景与材质…</div> });
 
 export const STORY_CHAPTERS = [
@@ -55,15 +55,9 @@ export function CompanionChapter() {
   };
   const mood = eco.vitality > .7 ? '活力' : eco.stress > .65 ? '疲惫' : '平衡';
   const touch = () => { setTouches(t => t + 1); voice(); };
-  return <section id="eco-companion" className="story-chapter" data-chapter="6" data-companion-state={mood} data-companion-revision="illustration">
-    <ChapterLead n={6} title="有些回应，不需要语言。" english="A LIVING RESPONSE">同一组日常选择，在这里留下可感知的回响。猫咪的姿态是一种故事表达，不是动物健康或生态影响预测。</ChapterLead>
-    <div className="story-split"><div className="story-companion-scene"><CompanionIllustration mood={mood} touches={touches} onTouch={touch} /></div><div className="story-controls">
-      <span className="section-kicker">YOUR COMPANION / {mood}</span><h3>{mood === '活力' ? '抬起头，让今天再轻快一点。' : mood === '疲惫' ? '慢下来，试一试更轻的日常。' : '不必一次完美，持续改变就很好。'}</h3>
-      {ACTIVITY_CONTROLS.filter(c => c.key !== 'beef').map(c => <ActivityControl key={c.key} idPrefix="companion-" control={c} value={inputs[c.key]} disabled={busy} highlighted={false} onChange={update} />)}
-      <div className="story-live-strip" aria-live="polite"><span>全站当前年度教学量</span><strong>{(annual / 1000).toFixed(3)} <small>t / 年</small></strong></div>
-      <div className="story-actions"><button aria-pressed={!muted} onClick={() => setMuted(!muted)}>{muted ? <VolumeX size={16} /> : <Volume2 size={16} />}{muted ? '开启轻声回应' : '静音'}</button><button onClick={touch}>轻触猫咪</button></div><p role="status">{touches ? `已轻触 ${touches} 次。它眯了眯眼回应。陪伴不会改变核算结果。` : '点击插画或“轻触猫咪”，观察它的回应。短音默认静音。'}</p>
-      {result && <div className="companion-sources" aria-label="同一情景的排放来源构成"><span className="section-kicker">排放来源 / kg · 年</span>{result.sectors.map(sector => <div key={sector.id}><span>{sector.name}</span><strong>{sector.value.toFixed(1)} <small>kg</small></strong><i><b style={{ width: `${result.annual > 0 ? sector.value / result.annual * 100 : 0}%` }} /></i><small>{result.annual > 0 ? (sector.value / result.annual * 100).toFixed(1) : '0.0'}%</small></div>)}</div>}
-    </div></div><NextChapter n={6} />
+  return <section id="eco-companion" className="story-chapter story-garden-chapter" data-chapter="6" data-companion-state={mood} data-companion-revision="garden-v2">
+    <GardenCompanion inputs={inputs} result={result} annual={annual} mood={mood} busy={busy} touches={touches} muted={muted} update={update} onTouch={touch} onMute={() => setMuted(!muted)} />
+    <NextChapter n={6} />
   </section>;
 }
 
