@@ -15,6 +15,8 @@ export default function MagneticCursor() {
     };
     const move = (event: PointerEvent) => {
       if (event.pointerType === 'touch' || !media.matches || reduced) return;
+      // Navigation uses the native pointer; never leave the decorative lens over a clicked link.
+      if (event.target instanceof Element && event.target.closest('.site-header')) { leave(); return; }
       point.x = event.clientX; point.y = event.clientY;
       point.hovered = event.target instanceof Element && !!event.target.closest('button,a,input,[role="button"],.city-stat');
       if (dot.current) { dot.current.style.transform = `translate3d(${point.x - 4}px,${point.y - 4}px,0)`; dot.current.style.opacity = '1'; }

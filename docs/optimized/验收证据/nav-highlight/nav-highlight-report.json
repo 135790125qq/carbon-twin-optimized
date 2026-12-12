@@ -1,0 +1,26 @@
+[
+  {
+    "width": 1440,
+    "active": "page",
+    "outline": "none",
+    "icon": "none",
+    "ring": "0",
+    "cursor": "pointer",
+    "keyboard": {
+      "visible": true,
+      "outline": "solid"
+    }
+  },
+  {
+    "width": 390,
+    "active": "page",
+    "outline": "none",
+    "icon": "none",
+    "ring": "0",
+    "cursor": "pointer",
+    "keyboard": {
+      "visible": true,
+      "outline": "solid"
+    }
+  }
+]

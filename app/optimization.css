@@ -12,3 +12,10 @@
 button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #c6e6a7;outline-offset:5px}.chat-messages p{overflow-wrap:anywhere}.site-search-heading h1{font-size:clamp(32px,6vw,72px)}
 @media(max-width:640px){.building-diagram{gap:8px;padding:16px}.building-diagram-card{padding:16px 8px}.building-diagram-card strong{font-size:22px}.building-diagram-card svg{width:60px}.milk-journey-diagram{padding:20px}.milk-journey-diagram button{padding:14px}.story-wide-scene:has(.building-diagram){min-height:0;height:auto}}
 @media(prefers-reduced-motion:reduce){.companion-illustration:hover svg{transform:none}.building-diagram-card{transition:none}}
+
+/* Keep header navigation quiet; keyboard users retain a visible focus indicator. */
+body.custom-cursor .site-header,body.custom-cursor .site-header *{cursor:auto!important}
+body.custom-cursor .site-header :is(a,button),body.custom-cursor .site-header :is(a,button) *{cursor:pointer!important}
+.site-header .nav-item .nav-icon::after{content:none!important;animation:none!important}
+.site-header :is(a,button):focus:not(:focus-visible){outline:none}
+.site-header .nav-item:focus-visible{outline:2px solid #c6d6ba;outline-offset:2px}

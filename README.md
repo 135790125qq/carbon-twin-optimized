@@ -72,3 +72,7 @@ Next.js 14 静态导出、React 18、TypeScript、Tailwind CSS、Three.js / Reac
 ## 导航与本地服务维护（2026-12-13）
 
 樱花场景采用 lib/three/AsyncSceneRenderer.tsx 异步编译首帧；DeferredTwinViewport.tsx 按视口延后城市模块，折叠图表按展开状态挂载。scripts/check-preview.mjs 检查本地预览输出及 .dev.vars 配置存在性，不输出密钥。functions/api/chat.js 和 lib/ai/service-error.ts 保留可区分的服务故障信息。复测数据及限制见技术文档/更新记录.md。
+
+## 顶部导航高亮修订（2026-12-13）
+
+顶部导航移除自定义鼠标绿色透镜与图标旋转光环，改用普通指针；鼠标点击不加焦点框，键盘 Tab 保留柔和的可见轮廓。路径判断兼容静态导出的结尾斜杠，使当前页面高亮正确。1440/390 下点击切页、当前页标记、光圈隐藏和键盘焦点已检查；生产构建、类型检查与 lint 通过。此修订不改运行素材，245 项资源及离线包继续沿用。
