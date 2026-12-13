@@ -63,3 +63,8 @@ BuildingsChapter 继续使用原有 useStoryState 保存参数并计算年度量
 GardenCompanion 的三张场景元数据统一为 1536×1024，URL 加 v=20261213-redraw；app/illustrated-states.css 移除旧小图的独立宽度限制，三图保持原比例共用主舞台，图片边缘使用 CSS 遮罩。原 mood 判定、约 0.5 秒淡入淡出、减少动态效果、轻触与静音逻辑继续使用。素材仅表达状态，不含数值或界面控件。
 
 全部 public 仍为 245 项，合计 848273509 字节。三张 WebP 和 sources.json 的大小、SHA-256 已更新，并同步运行资源副本；离线 ZIP 重建后逐项哈希核对通过，无重复条目。来源记录明确区分旧书房边景与本次 AI 辅助重绘。
+
+
+## 第 07 节建筑调节与第 08 节乳品四景（2026-12-13）
+
+BuildingsChapter 使用既有状态保存两个情景。BuildingPanel 同时接收活动量和更新回调。PastureChapter 的 stage 同时驱动 MilkJourneyDiagram 和右侧说明。

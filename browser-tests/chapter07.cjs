@@ -14,7 +14,7 @@ const captureStyle = '.site-header,.story-progress,.chat-launcher,.cursor-ring,.
       const page = await browser.newPage({ viewport: { width, height: 1000 } });
       const errors = [], failures = [];
       page.on('pageerror', e => errors.push(e.message));
-      page.on('response', r => { if (/building-comparison/.test(r.url()) && r.status() >= 400) failures.push(r.url()); });
+      page.on('response', r => { if (/building-comparison|media\/dairy/.test(r.url()) && r.status() >= 400) failures.push(r.url()); });
       await page.goto(base + '/simulator/#two-lives');
       const section = page.locator('#two-lives');
       await section.scrollIntoViewIfNeeded();
@@ -23,17 +23,18 @@ const captureStyle = '.site-header,.story-progress,.chat-launcher,.cursor-ring,.
       const home = section.locator('[data-building=home]'), office = section.locator('[data-building=office]');
       assert.equal(await home.locator('.building-annual strong').innerText(), '2.39');
       assert.equal(await office.locator('.building-annual strong').innerText(), '57.30');
-      await section.locator('.building-reference').screenshot({ path: path.join(output, `chapter07-${width}.png`), style: captureStyle });
-      await office.locator('img').click();
-      assert.equal(await section.locator('.building-illustrated').getAttribute('data-view'), 'office');
-      await home.locator('img').click();
-      assert.equal(await section.locator('[data-building-control=home]').getAttribute('data-selected'), 'true');
-      // Upper CTA selects and focuses the matching lower slider.
-      await section.getByRole('button', { name: '调整办公参数', exact: true }).click();
-      assert.equal(await page.evaluate(() => document.activeElement.id), 'building-1-intensity');
-      assert.equal(await section.locator('.building-illustrated').getAttribute('data-view'), 'office');
-      // Lower inputs update upper cards and the normalized summary in the same render.
+      await section.locator('.building-lab').screenshot({ path: path.join(output, `chapter07-${width}.png`), style: captureStyle });
+      const art = home.locator('.building-miniature img');
+      const oldScale = await art.evaluate(el => el.style.transform);
+      await page.locator('#building-0-area').fill('500');
+      assert.notEqual(await art.evaluate(el => el.style.transform), oldScale);
+      await page.locator('#building-0-area').fill('100');
+      await page.locator('#building-0-people').fill('100');
+      assert.equal(await home.locator('.building-occupants i[data-lit=true]').count(), 10);
+      await page.locator('#building-0-people').fill('4');
+      const oldLight = await art.evaluate(el => el.style.filter);
       await page.locator('#building-0-intensity').fill('100');
+      assert.notEqual(await art.evaluate(el => el.style.filter), oldLight);
       assert.equal(await home.locator('.building-annual strong').innerText(), '5.31');
       assert.equal(await difference.innerText(), '+42.45');
       assert.equal(await section.locator('.building-illustrated').getAttribute('data-view'), 'home');
@@ -53,11 +54,9 @@ const captureStyle = '.site-header,.story-progress,.chat-launcher,.cursor-ring,.
       await page.locator('#building-1-intensity').fill('350');
       assert.equal(await office.locator('.building-annual strong').innerText(), '371.42');
       await section.getByRole('button', { name: '查看住宅情景', exact: true }).click();
-      assert.equal(await section.locator('[data-building-control=home]').getAttribute('data-selected'), 'true');
+      assert.equal(await home.getAttribute('data-selected'), 'true');
       await section.getByRole('button', { name: '并排对照', exact: true }).click();
       assert.equal(await section.locator('.building-illustrated').getAttribute('data-view'), 'both');
-      await section.getByRole('button', { name: '继续调整情景', exact: true }).click();
-      assert.equal(await page.evaluate(() => document.activeElement.id), 'building-0-intensity');
       // Saved parameters and selected normalization survive a reload.
       await page.waitForTimeout(150);
       await page.reload();
@@ -66,10 +65,27 @@ const captureStyle = '.site-header,.story-progress,.chat-launcher,.cursor-ring,.
       assert.equal(await section.locator('.building-comparison').getAttribute('data-metric'), 'person');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2), false);
       assert.deepEqual(errors, []); assert.deepEqual(failures, []);
-      await section.getByRole('link', { name: '了解核算方法', exact: true }).click();
-      assert.equal(new URL(page.url()).hash, '#building-method');
+      const milk = page.locator('#pasture-letter');
+      for (const [i, name] of ['farm', 'plant', 'cold', 'kitchen'].entries()) {
+        const nav = i % 2 ? '.milk-stages button' : '.dairy-atlas button';
+        await milk.locator(nav).nth(i).click();
+        const image = milk.locator('figure img');
+        await image.evaluate(el => el.decode());
+        assert.match(await image.getAttribute('src'), new RegExp(name + '\\.webp'));
+        assert.equal(await milk.locator('.milk-stages button').nth(i).getAttribute('aria-pressed'), 'true');
+        assert.equal(await milk.locator('.dairy-atlas button').nth(i).getAttribute('aria-pressed'), 'true');
+        if (i === 1) await milk.locator('.story-split').screenshot({ path: path.join(output, 'processing-' + width + '.png'), style: captureStyle });
+      }
+      await milk.locator('#milk-consumption').fill('7');
+      await milk.locator('#milk-loss').fill('30');
+      assert.match(await milk.locator('.story-live-strip strong').innerText(), /10\.00/);
+      await page.reload();
+      await page.waitForFunction(() => document.querySelector('#pasture-letter')?.dataset.milkStage === '3');
+      assert.equal(await milk.locator('#milk-loss').inputValue(), '30');
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2), false);
+      assert.deepEqual(errors, []); assert.deepEqual(failures, []);
       assert.equal(await section.locator('.story-next').getAttribute('href'), '#pasture-letter');
-      results.push({ width, linkedControls: true, selection: true, normalization: true, negativeAndZero: true, maximumInputs: true, persistence: true, methodsLink: true, nextChapter: true, noOverflow: true, errors, failures });
+      results.push({ width, linkedControls: true, selection: true, normalization: true, negativeAndZero: true, maximumInputs: true, persistence: true, buildingAppearance: true, milkStages: 4, milkCalculation: true, nextChapter: true, noOverflow: true, errors, failures });
       await page.close();
     }
   } finally {

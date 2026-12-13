@@ -1,0 +1,8 @@
+{
+  "provider": "https://www.hejuapi.com/console/image-playground",
+  "modelShown": "gpt-image-2",
+  "source": "环境配置/素材原稿/乳品四景/milk.png",
+  "prompt": "milk-prompt.txt",
+  "originalSHA256": "7381ec6da954d1e990251fd640df92133ae1a9f4fef563fc60f1bd1730bc95a9",
+  "method": "四景一次生成，逐格裁切为 768×512 WebP。用于环节示意。"
+}

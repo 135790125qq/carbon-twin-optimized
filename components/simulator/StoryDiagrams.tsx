@@ -1,7 +1,9 @@
 'use client';
 
 import Image from 'next/image';
-import { ArrowRight, Leaf, Factory, Truck, Milk, House, Building2, Info, Scale, Zap, Users, Ruler, SlidersHorizontal, Eye } from 'lucide-react';
+import { Users, Focus, Check } from 'lucide-react';
+import type { CSSProperties } from 'react';
+import { FACTORS } from '@/lib/emissions';
 
 export function CompanionIllustration({ mood, touches, onTouch }: { mood: string; touches: number; onTouch: () => void }) {
   return <button type="button" className="companion-illustration" onClick={onTouch} aria-label="轻触猫咪" data-mood={mood}>
@@ -24,39 +26,89 @@ export function CompanionIllustration({ mood, touches, onTouch }: { mood: string
   </button>;
 }
 
-type BuildingScene = { area: number; people: number; intensity: number };
-export function BuildingDiagram({ view, onSelect, onEdit, home, office, homeAnnual, officeAnnual, a, b, metric, perA, perB }: {
-  view: 'both' | 'home' | 'office'; onSelect: (v: 'home' | 'office') => void;
-  onEdit: (v: 'home' | 'office') => void; home: number; office: number; homeAnnual: number; officeAnnual: number;
-  a: BuildingScene; b: BuildingScene; metric: 'area' | 'person'; perA: number; perB: number;
-}) {
-  const scenes = [
-    { id: 'home', title: '住宅情景', short: '住宅', description: '阳台绿意，窗里的日常。', value: home, annual: homeAnnual, input: a, Icon: House, width: 214, height: 240, alt: '暖灯亮起的住宅，层层阳台种着绿植' },
-    { id: 'office', title: '办公情景', short: '办公', description: '幕墙灯火，城市的另一面。', value: office, annual: officeAnnual, input: b, Icon: Building2, width: 216, height: 295, alt: '暮色中的玻璃办公楼，楼层灯光映照公共空间' },
-  ] as const;
-  const delta = perB - perA, percent = perA > 0 ? delta / perA * 100 : 0;
-  const unit = metric === 'area' ? 'm²' : '人';
-  return <div className="building-illustrated building-reference" aria-label="住宅与办公用电强度示意" data-view={view}>
-    <div className="building-reference-top">
-      <header className="building-reference-intro"><span className="section-kicker">07 / DATA & CHOICE</span><h2>把改变留下来，<br /><em>再看清它的重量。</em></h2><p>一盏灯，一扇窗，都是生活里的日常。<br />住宅与办公室服务不同的人，<br />比较之前，先站在同一把尺上。</p><p className="building-intro-note">调节下方参数，上方结果随之更新。<br />换成相同面积或人数，再看差异。</p><a href="#building-method" className="building-outline-link">了解核算方法 <ArrowRight size={16} /></a></header>
-      <div className="building-illustrated-grid">{scenes.map(scene => <article key={scene.id} className="building-illustrated-card" onClick={event => { if (event.target instanceof Element && !event.target.closest('button,a')) onSelect(scene.id); }} data-building={scene.id} data-selected={view === scene.id || view === 'both'}>
-        <header className="building-card-heading"><scene.Icon size={32} strokeWidth={1.4} /><div><small>情景 {scene.id === 'home' ? 'A' : 'B'}</small><h3>{scene.title} <Leaf size={17} /></h3><p>{scene.description}</p></div><a href="#building-method" aria-label={`${scene.short}核算说明`}><Info size={18} /></a></header>
-        <div className="building-art-stage">
-          <Image src={`/media/building-comparison/${scene.id}.webp`} alt={scene.alt} width={scene.width} height={scene.height} />
-          <div className="building-annual" aria-live="polite"><small>年度购电排放</small><strong>{(scene.annual / 1000).toFixed(2)}</strong><span>t CO₂ / 年</span></div>
-          <dl className="building-reference-ledger"><div><dt><Zap size={13} />年用电</dt><dd>{(scene.input.area * scene.value).toLocaleString('zh-CN')}<small> kWh</small></dd></div><div><dt><Ruler size={13} />使用面积</dt><dd>{scene.input.area}<small> m²</small></dd></div><div><dt><Users size={13} />使用人数</dt><dd>{scene.input.people}<small> 人</small></dd></div></dl>
+export type BuildingScene = { area: number; people: number; intensity: number };
+
+const parameters = [
+  { key: 'area', label: '使用面积', unit: 'm²', max: 2000 },
+  { key: 'people', label: '使用人数', unit: '人', max: 200 },
+  { key: 'intensity', label: '年度用电强度', unit: 'kWh / m²·年', max: 350 },
+] as const;
+
+type BuildingPanelProps = {
+  office?: boolean;
+  input: BuildingScene;
+  selected: boolean;
+  onSelect: () => void;
+  onChange: (input: BuildingScene) => void;
+};
+
+export function BuildingPanel({ office = false, input, selected, onSelect, onChange }: BuildingPanelProps) {
+  const id = office ? 'office' : 'home';
+  const name = office ? '办公' : '住宅';
+  const kwh = input.area * input.intensity;
+  const scale = .64 + .36 * Math.sqrt(input.area / 2000);
+  const intensity = input.intensity / 350;
+  const occupants = Math.ceil(input.people / 10);
+  return (
+    <article className="building-workbench" data-building={id} data-selected={selected}>
+      <header><h3>{office ? 'B / 办公' : 'A / 住宅'}</h3>
+        <button type="button" aria-label={`查看${name}情景`} aria-pressed={selected} onClick={onSelect}>
+          <Focus size={15} aria-hidden="true" />聚焦
+        </button>
+      </header>
+      <div className="building-readout">
+        <div className="building-annual"><small>年度购电排放</small>
+          <strong>{(kwh * FACTORS.electricity.value / 1000).toFixed(2)}</strong><span>t CO₂ / 年</span>
+          <p>年用电 {kwh.toLocaleString('zh-CN')} kWh</p>
         </div>
-        <div className="building-intensity"><span><Leaf size={13} /> 年度用电强度</span><strong>{scene.value}<small> kWh / m²·年</small></strong></div>
-        <meter min={0} max={350} value={scene.value} aria-label={`${scene.short}年度用电强度`} />
-        <footer className="building-card-actions"><button type="button" onClick={() => onEdit(scene.id)}><SlidersHorizontal size={14} />调整{scene.short}参数 <ArrowRight size={14} /></button><button type="button" aria-label={`查看${scene.short}情景`} aria-pressed={view === scene.id} onClick={() => onSelect(scene.id)}><Eye size={15} />{view === scene.id ? '已选中' : '选择情景'}</button></footer>
-      </article>)}</div>
-    </div>
-    <div className="building-difference" data-metric={metric} aria-live="polite"><div><Scale size={30} strokeWidth={1.3} /><span><strong>两种情景的排放差异</strong><small>按{metric === 'area' ? '单位面积' : '使用人数'} · B 办公 − A 住宅</small></span></div><p><strong data-difference-value>{delta > 0 ? '+' : ''}{delta.toFixed(2)}</strong><small> kg CO₂ / {unit}·年</small></p><span className="building-difference-ratio">{Math.abs(delta) < .000001 ? '两个情景相同' : `B 比 A ${delta > 0 ? '高' : '低'} ${Math.abs(percent).toFixed(1)}%`}<small>以住宅情景为比较基准</small></span></div>
-    <div className="building-riverside"><div><span>EVERY NUMBER HAS A BOUNDARY.</span><p>数字之外，是你想留下的生活。</p><small>从一项用量开始，看看改变带来的差异。<br />沿着同一套参数，让每个结果都有来处。</small><button type="button" className="building-outline-link" onClick={() => onEdit(view === 'office' ? 'office' : 'home')}><Leaf size={16} />继续调整情景 <ArrowRight size={16} /></button></div></div>
-  </div>;
+        <div className="building-miniature">
+          <Image src={`/media/building-comparison/${id}.webp`} alt={`${name}建筑示意`} width={office ? 216 : 214} height={office ? 295 : 240}
+            style={{ transform: `scale(${scale})`, filter: `brightness(${.58 + intensity * .85}) saturate(${.72 + intensity * .55})` }} />
+        </div>
+      </div>
+      <div className="building-occupants" aria-label={`使用人数 ${input.people} 人`}>
+        <Users size={15} aria-hidden="true" /><span>{input.people} 人</span>
+        <div aria-hidden="true">{Array.from({ length: 20 }, (_, i) => <i key={i} data-lit={i < occupants} />)}</div>
+      </div>
+      <fieldset className="building-faders" data-building-control={id}>
+        <legend className="sr-only">{name}参数</legend>
+        {parameters.map(({ key, label, unit, max }) => {
+          const field = `building-${office ? 1 : 0}-${key}`;
+          return <label key={key} htmlFor={field} className={key === 'intensity' ? 'building-intensity' : undefined}>
+            <span>{label}</span><strong>{input[key]} {unit}</strong>
+            <input id={field} type="range" min="1" max={max} step="1" value={input[key]}
+              aria-valuetext={`${input[key]} ${unit}`}
+              style={{ '--fill': `${100 * (input[key] - 1) / (max - 1)}%` } as CSSProperties}
+              onChange={event => onChange({ ...input, [key]: Number(event.target.value) })} />
+          </label>;
+        })}
+      </fieldset>
+    </article>
+  );
 }
 
-const stages = [ { title: '牧场', note: '饲料与饲养', Icon: Leaf }, { title: '加工', note: '冷却与包装', Icon: Factory }, { title: '冷链', note: '运输与储存', Icon: Truck }, { title: '消费', note: '饮用与损失', Icon: Milk } ];
+const milkScenes = [
+  { title: '牧场', file: 'farm', detail: '奶牛在牧草地采食，谷仓旁汇集当天的原奶。' },
+  { title: '加工', file: 'plant', detail: '原奶进入杀菌罐，经过热处理和冷却，再送到灌装线。' },
+  { title: '冷链', file: 'cold', detail: '乳品从冷库装入冷藏车，沿配送路线保持低温。' },
+  { title: '消费', file: 'kitchen', detail: '牛奶从冷藏室取出，按饮用量倒入杯中。' },
+] as const;
+
 export function MilkJourneyDiagram({ stage, onSelect }: { stage: number; onSelect: (stage: number) => void }) {
-  return <div className="milk-journey-diagram"><span className="section-kicker">FOLLOW THE MILK / 一杯牛奶的旅程</span><ol>{stages.map(({ title, note, Icon }, index) => <li key={title}><button type="button" aria-pressed={index === stage} onClick={() => onSelect(index)}><span>{String(index + 1).padStart(2, '0')}</span><Icon size={38} strokeWidth={1.3} aria-hidden="true" /><strong>{title}</strong><small>{note}</small></button></li>)}</ol><p>点击节点，查看这一阶段的资源消耗与核算边界。</p></div>;
+  const active = milkScenes[stage];
+  return <div className="dairy-atlas">
+    <figure aria-live="polite">
+      <Image key={active.file} src={`/media/dairy/${active.file}.webp`} width={768} height={512} alt={active.detail} />
+      <figcaption><strong>{active.title}</strong><span>{active.detail}</span></figcaption>
+    </figure>
+    <ol aria-label="乳品环节画面">
+      {milkScenes.map((scene, index) => <li key={scene.file}>
+        <button type="button" aria-pressed={stage === index} onClick={() => onSelect(index)}>
+          <Image src={`/media/dairy/${scene.file}.webp`} width={90} height={60} alt="" />
+          <span>{scene.title}</span>
+          {stage === index && <Check size={16} aria-hidden="true" />}
+        </button>
+      </li>)}
+    </ol>
+  </div>;
 }

@@ -178,6 +178,31 @@
       "sha256": "bd801a28fefc150e9f59bf1d8d4c87d30fc1a3be86089a6a7f13014a434ab46a"
     },
     {
+      "path": "/media/dairy/cold.webp",
+      "bytes": 109794,
+      "sha256": "9ae9f486f7e099f0a518cbdeef7fd9d23b988faa68a13c036453db507da13af7"
+    },
+    {
+      "path": "/media/dairy/farm.webp",
+      "bytes": 126758,
+      "sha256": "ae1252bf505c6d7b4f1bdc0482d71c7b87235322bacb82c7a5cc5c07041b2b60"
+    },
+    {
+      "path": "/media/dairy/kitchen.webp",
+      "bytes": 86734,
+      "sha256": "62c54246fa180dfbec1da81705c08e9b3ae648d4326c8963d24aba20f5fed1d0"
+    },
+    {
+      "path": "/media/dairy/plant.webp",
+      "bytes": 125318,
+      "sha256": "b284dab03e90c27a1a61c41d41f8613330d26876dbe2f8310d1276d3f809e935"
+    },
+    {
+      "path": "/media/dairy/sources.json",
+      "bytes": 380,
+      "sha256": "3bc60e518d00e6c231605f021d656b2cb669c963badf2abc7bac90848b4e6986"
+    },
+    {
       "path": "/media/deep-woods.jpg",
       "bytes": 121589,
       "sha256": "b611024c98322ffaa03acf2fa9bb64b74f29b945fe6b90be96b287c868298c48"
@@ -1228,6 +1253,6 @@
       "sha256": "68125592de36e15bae7aa6db85c4d135aeb7e5653199ba226483a70f6d69837d"
     }
   ],
-  "count": 245,
-  "totalBytes": 848273509
+  "count": 250,
+  "totalBytes": 848722493
 }

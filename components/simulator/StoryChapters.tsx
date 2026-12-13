@@ -11,7 +11,7 @@ import { FACTORS } from '@/lib/emissions';
 import { ECOLOGY_BASELINE, ecologyState } from '@/lib/ecology';
 import { useStoryState } from '@/lib/hooks/useStoryState';
 import LightweightScene from '../LightweightScene';
-import { BuildingDiagram, MilkJourneyDiagram } from './StoryDiagrams';
+import { BuildingPanel, type BuildingScene, MilkJourneyDiagram } from './StoryDiagrams';
 import GardenCompanion from './GardenCompanion';
 const Scene = dynamic(() => import('./StoryScenes'), { ssr: false, loading: () => <div className="story-loading">正在装配场景与材质…</div> });
 
@@ -61,27 +61,51 @@ export function CompanionChapter() {
   </section>;
 }
 
-type BuildingInput = { area: number; people: number; intensity: number };
+type BuildingInput = BuildingScene;
 const buildingValid = (v: unknown): v is BuildingInput => typeof v === 'object' && v !== null && ['area', 'people', 'intensity'].every(key => { const n = (v as Record<string, unknown>)[key]; return typeof n === 'number' && Number.isFinite(n) && n >= 1 && n <= (key === 'area' ? 2000 : key === 'people' ? 200 : 350); });
 export function BuildingsChapter() {
   const [a, setA] = useStoryState<BuildingInput>('building-a', { area: 100, people: 4, intensity: 45 }, buildingValid), [b, setB] = useStoryState<BuildingInput>('building-b', { area: 600, people: 30, intensity: 180 }, buildingValid);
   const [metric, setMetric] = useStoryState<'area' | 'person'>('building-metric', 'area', (v): v is 'area' | 'person' => v === 'area' || v === 'person');
   const annualA = a.area * a.intensity, annualB = b.area * b.intensity, perA = annualA * FACTORS.electricity.value / (metric === 'area' ? a.area : a.people), perB = annualB * FACTORS.electricity.value / (metric === 'area' ? b.area : b.people);
   const [view, setView] = useState<'both' | 'home' | 'office'>('both');
-  const edit = (target: 'home' | 'office') => {
+  const delta = perB - perA;
+  const unit = metric === 'area' ? 'm²' : '人';
+  function selectBuilding(target: 'home' | 'office') {
     setView(target);
-    const field = document.getElementById(`building-${target === 'home' ? 0 : 1}-intensity`);
-    field?.focus({ preventScroll: true });
-    field?.closest('fieldset')?.scrollIntoView({ block: 'center', behavior: 'auto' });
-  };
+    if (window.matchMedia('(max-width: 680px)').matches) {
+      document.querySelector<HTMLElement>(`#two-lives [data-building="${target}"]`)?.scrollIntoView({ block: 'start' });
+    }
+  }
   return <section id="two-lives" className="story-chapter" data-chapter="7">
-
-    <div className="story-actions" role="group" aria-label="生活场景对比"><button aria-pressed={view === 'both'} onClick={() => setView('both')}>并排对照</button><button aria-pressed={view === 'home'} onClick={() => setView('home')}>A / 查看住宅</button><button aria-pressed={view === 'office'} onClick={() => setView('office')}>B / 查看办公</button></div>
-    <div className="story-wide-scene building-illustrated-shell"><BuildingDiagram view={view} onSelect={setView} onEdit={edit} a={a} b={b} metric={metric} perA={perA} perB={perB} home={a.intensity} office={b.intensity} homeAnnual={annualA * FACTORS.electricity.value} officeAnnual={annualB * FACTORS.electricity.value} /></div>
-    <div className="building-scene-caption"><span>A / 住宅 · 起居、阳台与日常用能</span><span>B / 办公 · 工作区、幕墙与屋顶设备</span></div>
-    <div className="building-inputs">{([{ label: 'A / 住宅情景', value: a, change: setA }, { label: 'B / 办公情景', value: b, change: setB }]).map((item, i) => <fieldset key={i} data-building-control={i === 0 ? 'home' : 'office'} data-selected={view === 'both' || view === (i === 0 ? 'home' : 'office')}><legend>{item.label}</legend>{([{ key: 'area', label: '使用面积', unit: 'm²', max: 2000 }, { key: 'people', label: '使用人数', unit: '人', max: 200 }, { key: 'intensity', label: '年度用电强度', unit: 'kWh/m²·年', max: 350 }] as const).map(c => <label key={c.key} htmlFor={`building-${i}-${c.key}`}>{c.label}<output>{item.value[c.key]} {c.unit}</output><input id={`building-${i}-${c.key}`} type="range" min="1" max={c.max} step="1" value={item.value[c.key]} onChange={e => { setView(i === 0 ? 'home' : 'office'); item.change({ ...item.value, [c.key]: Number(e.target.value) }); }} /></label>)}<p>{(item.value.area * item.value.intensity).toLocaleString()} kWh / 年 · {(item.value.area * item.value.intensity * FACTORS.electricity.value / 1000).toFixed(2)} t CO₂ / 年</p></fieldset>)}</div>
-    <div className="story-actions" role="group" aria-label="建筑归一化比较"><button aria-pressed={metric === 'area'} onClick={() => setMetric('area')}>按单位面积</button><button aria-pressed={metric === 'person'} onClick={() => setMetric('person')}>按使用人数</button></div>
-    <div className="building-comparison" data-metric={metric} aria-live="polite">{[perA, perB].map((v, i) => <div key={i}><span>{i ? 'B / 办公' : 'A / 住宅'}</span><i style={{ width: `${Math.max(1, v / Math.max(perA, perB, 1) * 100)}%` }} /><strong>{v.toFixed(2)} <small>kg CO₂ / {metric === 'area' ? 'm²·年' : '人·年'}</small></strong></div>)}</div>
+    <ChapterLead n={7} title="比较之前，先站在同一把尺上。" english="A FAIR COMPARISON">同样一度电，分到每平方米、每个人，结果各有不同。</ChapterLead>
+    <div className="story-actions" role="group" aria-label="生活场景对比">
+      <button aria-pressed={view === 'both'} onClick={() => setView('both')}>并排对照</button>
+      <button aria-pressed={view === 'home'} onClick={() => selectBuilding('home')}>A / 查看住宅</button>
+      <button aria-pressed={view === 'office'} onClick={() => selectBuilding('office')}>B / 查看办公</button>
+    </div>
+    <div className="building-illustrated building-lab" data-view={view}>
+      <BuildingPanel input={a} selected={view !== 'office'} onSelect={() => setView('home')}
+        onChange={next => { setView('home'); setA(next); }} />
+      <BuildingPanel office input={b} selected={view !== 'home'} onSelect={() => setView('office')}
+        onChange={next => { setView('office'); setB(next); }} />
+    </div>
+    <div className="building-results-head">
+      <h3>排放强度对照</h3>
+      <div className="story-actions" role="group" aria-label="建筑归一化比较">
+        <button aria-pressed={metric === 'area'} onClick={() => setMetric('area')}>按单位面积</button>
+        <button aria-pressed={metric === 'person'} onClick={() => setMetric('person')}>按使用人数</button>
+      </div>
+    </div>
+    <div className="building-comparison" data-metric={metric} aria-live="polite">
+      {[perA, perB].map((value, i) => <div key={i}>
+        <span>{i ? 'B / 办公' : 'A / 住宅'}</span>
+        <i style={{ width: `${value / Math.max(perA, perB) * 100}%` }} />
+        <strong>{value.toFixed(2)} <small>kg CO₂ / {unit}·年</small></strong>
+      </div>)}
+    </div>
+    <p className="building-delta">办公与住宅相差 <strong data-difference-value>{delta > 0 ? '+' : ''}{delta.toFixed(2)}</strong> kg CO₂ / {unit}·年
+      <span className="building-difference-ratio">{Math.abs(delta) < .000001 ? '两个情景相同' : `B 比 A ${delta > 0 ? '高' : '低'} ${(Math.abs(delta) / perA * 100).toFixed(1)}%`}</span>
+    </p>
     <p id="building-method" tabIndex={-1} className="method-note">同一年度、同一购入电力边界；年用电 = 面积 × 用电强度。每人数值按同时使用人数平均分配，不代表利用率或个人责任。初始参数为教学假设，示意图不提供计量数据；未包含燃料、冷媒、建材与完整生命周期。</p><NextChapter n={7} />
   </section>;
 }
