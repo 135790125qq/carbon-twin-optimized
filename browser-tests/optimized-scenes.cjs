@@ -12,7 +12,7 @@ const captureStyle = '.site-header,.story-progress,.story-progress-nav,.story-na
   const reports = [];
   fs.mkdirSync(output, { recursive: true });
   try {
-    for (const width of [1440, 390]) {
+    for (const width of [1440, 768, 390]) {
       const page = await browser.newPage({ viewport: { width, height: 1000 } });
       const errors = [], failures = [];
       page.on('pageerror', error => errors.push(error.message));
@@ -33,12 +33,27 @@ const captureStyle = '.site-header,.story-progress,.story-progress-nav,.story-na
         assert.equal(await active.evaluate(e => getComputedStyle(e).opacity), '1');
         for (const other of await garden.locator('.garden-main-scene[data-active=false]').all()) assert.equal(await other.evaluate(e => getComputedStyle(e).opacity), '0');
         assert.equal(await active.locator('img').evaluate(e => e.complete && e.naturalWidth > 0), true);
+        const resolution = await active.locator('img').evaluate(e => ({ width: e.naturalWidth, height: e.naturalHeight }));
+        assert.deepEqual(resolution, { width: 1536, height: 1024 });
+        assert.match(await active.locator('img').getAttribute('src'), /v=20261213-redraw/);
         await page.mouse.move(0, 0);
         await garden.locator('.garden-results').screenshot({ path: path.join(output, `scene-${width}-${file}.png`), style: captureStyle });
-        moods.push({ mood, image: file, mainImageVisible: true });
+        moods.push({ mood, image: file, mainImageVisible: true, resolution });
       }
+      const beforeTouch = await garden.locator('.garden-total strong').innerText();
       await garden.getByRole('button', { name: '轻触猫咪', exact: true }).click();
       await garden.getByText('已回应 1 次轻触', { exact: true }).waitFor();
+      assert.equal(await garden.locator('.garden-total strong').innerText(), beforeTouch);
+      await garden.getByRole('button', { name: '开启轻声回应', exact: true }).click();
+      assert.equal(await garden.getByRole('button', { name: '静音', exact: true }).getAttribute('aria-pressed'), 'true');
+      await garden.getByRole('button', { name: '轻触猫咪', exact: true }).click();
+      await garden.getByText('已回应 2 次轻触', { exact: true }).waitFor();
+      await garden.getByRole('button', { name: '静音', exact: true }).click();
+      assert.equal(await garden.getByRole('button', { name: '开启轻声回应', exact: true }).getAttribute('aria-pressed'), 'false');
+      await page.locator('#electricity-number').fill('450');
+      await page.waitForFunction(() => document.querySelector('#companion-electricity-number')?.value === '450');
+      await page.locator('#companion-electricity-number').fill('180');
+      await page.waitForFunction(() => document.querySelector('#electricity-number')?.value === '180');
       await page.locator('#two-lives').scrollIntoViewIfNeeded();
       const buildings = page.locator('#two-lives');
       await page.mouse.move(0, 0);
@@ -56,7 +71,7 @@ const captureStyle = '.site-header,.story-progress,.story-progress-nav,.story-na
       assert.equal(await buildings.locator('canvas').count(), 0);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2), false);
       assert.deepEqual(errors, []); assert.deepEqual(failures, []);
-      reports.push({ width, moods, touch: true, buildingSelection: true, buildingCalculations: true, overflow: false, errors, failures });
+      reports.push({ width, moods, touch: true, touchPreservesCalculation: true, muteControl: true, sharedInputs: true, buildingSelection: true, buildingCalculations: true, overflow: false, errors, failures });
       await page.close();
     }
     // Reduced motion users see the same selected illustration without a transition.

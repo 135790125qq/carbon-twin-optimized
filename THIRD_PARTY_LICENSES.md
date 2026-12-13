@@ -130,4 +130,4 @@
 
 ## 10. 本轮界面插画
 
-书房猫咪、住宅、办公楼和河岸均取自用户提供的原工程设计图，仅裁切与调整透明边缘；不声明为本次原创或 AI 新生成。来源及 SHA-256 记录在 public/media/garden/sources.json 和 public/media/building-comparison/sources.json。原图中的界面标签及数值不用于计算。
+书房边景、住宅、办公楼和河岸沿用用户提供的原工程设计图。猫咪旧版为原图裁片；2026-12-13 的三张当前主图已按用户要求通过合聚 API 网页重绘，页面模型标示为 gpt-image-2，实际尺寸 1536×1024。此次明确标记为 AI 辅助重绘，不宣称手绘原创或独占版权。来源及 SHA-256 记录在 public/media/garden/sources.json 和 public/media/building-comparison/sources.json。原图中的界面标签及数值不用于计算。

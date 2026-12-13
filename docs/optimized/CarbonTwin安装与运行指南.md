@@ -19,7 +19,7 @@ npm run preview
 
 ## 3. 资源恢复
 
-完整目录含 `public/`；245 个文件的实际总大小为 847518740 字节。`环境配置/runtime-assets.zip` 是同一份资源的离线包，SHA-256 见旁边的校验文件。先解压，再传入解压后的 public 路径：
+完整目录含 `public/`；245 个文件的实际总大小为 848273509 字节。`环境配置/runtime-assets.zip` 是同一份资源的离线包，SHA-256 见旁边的校验文件。先解压，再传入解压后的 public 路径：
 
 ```powershell
 node scripts/restore-assets.mjs "D:/解压目录/public"
@@ -40,3 +40,9 @@ node scripts/restore-assets.mjs "D:/解压目录/public"
 ## 本地 AI 配置与重启（2026-12-13）
 
 Wrangler Pages 本地服务读取源码根目录 .dev.vars；不会自动读取另一工程的 .env.local。当前电脑已接入原工程问答与语音配置，复制交付目录到其他电脑后需自行配置 DEEPSEEK_API_KEY、VOLCENGINE_TTS_API_KEY，不能从公开模板取得密钥。执行 npm run preview 会报告配置是否存在；实际请求才验证连通性。修改配置或重新构建后重新启动预览。127.0.0.1:8788 仅在当前电脑的预览进程运行期间可访问。
+
+## 第 06 节高清素材（2026-12-13）
+
+全部 public 仍为 245 项，合计 848273509 字节。三张 WebP 和 sources.json 的大小、SHA-256 已更新，并同步运行资源副本；离线 ZIP 重建后逐项哈希核对通过，无重复条目。来源记录明确区分旧书房边景与本次 AI 辅助重绘。
+
+已有克隆若保留旧版猫咪图，应使用本次运行资源目录恢复后重新构建；assets:verify 会检查不匹配，不能只更新代码而沿用旧图。

@@ -1,0 +1,38 @@
+{
+  "count": 245,
+  "oldTotalBytes": 847518740,
+  "totalBytes": 848273509,
+  "webpTotalBytes": 827986,
+  "assets": [
+    {
+      "file": "companion.webp",
+      "state": "平衡",
+      "width": 1536,
+      "height": 1024,
+      "sourcePngSha256": "bb0ab3e061485bfc7288c1fa1e1875e89b7059235e80de556f6c6822b2dcaa4c",
+      "webpSha256": "a658cac331c5306f578b2d9fbd7ec5defb2c1095a81fe3feccddc825fa17aab2",
+      "webpBytes": 318164
+    },
+    {
+      "file": "resting.webp",
+      "state": "疲惫",
+      "width": 1536,
+      "height": 1024,
+      "sourcePngSha256": "16404a681840d9675d5049db773e38b888395a21dbed52d7918377a0c7fe3978",
+      "webpSha256": "d537ea3ff5e277ae3ffff5836379ab10fe4a45dd4e80e362ff982c8f45d6e75e",
+      "webpBytes": 246804
+    },
+    {
+      "file": "lively.webp",
+      "state": "活力",
+      "width": 1536,
+      "height": 1024,
+      "sourcePngSha256": "248694b75807960755d8bf0b449a41034f4aa880340f9cbb375405fe5f2b7a20",
+      "webpSha256": "058faaddaf27b98161a0f8049b6a85e22c8213ecf8d0784f2b60cc7a8b0c8ab2",
+      "webpBytes": 263018
+    }
+  ],
+  "zipBytes": 473795197,
+  "zipSha256": "7992c04c28cee7d79880fbb116767820d89c3906df7ec9853452027df764e00e",
+  "zipVerified": true
+}

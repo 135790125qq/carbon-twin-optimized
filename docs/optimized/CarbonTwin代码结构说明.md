@@ -57,3 +57,9 @@ BuildingDiagram 使用住宅、办公楼与河岸 WebP；年度结果由 Buildin
 BuildingsChapter 继续使用原有 useStoryState 保存参数并计算年度量、perA 和 perB，统一传给 BuildingDiagram；图卡不自行保存另一份数值。“调整参数”通过 onEdit 选择情景、聚焦输入并滚动到对应 fieldset；下方输入更新同一状态源。新样式位于 app/building-reference.css，限定 #two-lives，由 app/layout.tsx 在既有样式后导入。browser-tests/chapter07.cjs 覆盖联动、比较边界与状态恢复；原 optimized-scenes.cjs 保留回归检查。
 
 差异按所选单位计算 B 办公减 A 住宅，百分比以 A 为基准；年度购电排放仍为面积 × 年度用电强度 × 0.5306。参考图中的固定数字、汽油和树木折算没有套入本节。复用原住宅、办公和河岸 WebP，未新增或修改 public 资源；245 项哈希校验通过，来源记录、资源清单与离线 ZIP 沿用。
+
+## 2026-12-13：第 06 节小猫高清重绘
+
+GardenCompanion 的三张场景元数据统一为 1536×1024，URL 加 v=20261213-redraw；app/illustrated-states.css 移除旧小图的独立宽度限制，三图保持原比例共用主舞台，图片边缘使用 CSS 遮罩。原 mood 判定、约 0.5 秒淡入淡出、减少动态效果、轻触与静音逻辑继续使用。素材仅表达状态，不含数值或界面控件。
+
+全部 public 仍为 245 项，合计 848273509 字节。三张 WebP 和 sources.json 的大小、SHA-256 已更新，并同步运行资源副本；离线 ZIP 重建后逐项哈希核对通过，无重复条目。来源记录明确区分旧书房边景与本次 AI 辅助重绘。

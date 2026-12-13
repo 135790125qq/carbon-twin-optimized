@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-12",
-  "description": "优化版全部运行资源，包含书房伙伴与住宅/办公插画；每项按实际文件生成 SHA-256。",
+  "version": "2026-12-13",
+  "description": "全部运行资源，含三状态猫咪高清重绘；按实际文件生成大小与 SHA-256。",
   "files": [
     {
       "path": "/_headers",
@@ -254,13 +254,13 @@
     },
     {
       "path": "/media/garden/companion.webp",
-      "bytes": 55524,
-      "sha256": "2480c0a3b09e5db9f6f4179ff9bd36422a499118059252245c0baf34e7377d78"
+      "bytes": 318164,
+      "sha256": "a658cac331c5306f578b2d9fbd7ec5defb2c1095a81fe3feccddc825fa17aab2"
     },
     {
       "path": "/media/garden/lively.webp",
-      "bytes": 10398,
-      "sha256": "29ccbfacabf2c91ef271a24a693eb6f8dedb2fee45727765caa21e1bccc3b8b8"
+      "bytes": 263018,
+      "sha256": "058faaddaf27b98161a0f8049b6a85e22c8213ecf8d0784f2b60cc7a8b0c8ab2"
     },
     {
       "path": "/media/garden/reading-room.webp",
@@ -269,13 +269,13 @@
     },
     {
       "path": "/media/garden/resting.webp",
-      "bytes": 9480,
-      "sha256": "3152d99d0edf22c8f0a1492a1914b6462c632ee73ec63981d961b923b0d6fcf6"
+      "bytes": 246804,
+      "sha256": "d537ea3ff5e277ae3ffff5836379ab10fe4a45dd4e80e362ff982c8f45d6e75e"
     },
     {
       "path": "/media/garden/sources.json",
-      "bytes": 649,
-      "sha256": "4f4c461c5d9229f4ce7d7c2146df441babf84a1d8c047f6b374099805af8b0c6"
+      "bytes": 2834,
+      "sha256": "7bd9dfd62aaaac3cb8809292aab01dff8448e1260e19ef7fe9bc02586fe8e9bb"
     },
     {
       "path": "/media/golden-hour.jpg",
@@ -1229,5 +1229,5 @@
     }
   ],
   "count": 245,
-  "totalBytes": 847518740
+  "totalBytes": 848273509
 }

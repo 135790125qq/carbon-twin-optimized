@@ -13,9 +13,9 @@ type Props = {
 };
 
 const COMPANION_SCENES = [
-  { mood: '疲惫', image: 'resting', width: 132, height: 147, description: '疲惫的猫咪低着头坐下，头顶飘着小雨云' },
-  { mood: '平衡', image: 'companion', width: 445, height: 231, description: '平衡状态的猫咪戴着花冠，安稳地坐在花草之间' },
-  { mood: '活力', image: 'lively', width: 155, height: 144, description: '充满活力的猫咪跃起，绿色披风向后展开' },
+  { mood: '疲惫', image: 'resting', width: 1536, height: 1024, description: '疲惫的奶油色猫咪垂下眼睛坐在花间，花冠上方飘着雨云' },
+  { mood: '平衡', image: 'companion', width: 1536, height: 1024, description: '戴着花冠的奶油色猫咪安稳地坐在花间，微笑着抬起一只爪子' },
+  { mood: '活力', image: 'lively', width: 1536, height: 1024, description: '同一只花冠猫咪开心地跃起，绿色披风展开，四周闪着星光' },
 ] as const;
 
 /** Illustrated scenery is decorative; every displayed value uses simulator data. */
@@ -37,7 +37,7 @@ export default function GardenCompanion({ inputs, result, annual, mood, busy, to
           <div className="garden-orbit" aria-hidden="true" /><span className="garden-spark garden-spark-one" aria-hidden="true">✧</span><span className="garden-spark garden-spark-two" aria-hidden="true">✦</span>
           <button type="button" className="garden-pet garden-pet-switcher" onClick={onTouch} aria-label="轻触猫咪" data-touched={touches % 2 === 1}>
             {COMPANION_SCENES.map(scene => <span key={scene.mood} className="garden-main-scene" data-state={scene.mood} data-active={mood === scene.mood} aria-hidden={mood !== scene.mood}>
-              <Image src={`/media/garden/${scene.image}.webp`} alt={mood === scene.mood ? scene.description : ''} width={scene.width} height={scene.height} loading="eager" />
+              <Image src={`/media/garden/${scene.image}.webp?v=20261213-redraw`} alt={mood === scene.mood ? scene.description : ''} width={scene.width} height={scene.height} loading="eager" />
             </span>)}
             <span className="garden-pet-hint">轻触，打个招呼</span>
           </button>
