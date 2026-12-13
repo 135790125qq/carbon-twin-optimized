@@ -1,3 +1,7 @@
+.story-cafe .story-wide-scene > .scene-load-gate {
+  height: 100%;
+}
+
 .v7-behaviour .lab-chapters{grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-block:1px solid var(--lab-border);margin-block:36px 64px}
 /* The async placeholder and WebGL view share one reserved scene slot. Their
    different intrinsic heights must never move the caption or weather controls. */

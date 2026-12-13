@@ -1,5 +1,7 @@
 # CarbonTwin 代码结构说明
 
+components/simulator/behaviour-v108.css 管理第 05 节加载层高度。browser-tests/cafe-viewport.cjs 检查桌面与手机布局和设备反馈。
+
 ## 1. 页面与服务
 
 浏览器读取 `out/` 静态页面。`/api/*` 单独进入 Pages Functions，其他路径由 CDN 直接返回。生产构建不需要 Next.js Node 服务；开发时的 `next dev` 不能代替完整 Pages 预览。

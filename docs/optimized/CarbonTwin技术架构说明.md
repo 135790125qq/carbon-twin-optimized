@@ -1,5 +1,7 @@
 # CarbonTwin 技术架构说明
 
+第 05 节由场景框确定高度，加载层将该高度传递给 SceneStage 和 WebGL 画布。
+
 ## 1. 页面与服务
 
 浏览器读取 `out/` 静态页面。`/api/*` 单独进入 Pages Functions，其他路径由 CDN 直接返回。生产构建不需要 Next.js Node 服务；开发时的 `next dev` 不能代替完整 Pages 预览。
