@@ -19,7 +19,7 @@ npm run preview
 
 ## 3. 资源恢复
 
-完整目录含 `public/`；250 个文件的实际总大小为 848722493 字节。`环境配置/runtime-assets.zip` 是同一份资源的离线包，SHA-256 见旁边的校验文件。先解压，再传入解压后的 public 路径：
+从公开仓库首次安装时，先在 [Release](https://github.com/135790125qq/carbon-twin-optimized/releases/tag/v0.2.0) 下载运行资源，校验 ZIP 并按本节恢复，然后执行第 2 节。完整目录含 `public/`；250 个文件的实际总大小为 848722493 字节。`环境配置/runtime-assets.zip` 是同一份资源的离线包，SHA-256 见旁边的校验文件。先解压，再传入解压后的 public 路径：
 
 ```powershell
 node scripts/restore-assets.mjs "D:/解压目录/public"

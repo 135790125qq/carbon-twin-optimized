@@ -70,3 +70,7 @@ GardenCompanion 的三张场景元数据统一为 1536×1024，URL 加 v=2026121
 ## 第 07 节建筑调节与第 08 节乳品四景（2026-12-13）
 
 StoryDiagrams.tsx 内 BuildingPanel 渲染建筑、读数与滑块，MilkJourneyDiagram 渲染四幅插画。StoryChapters.tsx 负责状态与公式。app/building-reference.css 提供章节局部样式。
+
+## 第 05 节在手机上打开三维场景
+
+`components/LightweightScene.tsx` 区分进入视口和用户点击加载。`StoryChapters.tsx` 经 `StoryScenes.tsx` 将点击意图传给 `components/3d/SceneStage.tsx`。外层收到点击后，内层直接挂载画布。

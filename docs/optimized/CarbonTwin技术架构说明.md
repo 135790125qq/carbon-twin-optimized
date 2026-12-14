@@ -70,3 +70,7 @@ GardenCompanion 的三张场景元数据统一为 1536×1024，URL 加 v=2026121
 ## 第 07 节建筑调节与第 08 节乳品四景（2026-12-13）
 
 BuildingsChapter 使用既有状态保存两个情景。BuildingPanel 同时接收活动量和更新回调。PastureChapter 的 stage 同时驱动 MilkJourneyDiagram 和右侧说明。
+
+## 手机端三维加载（2026-12-14）
+
+第 05 节在移动端显示轻量预览。点击一次“加载三维场景”即进入咖啡馆，随后可开关咖啡机。桌面仍按视口加载。

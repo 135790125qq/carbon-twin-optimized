@@ -325,9 +325,9 @@ export default function ARGarmentTryOn() {
           {cameraError && <p className="atelier-notice ar-error-notice" role="alert">{cameraError}</p>}
           {photo && !resultUrl && <div style={{ border: '1px solid rgba(224,180,92,.35)', padding: '12px 14px', fontSize: 12, lineHeight: 1.7 }}>
             <strong style={{ color: '#e0b45c' }}>确认与隐私</strong>
-            <p>本次试衣需要将确认后的照片临时上传至私有阿里云 OSS，再与所选服装图片一起发送至 Aidge 进行 AI 图像处理。照片仅用于本次请求，生成后立即删除，不写入普通日志；请勿拍摄他人或未成年人。</p>
-            <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} disabled={busy} /><span>我已阅读并同意：将这张照片与所选服装临时发送至阿里云 Aidge 进行 AI 试衣处理；我理解生成需要时间，并会消耗 Aidge 免费额度。</span></label>
-            <p style={{ color: '#8a8f98' }}>额度：Aidge 虚拟试穿 30 张/90 天，已开启“用完即停”；当前服务端状态：{healthReady ? '已配置' : '未配置（不会发起调用）'}。每次仅提交 1 张照片、1 个服装，不自动重试/批量生成。</p>
+            <p>本次试衣需要将确认后的照片临时上传至私有阿里云 OSS，再与所选服装图片一起发送至 Aidge 进行 AI 图像处理。照片仅用于本次请求。请求结束后系统尝试删除照片，清理失败时可能暂时保留。照片不写入普通日志；请勿拍摄他人或未成年人。</p>
+            <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} disabled={busy} /><span>我已阅读并同意：将这张照片与所选服装临时发送至阿里云 Aidge 进行 AI 试衣处理；我理解生成需要时间，用量按阿里云账户的计费规则结算。</span></label>
+            <p style={{ color: '#8a8f98' }}>云端试衣服务：{healthReady ? '已配置' : '未配置（不会发起调用）'}。每次仅提交 1 张照片、1 个服装，不自动重试/批量生成。</p>
           </div>}
           {generationError && <p className="atelier-notice ar-error-notice" role="alert">{generationError}</p>}
           {generation !== 'idle' && <p className="mirror-status" role="status"><Loader2 size={14} style={{ verticalAlign: 'middle', marginRight: 6 }} />{generationLabel[generation]}{taskId ? ` · Task ${taskId.slice(0, 8)}…` : ''}</p>}
@@ -368,7 +368,7 @@ export default function ARGarmentTryOn() {
           <div>Model Region：{health?.region || 'cn-beijing'}</div>
           <div>Image Transport：{health?.imageTransport || '私有 OSS + 15 分钟预签名 URL'}</div>
           <div>Camera Status：{cameraOn ? 'ON / local only' : 'OFF'}</div>
-          {health?.quota && <div>Free Quota：{health.quota}</div>}
+          {health?.quota && <div>服务额度：{health.quota}</div>}
           {!health?.configured && <p style={{ color: '#e0b45c', marginTop: 6 }}>{health?.reason || healthError || '服务端未配置 Aidge AccessKey 或 OSS Bucket，生成按钮不可用；不会伪造结果，也不会调用收费接口。'}</p>}
           {health?.notice && <p style={{ color: '#8a8f98', marginTop: 4 }}>{health.notice}</p>}
         </div>

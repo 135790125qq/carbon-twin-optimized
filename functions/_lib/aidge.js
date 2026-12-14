@@ -57,7 +57,7 @@ export function providerInfo(env = {}) {
     endpointRegion: 'Beijing (aidge.cn-beijing.aliyuncs.com)',
     imageTransport: 'Alibaba Cloud OSS private bucket + 15-minute presigned URL; best-effort deletion after each request',
     humanDetection: 'MediaPipe Pose Landmarker (browser local)',
-    quota: 'Aidge 虚拟试穿免费额度 30 张 / 90 天；控制台已开启“免费额度用完即停”',
+    quota: '可用额度和计费设置以阿里云账户为准。',
     reason: configured(env) ? null : '服务端未配置 Aidge AccessKey 或 OSS Bucket；不会上传照片，也不会调用 Aidge。',
   };
 }
@@ -266,7 +266,7 @@ function parseDataImage(personImage) {
 function mapAidgeError(error) {
   const code = error instanceof TryOnError ? error.code : '';
   const raw = error instanceof Error ? error.message : 'Aidge 试衣调用失败。';
-  if (code === 'FreeQuotaExhausted') return { status: 429, error: 'Aidge 免费试穿额度已用尽（用完即停已开启），本次不会产生费用。' };
+  if (code === 'FreeQuotaExhausted') return { status: 429, error: 'Aidge 提示免费试穿额度已用尽。请在阿里云账户核对额度后重试。' };
   if (code === 'Throttling.User' || code === 'Throttling') return { status: 429, error: 'Aidge 调用过于频繁，请稍后再试；不会自动重试。' };
   if (code === 'InvalidParameter' || code === 'MissingModelImageUrl' || code === 'MissingClothImageUrl') return { status: 400, error: 'Aidge 参数校验失败，请重新拍摄全身照并保持 256–2049 像素。' };
   if (code === 'InputContentBlocked') return { status: 422, error: 'Aidge 拒绝了该图片内容，请更换照片。' };

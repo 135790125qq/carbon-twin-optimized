@@ -1,0 +1,5 @@
+
+> carbon-twin-optimized@0.2.0 assets:verify
+> node scripts/restore-assets.mjs
+
+Resources: 250 verified, 0 restored, 0 missing or mismatched.
