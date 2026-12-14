@@ -67,9 +67,9 @@ function Lifecycle({continuous,resolutionReduced,onLowerResolution,onSlow,onSoft
   useEffect(()=>()=>{gl.renderLists.dispose();},[gl]);
   return null;
 }
-export default function SceneStage({children,label,fallback,sceneLights=true,pauseWhenHidden=false,paused=false,transparent=false,shadows=false,onModeChange}:{children:ReactNode;label:string;fallback:ReactNode;sceneLights?:boolean;pauseWhenHidden?:boolean;paused?:boolean;transparent?:boolean;shadows?:boolean;onModeChange?:(mode:SceneMode)=>void}) {
+export default function SceneStage({children,label,fallback,sceneLights=true,pauseWhenHidden=false,paused=false,transparent=false,shadows=false,mobileRequested=false,onModeChange}:{children:ReactNode;label:string;fallback:ReactNode;sceneLights?:boolean;pauseWhenHidden?:boolean;paused?:boolean;transparent?:boolean;shadows?:boolean;mobileRequested?:boolean;onModeChange?:(mode:SceneMode)=>void}) {
   const {webgl,reduced,quality}=useVisualQuality(),[lost,setLost]=useState(false),[slow,setSlow]=useState(false),[visible,setVisible]=useState(false),[revision,setRevision]=useState(0),[softwareRenderer,setSoftwareRenderer]=useState(false),[failed,setFailed]=useState(false);
-  const root=useRef<HTMLDivElement>(null),[requested3d,setRequested3d]=useState(false),[resident,setResident]=useState(false);
+  const root=useRef<HTMLDivElement>(null),[requested3d,setRequested3d]=useState(mobileRequested),[resident,setResident]=useState(false);
   const [surface,setSurface]=useState(''),[adaptiveDpr,setAdaptiveDpr]=useState<number|null>(null);
   useEffect(()=>{
     const node=root.current;if(!node)return;

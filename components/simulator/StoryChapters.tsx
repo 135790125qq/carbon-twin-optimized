@@ -36,7 +36,7 @@ export function CafeChapter() {
   const controls: SpaceObject[] = ['coffeeMachine', 'fridge', 'grinder', 'cafeLight'];
   return <section id="coffee-time" className="story-chapter story-cafe" data-chapter="5">
     <ChapterLead n={5} title="留一杯温度，少一点无谓的消耗。" english="A CUP OF TIME">从上一章城市里的街角门厅，走进同一间咖啡馆。拖动环绕，点击设备，或用下方按钮改变它们的运行情景。</ChapterLead>
-    <div className="story-wide-scene"><LightweightScene label="街角咖啡馆"><Scene kind="cafe" paused={paused} /></LightweightScene><MotionButton paused={paused} setPaused={setPaused} /></div>
+    <div className="story-wide-scene"><LightweightScene label="街角咖啡馆">{requested => <Scene kind="cafe" paused={paused} mobileRequested={requested} />}</LightweightScene><MotionButton paused={paused} setPaused={setPaused} /></div>
     <div className="story-device-grid">{controls.map(id => <button key={id} disabled={busy} aria-pressed={Boolean(devices[id])} onClick={() => useTwinStore.setState(s => ({ devices: { ...s.devices, [id]: !s.devices[id] } }))}><span>{OBJECTS[id].name}</span><strong>{devices[id] ? '运行中' : '已关闭'}</strong><small>{OBJECTS[id].watts} W × {OBJECTS[id].hours} h / 日</small></button>)}</div>
     <div className="story-live-strip" aria-live="polite"><span>同一咖啡馆 · 设备运行情景</span><strong>{result.daily.toFixed(3)} <small>kWh / 日</small></strong><strong>{result.scope2Daily.toFixed(3)} <small>kg CO₂ / 日</small></strong></div>
     <details className="story-method"><summary>这一杯的边界，还缺什么？</summary><p>设备功率和等效满负荷时长是教学假设。只核算咖啡馆运行购电，采用全站相同的 {FACTORS.electricity.value} kg CO₂/kWh 约定值；不是整杯咖啡的生命周期。奶、咖啡豆、包装、冷媒与物流均需要另外的数据。关闭冷柜仅用于数值比较，真实食品安全需要连续冷藏。</p></details>

@@ -17,7 +17,6 @@ const path = require('node:path');
       await frame.scrollIntoViewIfNeeded();
       if (width < 768) {
         await frame.locator('.scene-lightweight button').click();
-        await frame.locator('.scene-stage').getByRole('button', { name: '加载三维场景' }).click();
       }
       await frame.locator('.scene-stage[data-mode="3d"] canvas').waitFor({ timeout: 60000 });
       const dimensions = await frame.evaluate(el => {
