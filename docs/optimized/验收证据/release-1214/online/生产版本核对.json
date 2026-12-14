@@ -1,0 +1,23 @@
+{
+  "site": "https://carbontwin-optimized.pages.dev",
+  "assets": [
+    {
+      "name": "runtime-assets.sha256",
+      "size": 86,
+      "digest": "sha256:0dd22177e6630555ad17614bddff0700ee21a2af8bf4883812ebd4c422417198"
+    },
+    {
+      "name": "runtime-assets.zip",
+      "size": 474244953,
+      "digest": "sha256:db37ed48ed137c63d750f2d8d7f7ca7d2d2307dac98911a1dc6db97ea0c693ce"
+    }
+  ],
+  "deployment": "e503f369-fa9a-48ea-9bfe-0c8e5fe9f975",
+  "repository": "https://github.com/135790125qq/carbon-twin-optimized",
+  "deepseek": true,
+  "tryonConfigured": false,
+  "release": "https://github.com/135790125qq/carbon-twin-optimized/releases/tag/v0.2.0",
+  "tryonNotice": "云端试衣尚未配置，照片不会上传。",
+  "tts": true,
+  "source": "30b5c77"
+}
