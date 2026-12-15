@@ -1,0 +1,50 @@
+[
+  {
+    "width": 1440,
+    "linkedControls": true,
+    "selection": true,
+    "normalization": true,
+    "negativeAndZero": true,
+    "maximumInputs": true,
+    "persistence": true,
+    "buildingAppearance": true,
+    "milkStages": 4,
+    "milkCalculation": true,
+    "nextChapter": true,
+    "noOverflow": true,
+    "errors": [],
+    "failures": []
+  },
+  {
+    "width": 768,
+    "linkedControls": true,
+    "selection": true,
+    "normalization": true,
+    "negativeAndZero": true,
+    "maximumInputs": true,
+    "persistence": true,
+    "buildingAppearance": true,
+    "milkStages": 4,
+    "milkCalculation": true,
+    "nextChapter": true,
+    "noOverflow": true,
+    "errors": [],
+    "failures": []
+  },
+  {
+    "width": 390,
+    "linkedControls": true,
+    "selection": true,
+    "normalization": true,
+    "negativeAndZero": true,
+    "maximumInputs": true,
+    "persistence": true,
+    "buildingAppearance": true,
+    "milkStages": 4,
+    "milkCalculation": true,
+    "nextChapter": true,
+    "noOverflow": true,
+    "errors": [],
+    "failures": []
+  }
+]

@@ -1,5 +1,7 @@
 # CarbonTwin 碳排放与低碳生活交互平台
 
+12 月 15 日更新：鼠标停止后，外圈跟到目标便停止绘制；移动、调节滑块和打开证据问答时，交互动效继续响应。
+
 行为沙盘第 05 节的咖啡馆画布填满展示区。手机用户点击一次“加载三维场景”即可操作咖啡机。
 
 > v0.2.0 · 2026-12-14 独立发布。[访问网站](https://carbontwin-optimized.pages.dev/) · [源码仓库](https://github.com/135790125qq/carbon-twin-optimized) · [下载运行资源](https://github.com/135790125qq/carbon-twin-optimized/releases/tag/v0.2.0)

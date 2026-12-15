@@ -1,0 +1,157 @@
+[
+  {
+    "width": 1440,
+    "moods": [
+      {
+        "mood": "平衡",
+        "image": "companion",
+        "mainImageVisible": true,
+        "resolution": {
+          "width": 1536,
+          "height": 1024
+        }
+      },
+      {
+        "mood": "疲惫",
+        "image": "resting",
+        "mainImageVisible": true,
+        "resolution": {
+          "width": 1536,
+          "height": 1024
+        }
+      },
+      {
+        "mood": "活力",
+        "image": "lively",
+        "mainImageVisible": true,
+        "resolution": {
+          "width": 1536,
+          "height": 1024
+        }
+      },
+      {
+        "mood": "平衡",
+        "image": "companion",
+        "mainImageVisible": true,
+        "resolution": {
+          "width": 1536,
+          "height": 1024
+        }
+      }
+    ],
+    "touch": true,
+    "touchPreservesCalculation": true,
+    "muteControl": true,
+    "sharedInputs": true,
+    "buildingSelection": true,
+    "buildingCalculations": true,
+    "overflow": false,
+    "errors": [],
+    "failures": []
+  },
+  {
+    "width": 768,
+    "moods": [
+      {
+        "mood": "平衡",
+        "image": "companion",
+        "mainImageVisible": true,
+        "resolution": {
+          "width": 1536,
+          "height": 1024
+        }
+      },
+      {
+        "mood": "疲惫",
+        "image": "resting",
+        "mainImageVisible": true,
+        "resolution": {
+          "width": 1536,
+          "height": 1024
+        }
+      },
+      {
+        "mood": "活力",
+        "image": "lively",
+        "mainImageVisible": true,
+        "resolution": {
+          "width": 1536,
+          "height": 1024
+        }
+      },
+      {
+        "mood": "平衡",
+        "image": "companion",
+        "mainImageVisible": true,
+        "resolution": {
+          "width": 1536,
+          "height": 1024
+        }
+      }
+    ],
+    "touch": true,
+    "touchPreservesCalculation": true,
+    "muteControl": true,
+    "sharedInputs": true,
+    "buildingSelection": true,
+    "buildingCalculations": true,
+    "overflow": false,
+    "errors": [],
+    "failures": []
+  },
+  {
+    "width": 390,
+    "moods": [
+      {
+        "mood": "平衡",
+        "image": "companion",
+        "mainImageVisible": true,
+        "resolution": {
+          "width": 1536,
+          "height": 1024
+        }
+      },
+      {
+        "mood": "疲惫",
+        "image": "resting",
+        "mainImageVisible": true,
+        "resolution": {
+          "width": 1536,
+          "height": 1024
+        }
+      },
+      {
+        "mood": "活力",
+        "image": "lively",
+        "mainImageVisible": true,
+        "resolution": {
+          "width": 1536,
+          "height": 1024
+        }
+      },
+      {
+        "mood": "平衡",
+        "image": "companion",
+        "mainImageVisible": true,
+        "resolution": {
+          "width": 1536,
+          "height": 1024
+        }
+      }
+    ],
+    "touch": true,
+    "touchPreservesCalculation": true,
+    "muteControl": true,
+    "sharedInputs": true,
+    "buildingSelection": true,
+    "buildingCalculations": true,
+    "overflow": false,
+    "errors": [],
+    "failures": []
+  },
+  {
+    "reducedMotion": true,
+    "selectedState": "疲惫",
+    "transitionDuration": "0s"
+  }
+]

@@ -1,5 +1,7 @@
 # CarbonTwin 代码结构说明
 
+`components/MagneticCursor.tsx` 控制鼠标跟随，`components/ecology/InteractionAtmosphere.tsx` 控制背景的速度与衰减。`lib/visualDynamics.ts` 通知背景显示主动触发的交互反馈，`browser-tests/idle-effects.cjs` 检查空闲更新与再次唤醒。
+
 components/simulator/behaviour-v108.css 管理第 05 节加载层高度。browser-tests/cafe-viewport.cjs 检查桌面与手机布局和设备反馈。
 
 ## 1. 页面与服务

@@ -1,0 +1,72 @@
+[
+  {
+    "width": 1440,
+    "route": "/search/?q=Scope",
+    "overflow": false,
+    "errors": [],
+    "bad": []
+  },
+  {
+    "width": 1440,
+    "route": "/simulator/",
+    "overflow": false,
+    "errors": [],
+    "bad": []
+  },
+  {
+    "width": 1440,
+    "route": "/learn/",
+    "overflow": false,
+    "errors": [],
+    "bad": []
+  },
+  {
+    "width": 1440,
+    "route": "/workspace/",
+    "overflow": false,
+    "errors": [],
+    "bad": []
+  },
+  {
+    "width": 1440,
+    "route": "/",
+    "overflow": false,
+    "errors": [],
+    "bad": []
+  },
+  {
+    "width": 390,
+    "route": "/search/?q=Scope",
+    "overflow": false,
+    "errors": [],
+    "bad": []
+  },
+  {
+    "width": 390,
+    "route": "/simulator/",
+    "overflow": false,
+    "errors": [],
+    "bad": []
+  },
+  {
+    "width": 390,
+    "route": "/learn/",
+    "overflow": false,
+    "errors": [],
+    "bad": []
+  },
+  {
+    "width": 390,
+    "route": "/workspace/",
+    "overflow": false,
+    "errors": [],
+    "bad": []
+  },
+  {
+    "width": 390,
+    "route": "/",
+    "overflow": false,
+    "errors": [],
+    "bad": []
+  }
+]

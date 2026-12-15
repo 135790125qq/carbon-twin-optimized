@@ -1,0 +1,10 @@
+{
+  "base": "https://carbontwin-optimized.pages.dev",
+  "idleWindowMs": 1000,
+  "idle": {
+    "ring": 146,
+    "atmosphere": 146
+  },
+  "hoverResumes": true,
+  "reducedMotion": true
+}
