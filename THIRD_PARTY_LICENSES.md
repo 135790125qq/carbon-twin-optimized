@@ -101,7 +101,7 @@
 | @playwright/test | 1.64.1 | Apache-2.0 | 浏览器测试 |
 | Blender（便携版 4.5 LTS / 5.2.3） | 制作工具 | GPL（应用程序本身） | 三维建模与导出；**不是产品运行时依赖**，导出的资产不受 GPL 传染 |
 
-> 依赖许可以 `node_modules/*/package.json` 中的 `license` 字段为准；上表为已核对或包声明明确者。若需逐包完整许可证清单，可在安装依赖后运行 `npx license-checker --summary` 生成（本轮已安装依赖，未另行生成全量 SPDX 清单）。
+> 依赖许可可在各包 `package.json` 的 `license` 字段中查阅。完整依赖树以 `package-lock.json` 为准。
 
 ## 7. AI 服务与数据来源（非开源软件）
 
@@ -121,18 +121,19 @@
 - 未复制第三方视频、私有代码或概念图进入产品；`docs/recent-50-item` 类研究清单只是资料索引，不是复制许可。
 - 网站不声称与 IPCC、GHG Protocol、NASA、NOAA、Blender Foundation 等机构存在合作或背书关系。
 
-## 9. 待补充核验项（如实标注）
+## 9. 待核实的授权信息
 
 1. AI 试衣使用的 7 件服装贴图（`public/garments/` 与 OSS `garments/*.png`）未在工程内逐件登记来源，建议提交前补充作者/来源/许可或说明为项目自制素材。
 2. 部分历史阶段资产（如 V5/V16 光之塔研究资产）在 `SOURCE_LICENSES.csv` 中标注为“private local study / NOT_APPROVED”，**未纳入正式比赛版发布**；若后续使用需重新核验。
-3. 依赖许可清单（完整 SPDX 列表）未在本轮重新生成；上表为已核对项，未逐包复核的以包声明为准。
+3. 表内列出已核对的依赖，尚未生成全量 SPDX 清单。
 4. GSAP 为自有许可而非 MIT，若未来用于商业分发需确认其授权范围。
 
-## 10. 本轮界面插画
+## 10. 界面插画与来源登记（2026-12-13）
 
-书房边景、住宅、办公楼和河岸沿用用户提供的原工程设计图。猫咪旧版为原图裁片；2026-12-13 的三张当前主图已按用户要求通过合聚 API 网页重绘，页面模型标示为 gpt-image-2，实际尺寸 1536×1024。此次明确标记为 AI 辅助重绘，不宣称手绘原创或独占版权。来源及 SHA-256 记录在 public/media/garden/sources.json 和 public/media/building-comparison/sources.json。原图中的界面标签及数值不用于计算。
+### 10.1 生态伙伴与建筑比较
 
+书房边景、住宅、办公楼和河岸来自原工程设计图。2026 年 12 月 13 日，团队通过合聚 API 的 gpt-image-2 重绘了猫咪三种状态的主图，分辨率均为 1536×1024。图片来源和 SHA-256 记录在 `public/media/garden/sources.json` 与 `public/media/building-comparison/sources.json`。
 
-## 第 07 节建筑调节与第 08 节乳品四景（2026-12-13）
+### 10.2 乳品四景
 
 四景原稿使用合聚 API 网页生成，原始分辨率 1536×1024。四个环节各用一张 768×512 WebP。原稿与提示词在环境配置/素材原稿/乳品四景，来源登记在 public/media/dairy/sources.json。运行资源 250 项、848722493 字节，离线 ZIP 已逐项核对 SHA-256。

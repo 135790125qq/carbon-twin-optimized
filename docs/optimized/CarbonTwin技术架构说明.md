@@ -1,80 +1,179 @@
 # CarbonTwin 技术架构说明
 
-## 2026-12-15 全站动效调度
+> 本文档面向评委与后续维护者，说明 CarbonTwin 的工程结构、渲染链路、数据流、AI 服务边界与部署形态。所有版本号与路径均来自真实工程文件。
 
-定制鼠标和交互背景分别管理自己的动画帧。鼠标外圈跟到目标即停止，背景速度与输入反馈衰减到显示精度以下后归零。指针、滑块和证据问答可再次唤醒背景，页面隐藏时清理背景状态。
+## 1. 总体架构
 
-第 05 节由场景框确定高度，加载层将该高度传递给 SceneStage 和 WebGL 画布。
+CarbonTwin 是“静态页面 + 三维渲染 + 服务端 AI 接口”的混合架构：
 
-## 1. 页面与服务
+```
+浏览器
+ ├─ Next.js 14 App Router 页面（静态导出）
+ │   ├─ app/            页面路由与布局
+ │   ├─ components/     可复用 UI 与三维组件
+ │   └─ lib/            业务逻辑、数据、计算、状态、服务端工具
+ ├─ WebGL 渲染（Three.js r187 + React Three Fiber 8）
+ │   ├─ 城市 / 粒子 / 建筑 / 角色 / 室内场景
+ │   └─ GLB 模型 + HDR 环境 + CSS 玻璃拟态视觉系统
+ ├─ 交互插画（生态伙伴、两种生活、牧场来信）
+ ├─ 浏览器本地能力
+ │   ├─ MediaPipe Pose Landmarker（人体关键点）
+ │   ├─ Web Speech API（语音识别）
+ │   └─ WebAudio / 音频播放
+ └─ /api/*  → Cloudflare Pages Functions
+     ├─ /api/chat        DeepSeek 对话（SSE 流）
+     ├─ /api/tts         豆包 Seed-TTS 2.0 语音合成
+     ├─ /api/ai/status   AI 服务配置状态（不含密钥）
+     └─ /api/tryon/*     Aidge AI 虚拟试衣
+```
 
-浏览器读取 `out/` 静态页面。`/api/*` 单独进入 Pages Functions，其他路径由 CDN 直接返回。生产构建不需要 Next.js Node 服务；开发时的 `next dev` 不能代替完整 Pages 预览。
+部署形态：**Cloudflare Pages**（免费计划）。页面静态导出到 `out/`，上传后由 Cloudflare 全球边缘分发；`functions/` 目录中的 Pages Functions 提供 Node 式服务端能力；密钥保存在 Cloudflare 加密 Secrets 中。
 
-| 层 | 位置 | 职责 |
-|---|---|---|
-| 页面 | app/ | 首页、沙盘、学术档案、衣橱、建筑、搜索 |
-| 表现 | components/ | 3D 身份、场景、2D 图解、图表、对话 |
-| 计算 | lib/emissions.ts | 输入校验、版本化因子、年度及累计结果 |
-| 检索 | lib/ai/retrieval.ts | 已核验文献的词法检索与排序 |
-| 协议 | lib/ai/contracts.ts、evidence.ts | 元数据、引文与单位检查 |
-| 服务 | functions/api/ | 问答、语音、试衣与配置状态 |
-| 资源 | public/ | 本地模型、字体、WASM、媒体 |
+## 2. 目录结构与职责
 
-## 2. 问答链路
+```
+app/                      页面路由（App Router）
+├─ page.tsx               首页：探索 / 身份 / 学术入口
+├─ layout.tsx             全局布局、字体、元数据
+├─ learn/                 学术档案
+├─ simulator/             行为沙盘（十章叙事）
+├─ workspace/             服装与 AI 虚拟试衣
+├─ city-studies/          建筑与城市研究
+├─ citylight/             光之塔研究页与实验页
+├─ tts-audition/          豆包语音试听
+└─ search/                站内搜索（静态版降级说明页）
 
-用户提交问题及当前活动量 → 服务端校验大小、来源和输入 → 检索最多三条文献 → 共享公式计算摘要 → DeepSeek 生成结构化 JSON → SSE 增量返回可见内容 → 完整回复校验 → 前端展示引用并按用户设置朗读。
+components/
+├─ 3d/                    62 个三维组件：城市、粒子、角色、建筑、室内、相机
+├─ simulator/             沙盘章节、活动量控件、对比场景、图表、报告导出
+├─ AcademicArchive.tsx    学术档案主界面
+├─ AIChatWindow.tsx       AI 助手弹窗
+├─ SpeechControls.tsx     语音设置与播放控制
+├─ ServiceStatus.tsx      真实 AI 服务状态展示
+└─ *.css                  视觉系统（玻璃拟态、版式、主题）
 
-`scripts/build-ai-runtime.mjs` 将共享 TypeScript 模块打包为 `functions/_lib/knowledge.mjs`，避免边缘接口与前端各写一套公式。修改知识库后必须重新运行 `npm run build:ai` 或完整构建。
+lib/
+├─ emissions.ts           排放计算核心（公式 + 因子 + 校验）
+├─ knowledge*.ts          碳知识条目与 Scope 说明
+├─ references.ts          学术引用库
+├─ activitySchema.ts      活动量 Schema 与校验
+├─ core/                  状态机、Worker、Simulator 引擎
+├─ experience/            空间、相机、场景导航、性能
+├─ visuals/               粒子、材质、角色、城市几何
+├─ hooks/                 聊天、语音、试衣、学习记录等 hooks
+├─ ai/                    AI 动作合同、证据、检索、角色提示词
+└─ server/                服务端限流、脱敏、豆包 TTS、Decart 账户
 
-## 3. 渲染与资源
+functions/                Cloudflare Pages Functions（正式站 AI 接口）
+├─ api/chat.js            DeepSeek 对话
+├─ api/tts.js             豆包语音合成
+├─ api/ai/status.js       AI 配置状态
+├─ api/tryon/generate.js  Aidge 试衣
+└─ _lib/aidge.js          Aidge + OSS 签名与生命周期管理
 
-身份角色使用独立渲染器，桌面和手机均保留 3D。通用 SceneStage 在手机先展示二维备用内容，点击后加载 3D；离开视口暂停帧，随后释放场景。低帧率会降低分辨率并暂停动态，保留交互。伙伴与建筑使用 WebP 场景插画和实时 HTML 控件，乳品图解使用 SVG/CSS，不占用额外 WebGL 画布。
+__tests__/                契约、状态机、数学、数据层测试
+browser-tests/            Playwright 浏览器验收脚本
+scripts/                  构建检查、测试与三维资产制作脚本
+public/                   静态资源（模型、贴图、字体、视频、音频、MediaPipe）
+```
 
-## 4. 数据与部署边界
+## 3. 渲染与性能
 
-学习记录保存在当前浏览器，清理浏览器存储会丢失，不宣称跨设备同步。密钥仅放 `.dev.vars` 或 Cloudflare Secrets。`/api/ai/status` 只表示配置是否存在，不表示额度、网络或服务调用成功。
+- **三维渲染**：Three.js r187 + React Three Fiber 8 + drei + postprocessing；角色、城市、建筑、室内均为 GLB 资产，按页面按需加载。
+- **粒子系统**：首页粒子城市从数据粒子聚合成树木、场地与建筑，采用实例化与低细节 LOD 控制 draw call。
+- **性能策略**：
+  - 角色资产按设备与视口选择 desktop / mobile 不同 LOD；
+  - `/_next/static/` 使用长期缓存，`/models/` 按当前 `_headers` 缓存一天；
+  - 面板/场景离屏后暂停动画与渲染；
+  - `prefers-reduced-motion` 下减弱动效。
+- **视觉系统**：Tailwind CSS 3 + 自定义 CSS 变量主题；三种身份切换时通过 CSS 变量改变全局色板与语气。
 
-聊天限流是每个边缘实例内的短期内存计数，不是全局分布式配额。生产若扩大用户规模，应增加持久化限流。当前不依赖数据库登录，也没有新建后台管理系统。
+12 月修订后，首页城市、身份人物和咖啡馆继续使用 WebGL。进入沙盘时异步编译樱花着色器，数字城市接近视口后才加载，折叠图表展开后才创建画布。手机用户在第 05 章点击加载后，内层场景直接接受这次选择。
 
-## 5. 伙伴状态与建筑插画
+全站鼠标外圈跟随到位、交互背景衰减结束后，各自停止申请动画帧。12 月 15 日在同一电脑的 Edge 搜索页测量，静止 1 秒内两项写入由各 146 次降至 0 次。移动指针、调节滑杆和从资料入口打开问答均能唤醒相应反馈。
 
-GardenCompanion 根据 StoryChapters 中的 mood 切换三张主图，不再固定显示平衡图。图片同时预加载，稳定后只有当前状态可见，过渡约 0.5 秒；减少动态效果时取消过渡。原有 ecologyState 判定与排放计算不变。
+## 4. 数据流：从滑杆到结果
 
-BuildingDiagram 使用住宅、办公楼与河岸 WebP；年度结果由 BuildingsChapter 传入，素材不包含实时数据。app/illustrated-states.css 负责状态过渡、建筑面板和手机排版。原始素材及处理说明见各资源目录 sources.json。
+```
+用户拖动活动量
+   ↓
+lib/core/SimulatorEngine + zustand store（校验输入）
+   ↓
+lib/emissions.ts：calculateEmissions(input)
+   ↓  E = Σ(AD × EF)，输出年度 / 累计 / 分部门
+components/simulator/EmissionChart + 场景组件同步更新
+   ↓
+报告导出（jsPDF / html2canvas）与 AI 页面上下文
+```
 
-## 导航与本地服务维护（2026-12-13）
+- **确定性科学计算**：由 `lib/emissions.ts` 的纯函数完成，输入不合法时抛出 `TypeError`/`RangeError`，结果结构有运行时校验（`isEmissionResult`）。
+- **AI 不参与计算**：AI 只读取同样的因子与结果做解释；页面数据以计算层为准。
 
-樱花场景采用 lib/three/AsyncSceneRenderer.tsx 异步编译首帧；DeferredTwinViewport.tsx 按视口延后城市模块，折叠图表按展开状态挂载。scripts/check-preview.mjs 检查本地预览输出及 .dev.vars 配置存在性，不输出密钥。functions/api/chat.js 和 lib/ai/service-error.ts 保留可区分的服务故障信息。复测数据及限制见技术文档/更新记录.md。
+第 06 章沿用原来的三态判定，状态决定整幅主图。第 07 章按面积乘用电强度计算年用电量，再乘电力因子，分别除以面积或人数。第 08 章切换工序时更新插画、说明与来源，数量和损耗仍由原控件决定。
 
-## 顶部导航高亮修订（2026-12-13，鼠标与彩圈部分已撤销）
+## 5. AI 服务链路
 
-顶部导航移除自定义鼠标绿色透镜与图标旋转光环，改用普通指针；鼠标点击不加焦点框，键盘 Tab 保留柔和的可见轮廓。路径判断兼容静态导出的结尾斜杠，使当前页面高亮正确。1440/390 下点击切页、当前页标记、光圈隐藏和键盘焦点已检查；生产构建、类型检查与 lint 通过。此修订不改运行素材，245 项资源及离线包继续沿用。
+### 5.1 DeepSeek 对话
 
-### 首页导航矩形修正（截图复核）
+```
+浏览器 POST /api/chat（消息、角色、页面上下文）
+ → Pages Function 校验输入，检索已核验文献并附上共用计算摘要
+ → DeepSeek 增量返回正文 → 页面显示生成进度
+ → 结束时核对引文与结构 → 允许保存建议或朗读
+```
 
-截图确认的浅绿实心矩形来自首页 explore-v8-finish.css / explore-v10-finish.css 的导航覆盖：2px 圆角和不透明浅绿背景。已移除首页专属覆盖，统一沿用全站 99px 圆角与半透明选中背景。先前鼠标光圈调整不等同于此问题，本次按截图补正。桌面 1440 和手机 390 的探索→档案→探索→沙盘→探索切换均核对背景、圆角及当前页标记；生产构建通过。
+- 系统提示词要求：证据不足时明确“待核验”，不得虚构引用；动作必须是 `{"type":"NONE"}`。
+- 失败日志对密钥做 `[REDACTED]` 脱敏；错误状态映射为中文提示。
 
-### 恢复导航定制鼠标和彩圈（2026-12-13）
+### 5.2 豆包语音
 
-按用户反馈恢复顶部导航原有定制鼠标与悬停彩色旋转圆圈：撤销 MagneticCursor 对导航区的隐藏分支，以及 optimization.css 的普通指针和彩圈禁用覆盖。保留首页浅绿色实心矩形修复，选中背景继续为 99px 圆角、半透明。原有触屏和减少动态效果偏好继续生效。桌面 1440 和手机宽度 390 的探索→档案→探索→沙盘→探索共 10 次检查通过；桌面确认定制鼠标可见、系统光标隐藏，导航彩圈及圆角背景同时正常。构建、类型与 lint 通过。运行素材未变，245 项资源及离线包沿用。
+```
+浏览器 POST /api/tts（文本、音色、语速）
+ → Function：长度/频率/并发限制 → openspeech.bytedance.com v3
+ → audio/wav（24 kHz）→ 浏览器播放器（暂停/停止/重播/音量）
+```
 
-## 2026-12-13：第 07 节参考图排版与上下联动
+### 5.3 Aidge 试衣
 
-BuildingsChapter 继续使用原有 useStoryState 保存参数并计算年度量、perA 和 perB，统一传给 BuildingDiagram；图卡不自行保存另一份数值。“调整参数”通过 onEdit 选择情景、聚焦输入并滚动到对应 fieldset；下方输入更新同一状态源。新样式位于 app/building-reference.css，限定 #two-lives，由 app/layout.tsx 在既有样式后导入。browser-tests/chapter07.cjs 覆盖联动、比较边界与状态恢复；原 optimized-scenes.cjs 保留回归检查。
+```
+浏览器摄像头 → MediaPipe 本地检测 → 10 秒采集 → 用户同意
+ → POST /api/tryon/generate（图片 + garmentId）
+ → Function：校验 MIME/大小 → OSS 私有桶临时上传（15 分钟预签名）
+ → Aidge API（ACS3-HMAC-SHA256 签名）→ 返回结果 URL
+ → 生成完成后尽力删除 OSS 临时对象
+```
 
-差异按所选单位计算 B 办公减 A 住宅，百分比以 A 为基准；年度购电排放仍为面积 × 年度用电强度 × 0.5306。参考图中的固定数字、汽油和树木折算没有套入本节。复用原住宅、办公和河岸 WebP，未新增或修改 public 资源；245 项哈希校验通过，来源记录、资源清单与离线 ZIP 沿用。
+11 月原站完成过这条链路的验收。12 月独立站缺少 Aidge 与 OSS 配置，当前仅有本地检测和服务状态提示。
 
-## 2026-12-13：第 06 节小猫高清重绘
+## 6. 安全与密钥管理
 
-GardenCompanion 的三张场景元数据统一为 1536×1024，URL 加 v=20261213-redraw；app/illustrated-states.css 移除旧小图的独立宽度限制，三图保持原比例共用主舞台，图片边缘使用 CSS 遮罩。原 mood 判定、约 0.5 秒淡入淡出、减少动态效果、轻触与静音逻辑继续使用。素材仅表达状态，不含数值或界面控件。
+| 措施 | 实现 |
+|---|---|
+| 密钥只在服务端 | Cloudflare Pages Settings → Variables and Secrets（Encrypted） |
+| 禁止客户端密钥 | 全工程唯一 `NEXT_PUBLIC_` 变量为非敏感角色版本号 |
+| 发布目录扫描 | `sk-`、AccessKey、私钥、密钥赋值 0 命中 |
+| 请求体限制 | Chat ≤120 KB、TTS ≤20 KB / 2500 字 |
+| 限流 | Chat 约 12 次/分钟/IP；TTS 8 次/分钟、并发 ≤2；单实例内存态 |
+| 超时 | Chat 50 s、TTS 60 s、试衣按平台请求时限 |
+| 动作白名单 | AI 回复动作强制 `NONE`，不可修改站点/数据 |
+| 隐私 | 摄像头画面本地处理；照片仅临时上传并在生成后删除；不自动录音 |
+| 安全响应头 | Pages `_headers` 配置 `X-Content-Type-Options`、`Referrer-Policy`、`X-Frame-Options` |
 
-全部 public 仍为 245 项，合计 848273509 字节。三张 WebP 和 sources.json 的大小、SHA-256 已更新，并同步运行资源副本；离线 ZIP 重建后逐项哈希核对通过，无重复条目。来源记录明确区分旧书房边景与本次 AI 辅助重绘。
+> 已知风险：Aidge AccessKey 曾在一次本地调试输出中临时可见，验收报告建议轮换。请在阿里云 RAM 控制台轮换后同步更新 Cloudflare Secret。
 
+## 7. 部署与版本
 
-## 第 07 节建筑调节与第 08 节乳品四景（2026-12-13）
+- 构建：`npm run build` 先生成问答运行数据，再静态导出到 `out/`。
+- 部署：修订版执行 `npm run deploy`，目标为 `carbontwin-optimized`。
+- 资源：运行清单共 250 项，最大单文件 25444628 字节，低于 Pages 的 25 MiB 限制。
+- 大模型处理：11 个超过 25 MiB 的角色 GLB 仅在发布副本做 KHR_mesh_quantization + 纹理压缩，原始资产零改动
+- 版本标签：生产部署 ID 见 `托管平台\CarbonTwin正式网站地址.txt`
 
-BuildingsChapter 使用既有状态保存两个情景。BuildingPanel 同时接收活动量和更新回调。PastureChapter 的 stage 同时驱动 MilkJourneyDiagram 和右侧说明。
+## 8. 使用限制与验证范围
 
-## 手机端三维加载（2026-12-14）
-
-第 05 节在移动端显示轻量预览。点击一次“加载三维场景”即进入咖啡馆，随后可开关咖啡机。桌面仍按视口加载。
+1. **站内搜索**：原静态版只显示提示，12 月恢复站内检索、查询链接和重置。
+2. **问答引用**：原接口等待完整回答，现按增量显示。校验编号只能确定来源是否在本次检索集合中。
+3. **试衣服务**：新站尚需配置 Aidge 与 OSS。
+4. **真机未完整验收**：真实手机摄像头、移动网络速度未由开发者在真机复测。
+5. **中国大陆访问速度**：`*.pages.dev` 在部分网络下可能较慢；三维资源单页可达 20–30 MB。
+6. **无 SLA**：Cloudflare 免费计划无 SLA；平台级故障不可控。

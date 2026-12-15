@@ -2,19 +2,24 @@
 
 ## 1. 实际清单
 
-优化版 `assets-manifest.json` 覆盖全部 250 个 public 文件，共 848722493 字节，包含部署头文件与路由配置。原站恢复记录为 234 项；旧文档的 237 项统计与实际清单不符，本版不再沿用。
+`assets-manifest.json` 列出 `public` 下的 250 个文件，共 848722493 字节，包括模型、插画、字体、音频和部署配置。
 
 ## 2. 恢复和校验
 
-`npm run assets:verify` 检查大小及 SHA-256。缺失时从传入的本地资源目录恢复，失败以非零状态退出。离线包为 `环境配置/runtime-assets.zip`；解压后传入 public 目录。不依赖旧站进行日常启动或新站部署。
+从 [v0.2.0 发布页](https://github.com/135790125qq/carbon-twin-optimized/releases/tag/v0.2.0) 下载 `runtime-assets.zip` 和 `runtime-assets.sha256`。核对校验值后解压，在仓库根目录执行以下命令。请把示例路径换成解压后的 `public` 目录。
+
+```powershell
+node scripts/restore-assets.mjs "D:/解压目录/public"
+npm run assets:verify
+```
 
 ## 3. 源码与历史
 
-以原正式源码为基线，保留原仓库三次提交。原 Git 版本与本地正式版存在既有差异（如 Decart 移除、Aidge 与 MediaPipe 调整），本次提交包含该正式版基线与优化补丁，不能把所有差异都说成本次新写。
+原版源码归档于 `37979ca`。12 月的修订沿用原有提交历史。安装步骤见 [README 第 08 章](README.md#08-安装与运行指南)。
 
 ## 4. 分发
 
-离线包不包含 node_modules、out、密钥或原始 Blender 开发素材。新仓库以 Release 附件承载大资源，源文件保留清单与恢复脚本；源码根目录的第三方许可证说明与资源内来源记录继续保留。
+运行资源随 Release 分发，项目依赖通过 `npm ci` 安装。各项素材的来源见 [第三方资源及许可证说明](THIRD_PARTY_LICENSES.md) 和相应目录的 `sources.json`。
 
 ## 第 06 节资源更新（2026-12-13）
 
