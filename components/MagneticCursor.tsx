@@ -5,13 +5,15 @@ export default function MagneticCursor() {
   const dot = useRef<HTMLDivElement>(null), ring = useRef<HTMLDivElement>(null);
   const reduced = useUIStore(s => s.reduced);
   useEffect(() => {
-    const media = matchMedia('(pointer: fine)'); let frame = 0;
+    const media = matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)'); let frame = 0;
     const point = { x: -100, y: -100, rx: -100, ry: -100, hovered: false };
-    const sync = () => { document.body.classList.toggle('custom-cursor', media.matches && !reduced); };
     const animate = () => {
-      point.rx += (point.x - point.rx) * .15; point.ry += (point.y - point.ry) * .15;
+      frame = 0;
+      const settled = Math.abs(point.x - point.rx) < .15 && Math.abs(point.y - point.ry) < .15;
+      point.rx = settled ? point.x : point.rx + (point.x - point.rx) * .15;
+      point.ry = settled ? point.y : point.ry + (point.y - point.ry) * .15;
       if (ring.current) ring.current.style.transform = `translate3d(${point.rx - 16}px,${point.ry - 16}px,0) scale(${point.hovered ? 1.5 : 1})`;
-      frame = requestAnimationFrame(animate);
+      if (!settled) frame = requestAnimationFrame(animate);
     };
     const move = (event: PointerEvent) => {
       if (event.pointerType === 'touch' || !media.matches || reduced) return;
@@ -22,6 +24,11 @@ export default function MagneticCursor() {
       if (!frame) frame = requestAnimationFrame(animate);
     };
     const leave = () => { cancelAnimationFrame(frame); frame = 0; if (dot.current) dot.current.style.opacity = '0'; if (ring.current) ring.current.style.opacity = '0'; };
+    const sync = () => {
+      const enabled = media.matches && !reduced;
+      document.body.classList.toggle('custom-cursor', enabled);
+      if (!enabled) leave();
+    };
     sync(); media.addEventListener('change', sync); window.addEventListener('pointermove', move, { passive: true });
     document.documentElement.addEventListener('pointerleave', leave); window.addEventListener('blur', leave);
     return () => { leave(); media.removeEventListener('change', sync); window.removeEventListener('pointermove', move); document.documentElement.removeEventListener('pointerleave', leave); window.removeEventListener('blur', leave); document.body.classList.remove('custom-cursor'); };
