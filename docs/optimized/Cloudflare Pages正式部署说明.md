@@ -1,6 +1,6 @@
 # CarbonTwin Cloudflare Pages 正式部署说明
 
-> 11 月原部署项目为 `carbontwin`。以下沿用原构建与验收步骤，12 月修订版独立部署在 `carbontwin-optimized`。
+> 11 月原部署项目为 `carbontwin`。页面通过 Next.js 静态导出，接口由 Pages Functions 提供。12 月修订版独立部署在 `carbontwin-optimized`。
 
 ## 1. 正式访问地址与部署身份
 
@@ -78,6 +78,12 @@ Cloudflare Dashboard → **Workers & Pages** → `carbontwin-optimized` → **Se
 - `PUBLIC_SITE_URL`（可选）
 
 > 修改后需重新部署新版本才会生效。密钥只在服务端使用，前端 bundle 与静态目录中不含密钥（历史扫描 0 命中）。
+
+### 试衣服务迁移与旧网址切换
+
+1. 在新项目 carbontwin-optimized 的 Production 环境中设置 AIDGE_ACCESS_KEY_ID 和 AIDGE_ACCESS_KEY_SECRET（Secret），并设置 AIDGE_OSS_BUCKET。当前实现访问北京区域的 Aidge 和私有 OSS。桶内 garments/ 存放服装图，tryon/ 用于用户确认后的临时照片。
+2. 在新项目重新发布，打开 /api/tryon/health 检查 configured，再到 /workspace/ 用授权的测试照片生成一次。验收时记录款式、请求结果和图片能否加载；健康接口只检查配置是否齐全。
+3. 新站生成验收通过后，在旧项目 carbontwin 发布只含跳转的静态页面，撤下旧版页面及 Functions。旧首页和已分享的子页面均指向新站对应路径。分别打开旧首页和旧 /workspace/ 验证跳转，新站首页应直接返回 200。
 
 ## 6. 三维资源存放与缓存
 

@@ -63,7 +63,7 @@ CarbonTwin项目源代码/
 
 统计：**811 个源码/配置文件 + 31 个 public 元数据文件 = 842 个文件，约 8.55 MB**（打包后 5.31 MB）。
 
-12 月沿用上述目录，增加 `docs/optimized/` 存放技术文档与验收记录。`scripts/restore-assets.mjs` 负责运行资源恢复和逐项校验。
+12 月的页面、组件和计算代码分别位于 app/、components/ 和 lib/，另有 `docs/optimized/` 存放技术文档与验收记录。`scripts/restore-assets.mjs` 负责运行资源恢复和逐项校验。
 
 ## 2. 页面与路由
 
@@ -151,9 +151,9 @@ CarbonTwin项目源代码/
 |---|---|---|---|
 | `public/models/` 三维模型 | `CarbonTwin_App\public\models` | 1,253 文件 / 11.43 GB | 角色、城市、建筑、室内、服装 GLB；在线网站已可直接加载体验 |
 | `public/media/` 视频与音频 | `CarbonTwin_App\public\media` | 140 文件 / 495.7 MB | 已裁剪为网页使用的短片段 |
-| `public/mediapipe/` 模型 | 同上 | 6 文件 / 35.9 MB | 人体姿态检测模型 |
-| `public/environments/` HDR | 同上 | 17.7 MB | 环境光照贴图 |
-| `public/textures/` | 同上 | 18 文件 / 5.6 MB | 材质贴图 |
+| `public/mediapipe/` 模型 | `CarbonTwin_App\public\mediapipe` | 6 文件 / 35.9 MB | 人体姿态检测模型 |
+| `public/environments/` HDR | `CarbonTwin_App\public\environments` | 17.7 MB | 环境光照贴图 |
+| `public/textures/` | `CarbonTwin_App\public\textures` | 18 文件 / 5.6 MB | 材质贴图 |
 | `node_modules/` | 工程根目录 | — | 用 `npm ci` 按 `package-lock.json` 重新安装 |
 
 12 月修订版将运行资源与开发母稿分开存放。修订站可直接打开，仓库首次安装时使用 [运行资源包](https://github.com/135790125qq/carbon-twin-optimized/releases/tag/v0.2.0)。

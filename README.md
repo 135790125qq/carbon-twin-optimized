@@ -2,7 +2,7 @@
 
 > **See the Unseen——看见看不见的碳。**
 >
-> 正式网址：<https://carbontwin-optimized.pages.dev/>
+> 参赛作品唯一入口：<https://carbontwin-optimized.pages.dev/>
 > 参赛方向：传智杯 AI Web
 
 ---
@@ -94,14 +94,14 @@ CarbonTwin 可以从一座城市开始看，也可以从一张电费单开始算
 
 在“日常选择”里输入每月用电量、汽油消耗量和每周牛肉消费量，页面会按年折算，并列出各项占比。比较两组情景时可以导出 PDF，报告中附有计算单位和核算范围。
 
-**第 05 至 08 章的修订（2026-12）**
+**第 05 至 08 章的操作**
 
-| 章节 | 原有操作 | 本次修订 |
-|---|---|---|
-| [05 咖啡时光](https://carbontwin-optimized.pages.dev/simulator/#coffee-time) | 环绕观察三维咖啡馆，开关设备并查看日用电和购电排放 | 画布随外框调整。手机点一次“加载三维场景”即可进入，修复了按需加载后画面只占顶部和重复确认的问题 |
-| [06 生态伙伴](https://carbontwin-optimized.pages.dev/simulator/#eco-companion) | 调整活动量，观察猫咪的平衡、疲惫、活力三种状态，还能轻触和开启声音 | 原三维猫咪换成三张同一角色的高清插画。进入疲惫状态时，中央主画面也随之换成疲惫的猫咪 |
-| [07 两种生活](https://carbontwin-optimized.pages.dev/simulator/#two-lives) | 对比住宅与办公空间，调节面积、人数和用电强度 | 三个滑杆移到各自的建筑插画旁。建筑大小、人数刻度和灯光随输入变化，下方同步更新单位面积或人均排放 |
-| [08 牧场来信](https://carbontwin-optimized.pages.dev/simulator/#pasture-letter) | 切换牧场、加工、冷链与消费，查看说明，调整用量和损耗 | 沿用图文并列布局，四个环节各配一幅插画。点“加工”，主图从牧场切换到杀菌罐与灌装线，旁边显示这一环节的资料来源 |
+| 章节 | 操作与反馈 |
+|---|---|
+| [05 咖啡时光](https://carbontwin-optimized.pages.dev/simulator/#coffee-time) | 环绕观察三维咖啡馆，开关设备并查看用电量和购电排放。手机点一次“加载三维场景”即可进入。 |
+| [06 生态伙伴](https://carbontwin-optimized.pages.dev/simulator/#eco-companion) | 调整用量，中央画面随平衡、疲惫、活力三种状态切换。轻触猫咪可听到回应，排放读数保持不变。 |
+| [07 两种生活](https://carbontwin-optimized.pages.dev/simulator/#two-lives) | 在建筑旁调节面积、人数和用电强度。住宅与办公室的大小、人数刻度和灯光同步变化，下方可切换单位面积和人均排放。 |
+| [08 牧场来信](https://carbontwin-optimized.pages.dev/simulator/#pasture-letter) | 依次查看牧场、加工、冷链与消费，调节用量和损耗。点“加工”可对照杀菌罐、灌装线和该环节的资料来源。 |
 
 举一个“两种生活”里的例子。一套 100 平方米的住宅，每平方米每年用电 45 千瓦时，全年用电就是 4500 千瓦时。把使用人数从 4 人调到 8 人，全年用电量不变。此时切到“按使用人数”，可以看到人均排放减半。
 
@@ -148,9 +148,8 @@ CarbonTwin 可以从一座城市开始看，也可以从一张电费单开始算
 ### 5.4 Aidge 虚拟试衣
 
 - **平台**：阿里云 Aidge（虚拟试穿），服务端 Function `functions/api/tryon/generate.js`。
-- **原版流程**：用户确认照片后经私有 OSS 临时传输，服务端签名后向 Aidge 提交照片和所选服装。原站在 11 月完成过生成测试。
-- **最终修订版**：保留拍摄前的本地姿态检测。独立站尚未配置 Aidge 与 OSS，当前不会上传照片或生成试衣图。
-- **确认与清理**：12 月修正了旧版的固定额度说明。实际额度以账户为准。服务启用后，请求结束时会尝试清理临时照片，清理失败时可能暂时保留。
+- **拍摄与生成**：在浏览器本地检测姿态。云端生成需要用户确认照片，再经私有 OSS 临时传输。11 月验收用模拟摄像头验证了黑色 T 恤和浅蓝牛仔裤。当前站点尚未配置 Aidge 和 OSS，照片不会上传。
+- **使用条件**：实际额度以服务账户为准。服务启用后，请求结束时会尝试清理临时照片，清理失败时可能暂时保留。
 
 ### 5.5 浏览器语音识别（ASR）
 
@@ -302,7 +301,7 @@ Set-Location -LiteralPath 'carbon-twin-optimized'
 node scripts/restore-assets.mjs "D:/解压目录/public"
 ```
 
-原版完整 Node 工程单独使用 `.env.local`。本仓库的 Pages 本地预览读取 `.dev.vars`，详见第 8.5 节。
+本地预览从项目根目录的 `.dev.vars` 读取服务配置，详见第 8.5 节。
 
 ### 8.3 测试命令
 

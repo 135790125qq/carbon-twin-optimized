@@ -2,7 +2,7 @@
 
 > **See the Unseen——看见看不见的碳。**
 >
-> 正式网址：<https://carbontwin-optimized.pages.dev/>
+> 参赛作品唯一入口：<https://carbontwin-optimized.pages.dev/>
 > 参赛方向：传智杯 AI Web
 
 ---
@@ -101,7 +101,7 @@ CarbonTwin 可以从一座城市开始看，也可以从一张电费单开始算
 | [05 咖啡时光](https://carbontwin-optimized.pages.dev/simulator/#coffee-time) | 环绕观察三维咖啡馆，开关设备并查看日用电和购电排放 | 画布随外框调整。手机点一次“加载三维场景”即可进入，修复了按需加载后画面只占顶部和重复确认的问题 |
 | [06 生态伙伴](https://carbontwin-optimized.pages.dev/simulator/#eco-companion) | 调整活动量，观察猫咪的平衡、疲惫、活力三种状态，还能轻触和开启声音 | 原三维猫咪换成三张同一角色的高清插画。进入疲惫状态时，中央主画面也随之换成疲惫的猫咪 |
 | [07 两种生活](https://carbontwin-optimized.pages.dev/simulator/#two-lives) | 对比住宅与办公空间，调节面积、人数和用电强度 | 三个滑杆移到各自的建筑插画旁。建筑大小、人数刻度和灯光随输入变化，下方同步更新单位面积或人均排放 |
-| [08 牧场来信](https://carbontwin-optimized.pages.dev/simulator/#pasture-letter) | 切换牧场、加工、冷链与消费，查看说明，调整用量和损耗 | 沿用图文并列布局，四个环节各配一幅插画。点“加工”，主图从牧场切换到杀菌罐与灌装线，旁边显示这一环节的资料来源 |
+| [08 牧场来信](https://carbontwin-optimized.pages.dev/simulator/#pasture-letter) | 切换牧场、加工、冷链与消费，查看说明，调整用量和损耗 | 插画和说明左右排列，四个环节各配一幅插画。点“加工”，主图从牧场切换到杀菌罐与灌装线，旁边显示这一环节的资料来源 |
 
 举一个“两种生活”里的例子。一套 100 平方米的住宅，每平方米每年用电 45 千瓦时，全年用电就是 4500 千瓦时。把使用人数从 4 人调到 8 人，全年用电量不变。此时切到“按使用人数”，可以看到人均排放减半。
 

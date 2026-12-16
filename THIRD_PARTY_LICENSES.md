@@ -1,4 +1,4 @@
-> 优化版沿用原署名登记，未重新认定每项素材许可。已知待核验项保留于文末。
+> 下表列出项目登记的作者、来源、许可证和素材处理方式。授权仍待核实的项目列在文末。
 
 # CarbonTwin 第三方资源及许可证说明
 
@@ -21,8 +21,8 @@
 | 服装 | 作者 | 来源 | 许可 | 修改 |
 |---|---|---|---|---|
 | T-shirt | Nayeem | https://sketchfab.com/3d-models/7018d8578d6b4ee7af010d26eda1ecc9 | CC BY 4.0 | 网格优化、材质转换、运行时改色 |
-| Jeans Jacket #AgisoftClothesChallenge | Sircher | https://sketchfab.com/3d-models/4348be24475c45dd9a5bdf6e62ba7ebc | CC BY 4.0 | 同上 |
-| Capri Khaki Royalton Excursions | albertoch | https://sketchfab.com/3d-models/33ec066dd147462494ff1ab544bcc469 | CC BY 4.0 | 同上 |
+| Jeans Jacket #AgisoftClothesChallenge | Sircher | https://sketchfab.com/3d-models/4348be24475c45dd9a5bdf6e62ba7ebc | CC BY 4.0 | 网格优化、材质转换、运行时改色 |
+| Capri Khaki Royalton Excursions | albertoch | https://sketchfab.com/3d-models/33ec066dd147462494ff1ab544bcc469 | CC BY 4.0 | 网格优化、材质转换、运行时改色 |
 | Orange Puff Shorts | Mckai（作者页 tijerin_art） | https://sketchfab.com/3d-models/orange-puff-shorts-f6bca89e7a49466daad36b259fbe0772 | CC BY 4.0 | 改为卡其色、哑光布料，隐藏装饰流苏 |
 | Male Sweater | ntrousdale | https://sketchfab.com/3d-models/7075ff0a93d14fdd8cf34121f0897777 | CC BY 4.0 | 网格优化、材质转换 |
 | Original Blue Denim Jeans | hazelmatthews | https://sketchfab.com/3d-models/ea045ee2bd364a6fb21a2c51181bcaf9 | CC BY 4.0 | 网格优化、材质转换 |
@@ -54,7 +54,7 @@
 | 资源 | 作者 | 来源 | 许可 | 修改 |
 |---|---|---|---|---|
 | Montreal (Jean-Drapeau Park) 延时 | Andre Carrotflower | Wikimedia Commons | CC BY-SA 4.0 | 截取 12 秒、缩至 1920 宽、去声 H.264 |
-| Hatfield Forest 湖泊延时 | Acabashi | Wikimedia Commons | CC BY-SA 4.0 | 同上 |
+| Hatfield Forest 湖泊延时 | Acabashi | Wikimedia Commons | CC BY-SA 4.0 | 截取 12 秒、缩至 1920 宽、去声 H.264 |
 | Belarus 森林航拍（首页引用） | Vladislav Sanikovich | Wikimedia Commons | CC BY 3.0 | 12 秒片段、1920 宽、去声 |
 | Artemis II 月升延时 | NASA Kennedy Space Center | Wikimedia Commons | Public domain | 12 秒片段 |
 | SoundHelix Song 1（环境音） | T. Schürger / SoundHelix | https://www.soundhelix.com/audio-examples | 允许署名后再使用 | 48 秒片段，淡入淡出 |

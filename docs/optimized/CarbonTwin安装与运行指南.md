@@ -49,7 +49,7 @@ npm run assets:verify
 
 ## 4. 配置环境变量
 
-首次使用 Pages 预览时，按需创建 `.dev.vars`。完整 Node 开发版沿用 `.env.local`。
+首次使用 Pages 预览时，按需创建 `.dev.vars`。完整 Node 开发版读取 `.env.local`。
 
 ```powershell
 if (!(Test-Path -LiteralPath '.dev.vars')) { Copy-Item -LiteralPath '.env.example' -Destination '.dev.vars' }
