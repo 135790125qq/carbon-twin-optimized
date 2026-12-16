@@ -10,8 +10,8 @@
 | 平台 | Cloudflare Pages（Free 计划） |
 | 项目名 | `carbontwin-optimized` |
 | 生产分支 | `main` |
-| 当前生产部署 | `c009b6e6-fd11-40d6-9506-a91ef31bb241`（2026-12-15，应用 `026607d`） |
-| 上次生产部署 | `e503f369-fa9a-48ea-9bfe-0c8e5fe9f975`（12 月 14 日） |
+| 当前生产部署 | `290d812b-9be7-49eb-97ab-2fa01f8be60d`（2026-12-16，发布源码 `78b67c2`） |
+| 上次生产部署 | `c009b6e6-fd11-40d6-9506-a91ef31bb241`（12 月 15 日） |
 | 首次独立部署 | `c2a3e5fe-3295-45eb-8cf2-55ee5f0d7847` |
 | 原站部署 | `d5bd77fc-037e-40e4-877e-007dc28cf213`（11 月试衣验收） |
 | 账号与授权 | Wrangler 使用 Cloudflare 官方登录授权 |
@@ -67,7 +67,7 @@
 
 ## 5. 环境变量与 Secrets 配置位置
 
-Cloudflare Dashboard → **Workers & Pages** → `carbontwin-optimized` → **Settings → Variables and Secrets**。独立站已接入问答与语音。以下试衣变量待配置。
+Cloudflare Dashboard → **Workers & Pages** → `carbontwin-optimized` → **Settings → Variables and Secrets**。独立站已接入问答与语音。以下试衣变量已配置。
 
 - `DEEPSEEK_API_KEY`（加密）
 - `DEEPSEEK_MODEL`（可选，默认 deepseek-chat）
@@ -121,7 +121,7 @@ npm run deploy
 | Pages Functions 额度 | Workers Free 100,000 请求/天；仅 `/api/*` 计入 |
 | 无 SLA | 免费计划无 SLA，平台级故障/策略调整不可控 |
 | 中国大陆访问速度 | `*.pages.dev` 在部分网络下不稳定；实测直连下载 24 MiB GLB 可能超时，代理下正常。评委建议桌面 Wi-Fi 体验 |
-| 静态版功能 | 12 月已恢复搜索和增量问答。云端试衣尚未配置 |
+| 静态版功能 | 12 月已恢复搜索和增量问答。云端试衣于 12 月 16 日接通 |
 | 真机未实测 | 真实手机摄像头与移动网络未由开发者在真机复测 |
 
 ## 9. 部署验收记录

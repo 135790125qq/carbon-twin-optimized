@@ -21,7 +21,7 @@
 | 代码仓库 | https://github.com/135790125qq/carbon-twin-optimized （GitHub Public） |
 | 技术形态 | Next.js 14 App Router + React Three Fiber 三维 + Cloudflare Pages 静态部署 + Pages Functions AI 服务 |
 | 运行方式 | 纯浏览器访问，无需注册登录；学习记录只保存在当前浏览器本地 |
-| 当前状态 | 三维场景、学术档案、行为沙盘、站内搜索、知识问答及语音朗读均可体验。云端试衣待配置 |
+| 当前状态 | 三维场景、学术档案、行为沙盘、站内搜索、知识问答及语音朗读均可体验。云端试衣已接通，黑色 T 恤已实测 |
 
 [打开行为沙盘](https://carbontwin-optimized.pages.dev/simulator/) · [下载运行资源](https://github.com/135790125qq/carbon-twin-optimized/releases/tag/v0.2.0) · [阅读技术文档](https://github.com/135790125qq/carbon-twin-optimized/blob/main/docs/optimized/CarbonTwin技术文档.pdf)
 
@@ -148,7 +148,7 @@ CarbonTwin 可以从一座城市开始看，也可以从一张电费单开始算
 ### 5.4 Aidge 虚拟试衣
 
 - **平台**：阿里云 Aidge（虚拟试穿），服务端 Function `functions/api/tryon/generate.js`。
-- **拍摄与生成**：在浏览器本地检测姿态。云端生成需要用户确认照片，再经私有 OSS 临时传输。11 月验收用模拟摄像头验证了黑色 T 恤和浅蓝牛仔裤。当前站点尚未配置 Aidge 和 OSS，照片不会上传。
+- **拍摄与生成**：在浏览器本地检测姿态。云端生成需要用户确认照片，再经私有 OSS 临时传输。11 月验收用模拟摄像头验证了黑色 T 恤和浅蓝牛仔裤。12 月 16 日，新站用官方示例模特和黑色 T 恤生成了 896 × 1120 的试穿图。
 - **使用条件**：实际额度以服务账户为准。服务启用后，请求结束时会尝试清理临时照片，清理失败时可能暂时保留。
 
 ### 5.5 浏览器语音识别（ASR）

@@ -150,7 +150,7 @@ Invoke-RestMethod 'http://127.0.0.1:8788/api/tryon/health'
 | 构建时报 Tailwind/PostCSS 配置错误 | 执行 `node scripts/check-config.mjs` 查看具体校验项（`prebuild` 已自动执行） |
 | 页面能开但三维加载失败 | 多为 `public/models` 未补齐或资源被拦截，按第 9 节排查 |
 | AI 返回“未配置” | 核对 `.dev.vars` 的位置和变量名，重新启动 Pages 预览 |
-| 试衣无法生成 | 独立站尚未配置 Aidge 与 OSS，可查看本地检测与衣物展示 |
+| 试衣无法生成 | 检查服务状态、剩余试用额度和 OSS 服装对象路径 |
 | 语音没有声音 | 浏览器自动播放策略要求用户交互；先点击页面再触发朗读；确认音量与静音状态 |
 | 端口被占用 | Next.js 会自动换端口，或显式指定 `npm run dev -- -p 3001` |
 
